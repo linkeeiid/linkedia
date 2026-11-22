@@ -267,6 +267,8 @@
 
   /* Grille de tarifs */
   .tarifs{display:grid; gap:8px}
+  .tarifs.vit{margin-top:16px}
+  .tarifs .ql.sm{margin:0 0 2px}
   .tarif{display:flex; align-items:center; justify-content:space-between; gap:12px; border:1px solid var(--hair); border-radius:16px; padding:7px 7px 7px 16px; min-width:0; transition:border-color .25s}
   .tarif:focus-within{border-color:var(--hair-2)}
   .tarif > span{font-size:15px; font-weight:500; line-height:1.3; min-width:0}
@@ -562,17 +564,43 @@
                 <label class="card"><input type="checkbox" name="inter" value="Changement de serrure" checked><span class="ic" data-i="lock"></span><span class="t"><b>Changement de serrure<span class="badge was">Site actuel</span></b><small>Cylindre, serrure en applique, multipoints</small></span><span class="tick"></span></label>
                 <label class="card"><input type="checkbox" name="inter" value="Sécurisation et renforcement de porte" checked><span class="ic" data-i="shield"></span><span class="t"><b>Sécurisation, renfort<span class="badge was">Site actuel</span></b><small>Cornières anti-pince, blindage, serrure 3 ou 5 points</small></span><span class="tick"></span></label>
                 <label class="card"><input type="checkbox" name="inter" value="Intervention après cambriolage ou effraction" checked><span class="ic" data-i="alert"></span><span class="t"><b>Après un cambriolage<span class="badge was">Site actuel</span></b><small>Mise en sécurité, fermeture provisoire, effraction</small></span><span class="tick"></span></label>
+                <label class="card"><input type="checkbox" name="inter" value="Vitrerie" checked><span class="ic" data-i="glass"></span><span class="t"><b>Vitrerie<span class="badge">À ajouter au site</span></b><small>Vitre cassée, double vitrage, vitrine de commerce</small></span><span class="tick"></span></label>
                 <label class="card"><input type="checkbox" name="inter" value="Serrure bloquée ou clé cassée"><span class="ic" data-i="tools"></span><span class="t"><b>Serrure bloquée, clé cassée</b><small>Extraction, déblocage, réparation sur place</small></span><span class="tick"></span></label>
                 <label class="card"><input type="checkbox" name="inter" value="Porte blindée"><span class="ic" data-i="vault"></span><span class="t"><b>Porte blindée</b><small>Fourniture et pose d’un bloc-porte</small></span><span class="tick"></span></label>
                 <label class="card"><input type="checkbox" name="inter" value="Rideau métallique"><span class="ic" data-i="shutter"></span><span class="t"><b>Rideau métallique</b><small>Commerces&nbsp;: déblocage, serrure, moteur</small></span><span class="tick"></span></label>
                 <label class="card"><input type="checkbox" name="inter" value="Coffre-fort"><span class="ic" data-i="safe"></span><span class="t"><b>Coffre-fort</b><small>Ouverture et installation</small></span><span class="tick"></span></label>
                 <label class="card"><input type="checkbox" name="inter" value="Boîte aux lettres"><span class="ic" data-i="mailbox"></span><span class="t"><b>Boîte aux lettres</b><small>Serrure, remplacement</small></span><span class="tick"></span></label>
                 <label class="card"><input type="checkbox" name="inter" value="Reproduction de clés"><span class="ic" data-i="key"></span><span class="t"><b>Double de clés</b><small>Clés simples et clés de sécurité</small></span><span class="tick"></span></label>
-                <label class="card"><input type="checkbox" name="inter" value="Vitrerie"><span class="ic" data-i="glass"></span><span class="t"><b>Vitrerie</b><small>Vitre cassée après une effraction</small></span><span class="tick"></span></label>
                 <label class="card"><input type="checkbox" name="inter" value="Digicode, interphone, contrôle d’accès"><span class="ic" data-i="keypad"></span><span class="t"><b>Digicode, interphone</b><small>Contrôle d’accès, ventouses</small></span><span class="tick"></span></label>
                 <label class="card wide"><input type="checkbox" name="inter" value="Autre"><span class="ic" data-i="plus"></span><span class="t"><b>Autre chose</b><small>Volets roulants, ferme-porte, serrurerie métallique…</small></span><span class="tick"></span></label>
               </div>
               <label class="fld sub"><span>Précisez, si besoin</span><input type="text" id="inter_autre" data-l="Autres interventions" placeholder="ex. volets roulants, portes de garage"></label>
+            </div>
+
+            <div class="q" data-p="Vitrerie">
+              <span class="ql">Votre métier de vitrier</span>
+              <p class="hint">Votre site actuel n’en parle pas du tout. Qu’est-ce que vous faites, en vitrerie&nbsp;?</p>
+              <div class="chips" data-g="Vitrerie : prestations">
+                <label class="chip"><input type="checkbox" name="vitre" value="Remplacement de vitre cassée" checked>Remplacement de vitre cassée</label>
+                <label class="chip"><input type="checkbox" name="vitre" value="Fermeture provisoire après une casse">Fermeture provisoire après une casse</label>
+                <label class="chip"><input type="checkbox" name="vitre" value="Simple et double vitrage">Simple et double vitrage</label>
+                <label class="chip"><input type="checkbox" name="vitre" value="Vitrine de commerce">Vitrine de commerce</label>
+                <label class="chip"><input type="checkbox" name="vitre" value="Porte vitrée, porte en verre">Porte vitrée</label>
+                <label class="chip"><input type="checkbox" name="vitre" value="Vitrage anti-effraction (feuilleté)">Vitrage anti-effraction</label>
+                <label class="chip"><input type="checkbox" name="vitre" value="Miroirs et verre sur mesure">Miroirs, verre sur mesure</label>
+              </div>
+              <span class="ql sm">La vitrerie en urgence, aussi la nuit&nbsp;?</span>
+              <div class="seg" data-g="Vitrerie en urgence">
+                <label><input type="radio" name="vitre_urg" value="Oui, 24 h/24">Oui, 24&nbsp;h/24</label>
+                <label><input type="radio" name="vitre_urg" value="En journée">En journée</label>
+                <label><input type="radio" name="vitre_urg" value="Sur rendez-vous">Sur rendez-vous</label>
+              </div>
+              <span class="ql sm">Sur le site, on présente la vitrerie…</span>
+              <div class="cards" data-g="Place de la vitrerie sur le site">
+                <label class="card"><input type="radio" name="vitre_place" value="Serrurier d’abord, vitrier en second"><span class="ic" data-i="layers"></span><span class="t"><b>Serrurier d’abord, vitrier en second<span class="badge">Conseillé</span></b><small>Le titre reste «&nbsp;serrurier&nbsp;», la vitrerie a sa rubrique et sa page. Le message d’urgence reste net.</small></span><span class="tick"></span></label>
+                <label class="card"><input type="radio" name="vitre_place" value="Serrurier et vitrier, à égalité"><span class="ic" data-i="glass"></span><span class="t"><b>Serrurier et vitrier, à égalité</b><small>«&nbsp;Serrurier et vitrier à Lyon&nbsp;» dès le titre.</small></span><span class="tick"></span></label>
+                <label class="card"><input type="radio" name="vitre_place" value="Discrètement, une ligne parmi les interventions"><span class="ic" data-i="check"></span><span class="t"><b>Discrètement</b><small>Une ligne parmi les interventions.</small></span><span class="tick"></span></label>
+              </div>
             </div>
 
             <div class="q">
@@ -583,6 +611,7 @@
                 <label class="chip" data-p="Changement de serrure"><input type="radio" name="phare" value="Changement de serrure">Changement de serrure</label>
                 <label class="chip" data-p="Sécurisation et renforcement de porte"><input type="radio" name="phare" value="Sécurisation et renforcement de porte">Sécurisation</label>
                 <label class="chip" data-p="Intervention après cambriolage ou effraction"><input type="radio" name="phare" value="Intervention après cambriolage ou effraction">Après un cambriolage</label>
+                <label class="chip" data-p="Vitrerie"><input type="radio" name="phare" value="Vitrerie">Vitrerie</label>
                 <label class="chip" data-p="Serrure bloquée ou clé cassée"><input type="radio" name="phare" value="Serrure bloquée ou clé cassée">Serrure bloquée</label>
                 <label class="chip" data-p="Porte blindée"><input type="radio" name="phare" value="Porte blindée">Porte blindée</label>
                 <label class="chip" data-p="Rideau métallique"><input type="radio" name="phare" value="Rideau métallique">Rideau métallique</label>
@@ -652,7 +681,7 @@
           <p class="eyebrow">Vos tarifs</p>
           <h2 class="h" tabindex="-1"><span class="mask"><span>Combien ça coûte, <span class="nw">au juste&nbsp;?</span></span></span></h2>
           <div class="qs">
-            <p class="note info"><i data-i="info"></i><span><b>La loi le demande</b> (arrêté du 24&nbsp;janvier 2017)&nbsp;: un serrurier affiche les prix de ses principales prestations sur son site, et remet un devis détaillé avant les travaux. C’est aussi ce qui rassure le plus un client qui a peur de se faire avoir.</span></p>
+            <p class="note info"><i data-i="info"></i><span><b>La loi le demande</b> (arrêté du 24&nbsp;janvier 2017, pour la serrurerie comme pour la vitrerie)&nbsp;: les prix des principales prestations sont affichés sur le site, et un devis détaillé est remis avant les travaux. C’est aussi ce qui rassure le plus un client qui a peur de se faire avoir.</span></p>
 
             <div class="q">
               <span class="ql">Vos prix de départ, TTC</span>
@@ -665,6 +694,12 @@
                 <label class="tarif"><span>Cylindre standard<small>Fourni et posé</small></span><span class="eur"><input type="number" id="p_cyl" min="0" step="1" inputmode="numeric" placeholder="—" data-l="Cylindre standard posé" data-u="€"></span></label>
                 <label class="tarif"><span>Cylindre haute sécurité<small>Certifié A2P, fourni et posé</small></span><span class="eur"><input type="number" id="p_a2p" min="0" step="1" inputmode="numeric" placeholder="—" data-l="Cylindre A2P posé" data-u="€"></span></label>
                 <label class="tarif"><span>Main-d’œuvre<small>Par heure</small></span><span class="eur"><input type="number" id="p_heure" min="0" step="1" inputmode="numeric" placeholder="—" data-l="Main-d’œuvre par heure" data-u="€"></span></label>
+              </div>
+              <div class="tarifs vit" data-p="Vitrerie">
+                <span class="ql sm">Vitrerie</span>
+                <label class="tarif"><span>Fermeture provisoire<small>Panneau posé après une casse</small></span><span class="eur"><input type="number" id="p_v_prov" min="0" step="1" inputmode="numeric" placeholder="—" data-l="Vitrerie : fermeture provisoire" data-u="€"></span></label>
+                <label class="tarif"><span>Simple vitrage<small>Fourni et posé, au m²</small></span><span class="eur"><input type="number" id="p_v_simple" min="0" step="1" inputmode="numeric" placeholder="—" data-l="Simple vitrage posé" data-u="€ / m²"></span></label>
+                <label class="tarif"><span>Double vitrage<small>Fourni et posé, au m²</small></span><span class="eur"><input type="number" id="p_v_double" min="0" step="1" inputmode="numeric" placeholder="—" data-l="Double vitrage posé" data-u="€ / m²"></span></label>
               </div>
               <div class="caps" style="margin-top:10px">
                 <div class="capr"><span><i data-i="moon"></i>Majoration nuit et dimanche</span><div class="stp" data-step="10"><button type="button" class="stp-b" data-d="-1" aria-label="10 % de moins"></button><input type="number" id="k_maj" min="0" inputmode="numeric" placeholder="0" data-l="Majoration nuit et dimanche" data-u="%" aria-label="Majoration de nuit, en pourcentage"><span class="u">%</span><button type="button" class="stp-b" data-d="1" aria-label="10 % de plus"></button></div></div>
@@ -847,7 +882,7 @@
 
             <div class="q">
               <span class="ql">Ce qui vous distingue</span>
-              <p class="hint">Les six premiers viennent de votre site actuel.</p>
+              <p class="hint">Les six premiers viennent de votre site actuel. Le septième, c’est votre métier de vitrier.</p>
               <div class="chips" data-g="Atouts">
                 <label class="chip"><input type="checkbox" name="atouts" value="Disponible 24 h/24 et 7 j/7" checked>24&nbsp;h/24 et 7&nbsp;j/7</label>
                 <label class="chip"><input type="checkbox" name="atouts" value="Intervention rapide" checked>Intervention rapide</label>
@@ -855,6 +890,7 @@
                 <label class="chip"><input type="checkbox" name="atouts" value="Matériel certifié" checked>Matériel certifié</label>
                 <label class="chip"><input type="checkbox" name="atouts" value="Service discret et haut de gamme" checked>Discret et haut de gamme</label>
                 <label class="chip"><input type="checkbox" name="atouts" value="Techniciens qualifiés" checked>Techniciens qualifiés</label>
+                <label class="chip" data-p="Vitrerie"><input type="checkbox" name="atouts" value="Serrurier et vitrier : la porte et la vitre en un seul passage" checked>Serrurier et vitrier, un seul passage</label>
                 <label class="chip"><input type="checkbox" name="atouts" value="Ouverture sans casse quand c’est possible">Ouverture sans casse</label>
                 <label class="chip"><input type="checkbox" name="atouts" value="Prix annoncé avant de se déplacer">Prix annoncé avant de venir</label>
                 <label class="chip"><input type="checkbox" name="atouts" value="Artisan local, pas une plateforme">Artisan local, pas une plateforme</label>
@@ -1211,6 +1247,7 @@ var LOGO = "img/mark.png";
     palette: '<path d="M12 3.5a8.5 8.5 0 0 0 0 17c1.2 0 1.8-.8 1.8-1.7 0-1.3-1.1-1.6-1.1-2.7 0-1 .8-1.6 1.8-1.6h2.1a3.9 3.9 0 0 0 3.9-3.9C20.5 6.9 16.7 3.5 12 3.5z"/><circle cx="7.8" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.8" r="1"/>',
     layout: '<rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M3.5 8.5h17M9.5 8.5V20"/>',
     flag: '<path d="M5 21V4M5 4.5h11l-2 3.5 2 3.5H5"/>',
+    layers: '<path d="M12 3.5l8.5 4.5-8.5 4.5L3.5 8z"/><path d="M3.5 12l8.5 4.5 8.5-4.5M3.5 16l8.5 4.5 8.5-4.5"/>',
     calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
     pen: '<path d="M4 20l1-4.5L16 4.5a2.1 2.1 0 0 1 3 3L8 18.5z"/><path d="M14 6.5l3 3"/>',
     file: '<path d="M6.5 3.5h7l4.5 4.5v12.5h-11.5z"/><path d="M13.5 3.5V8H18M9.5 13h5M9.5 16.5h5"/>',
@@ -1317,13 +1354,13 @@ var LOGO = "img/mark.png";
     'Vitrerie': ['Vitrerie', 'vitrerie'],
     'Digicode, interphone, contrôle d’accès': ['Digicode et interphone', 'digicode-interphone']
   };
-  // La pastille « intervention phare » ne propose que les interventions cochées
+  // Ce qui dépend d'une intervention (pastille « phare », bloc vitrerie, tarifs vitrerie) n'apparaît que si elle est cochée
   function syncPrest() {
     var sel = picked('inter');
     each(form.querySelectorAll('[data-p]'), function (el) {
       var hide = sel.indexOf(el.getAttribute('data-p')) < 0;
       el.hidden = hide;
-      var box = el.querySelector('input');
+      var box = el.classList.contains('chip') && el.querySelector('input');
       if (hide && box && box.checked) box.checked = false;
     });
   }
@@ -1347,14 +1384,15 @@ var LOGO = "img/mark.png";
 
   /* ---------- Tarifs : la grille telle qu'elle apparaîtra ---------- */
   var TARIFS = [['p_depl', 'Déplacement', ''], ['p_claq', 'Porte claquée, en journée', 'dès'], ['p_claq_n', 'Porte claquée, nuit et dimanche', 'dès'],
-    ['p_cle', 'Porte fermée à clé', 'dès'], ['p_cyl', 'Cylindre standard posé', 'dès'], ['p_a2p', 'Cylindre A2P posé', 'dès'], ['p_heure', 'Main-d’œuvre', 'h']];
+    ['p_cle', 'Porte fermée à clé', 'dès'], ['p_cyl', 'Cylindre standard posé', 'dès'], ['p_a2p', 'Cylindre A2P posé', 'dès'], ['p_heure', 'Main-d’œuvre', 'h'],
+    ['p_v_prov', 'Vitre cassée : fermeture provisoire', 'dès'], ['p_v_simple', 'Simple vitrage posé', 'm2'], ['p_v_double', 'Double vitrage posé', 'm2']];
   function renderGrille() {
     var rows = [];
     TARIFS.forEach(function (t) {
       var v = num(t[0]);
-      if (!v) return;
+      if (!v || $(t[0]).closest('[hidden]')) return;
       var p = nf.format(v) + NB + '€';
-      rows.push([t[1], t[2] === 'dès' ? 'dès ' + p : t[2] === 'h' ? p + NB + '/' + NB + 'h' : p]);
+      rows.push([t[1], t[2] === 'dès' ? 'dès ' + p : t[2] === 'h' ? p + NB + '/' + NB + 'h' : t[2] === 'm2' ? 'dès ' + p + NB + '/' + NB + 'm²' : p]);
     });
     var maj = num('k_maj');
     if (maj) rows.push(['Nuit, dimanche, jours fériés', '+' + NB + maj + NB + '%']);
@@ -1505,10 +1543,10 @@ var LOGO = "img/mark.png";
   }
   function renderTree() {
     var f = one('forme') || 'Une seule page, tout dedans', rub = picked('rub'), single = /seule page/.test(f), rows = [], pages;
-    var chosen = RUB.filter(function (r) { return rub.indexOf(r[0]) >= 0; });
+    var chosen = RUB.filter(function (r) { return rub.indexOf(r[0]) >= 0; }), vit = has('inter', 'Vitrerie') && one('vitre_place') !== 'Discrètement, une ligne parmi les interventions';
     if (single) {
       rows.push(['Accueil', '/', 'fix']);
-      [['Vos interventions', 'interventions']].concat([['Tarifs', 'tarifs']], chosen.map(function (r) { return [r[1], r[2]]; }), [['Contact', 'contact']])
+      [['Vos interventions', 'interventions']].concat(vit ? [['Vitrerie', 'vitrerie']] : [], [['Tarifs', 'tarifs']], chosen.map(function (r) { return [r[1], r[2]]; }), [['Contact', 'contact']])
         .forEach(function (r) { rows.push([r[0], '#' + r[1], 'sub']); });
       rows.push(['Mentions légales', '/mentions-legales', 'fix']);
       pages = 'une page, ' + (rows.length - 2) + ' rubriques';
@@ -1519,7 +1557,10 @@ var LOGO = "img/mark.png";
       if (/commune/.test(f) && met.length) {
         rows.push(['Interventions', '', 'grp']);
         met.forEach(function (x) { rows.push([INTER[x][0], '/' + INTER[x][1], 'sub']); });
-      } else rows.push(['Interventions', '/interventions', '']);
+      } else {
+        rows.push(['Interventions', '/interventions', '']);
+        if (vit) rows.push(['Vitrerie', '/vitrerie', '']);
+      }
       rows.push(['Tarifs', '/tarifs', '']);
       chosen.filter(function (r) { return r[3]; }).forEach(function (r) { rows.push([r[1], '/' + r[2], '']); });
       if (/commune/.test(f)) {
