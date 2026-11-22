@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<!-- Questionnaire « site vitrine » de Top Dépannage (serrurier, Villeurbanne). Moteur repris de questionnaire/lk-platrerie. Couleurs : :root (vert sapin et or du logo). -->
+<title>Votre nouveau site · Top Dépannage · LinkedIA</title>
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../brand/icon-32.png">
+<link rel="apple-touch-icon" href="../../brand/icon-180.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap">
+<link rel="preload" as="image" href="img/accueil.webp">
+<style>
+  *{box-sizing:border-box; margin:0; padding:0}
+  [hidden]{display:none !important}
+  :root{
+    /* Top Dépannage : le vert nuit et l'or de son logo, sur un blanc légèrement grisé */
+    --paper:#fff; --sand:#f2f3ef; --sand-2:#e6e8e2; --ink:#0f2522; --graphite:#55605d; --silver:#879090;
+    --hair:#e5e7e1; --hair-2:#d2d6cf;
+    --pine:#11302c; --night:#002b28;
+    --yel:#e2a826; --yel-d:#86600f; --yel-soft:#fbf2dc;
+    --ok:#1f6b47; --ok-soft:#e6f2eb; --amber:#874a05; --amber-soft:#fbf0e1; --red:#a3322b; --red-soft:#fbeceb;
+    --shadow:15,37,34;
+    --ease:cubic-bezier(.19,1,.22,1); --spring:cubic-bezier(.34,1.56,.64,1);
+    --sans:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+    --display:"Geist","Helvetica Neue",Arial,sans-serif;
+    --serif:"Instrument Serif",Georgia,serif;
+    color-scheme:light;
+  }
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--paper); color:var(--ink); font:17px/1.47 var(--sans); letter-spacing:-.011em; -webkit-font-smoothing:antialiased; min-height:100dvh}
+  button, input, textarea{font:inherit; color:inherit; letter-spacing:inherit}
+  button{cursor:pointer; -webkit-tap-highlight-color:transparent}
+  label{-webkit-tap-highlight-color:transparent}
+  :focus-visible{outline:2px solid var(--ink); outline-offset:3px}
+  svg{display:block}
+  em.sf{font-family:var(--serif); font-style:italic; font-weight:400; letter-spacing:-.01em; color:var(--yel-d); padding-right:.04em}
+  .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+
+  /* ---------- Logo du client ---------- */
+  .wm{display:inline-flex; align-items:center; gap:10px; min-width:0; max-width:100%; color:var(--ink)}
+  .wm-img{display:block; width:34px; height:34px; border-radius:9px; flex:0 0 auto}
+  .wm-t{font:600 18px/1.1 var(--display); letter-spacing:-.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0}
+
+  /* ---------- Barre du haut ---------- */
+  .top{position:sticky; top:0; z-index:30; background:#fff; border-bottom:1px solid var(--hair)}
+  .top-in{max-width:1440px; margin:0 auto; height:58px; padding:0 20px; display:flex; align-items:center; gap:14px}
+  .tlogo{display:flex; flex:0 1 auto; min-width:0; max-width:44%}
+  .tsep{flex:0 0 auto; width:1px; height:22px; background:var(--hair-2)}
+  .ttl{font-size:14px; color:var(--graphite); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0}
+  .prog{margin-left:auto; flex:0 0 auto; display:flex; align-items:center; gap:14px; transition:opacity .4s}
+  body.intro .prog{opacity:0; visibility:hidden}
+  .prog-t{font-size:13px; font-weight:500; color:var(--graphite); white-space:nowrap}
+  .segs{display:flex; gap:4px}
+  .segs i{position:relative; width:22px; height:4px; border-radius:2px; background:var(--hair); overflow:hidden}
+  .segs i::after{content:""; position:absolute; inset:0; background:var(--yel); transform:scaleX(0); transform-origin:left; transition:transform .7s var(--ease)}
+  .segs i.on::after{transform:none}
+  @media (max-width:1099px){ .prog-t{display:none} }
+  @media (max-width:640px){ .tsep, .ttl{display:none} .segs i{width:13px} .tlogo{max-width:none} .wm-t{font-size:17px} .wm-img{width:30px; height:30px; border-radius:8px} }
+
+  /* ---------- Scène : photo + colonne ---------- */
+  .stage{max-width:1440px; margin:0 auto; display:grid}
+  @media (min-width:960px){ .stage{grid-template-columns:minmax(0,45fr) minmax(0,55fr)} }
+  .photo{position:relative; overflow:hidden; background:var(--night); height:210px; margin:12px 12px 0; border-radius:20px; isolation:isolate}
+  body.intro .photo{height:38vh; min-height:250px}
+  @media (min-width:960px){
+    .photo, body.intro .photo{position:sticky; top:74px; align-self:start; height:calc(100dvh - 90px); min-height:540px; margin:16px 0 16px 16px; border-radius:26px}
+  }
+  .photo img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0}
+  .photo img.on{opacity:1; z-index:2}
+  .photo img.on.under{z-index:1}
+  .photo img.in{animation:wipe 1.1s var(--ease) both}
+  @keyframes wipe{from{clip-path:inset(100% 0 0 0)} to{clip-path:inset(0 0 0 0)}}
+  /* Une seule animation continue, et seulement sur ordinateur : le lent zoom de la photo */
+  @media (min-width:960px) and (prefers-reduced-motion:no-preference){
+    .photo img.on{animation:kb 24s ease-in-out infinite alternate}
+    .photo img.on.in{animation:wipe 1.1s var(--ease) both, kb 24s ease-in-out infinite alternate}
+  }
+  @keyframes kb{from{transform:scale(1.001)} to{transform:scale(1.08)}}
+  .cap{position:absolute; left:0; right:0; bottom:0; z-index:3; padding:54px 20px 16px; color:#fff;
+    background:linear-gradient(to top, rgba(4,20,18,.78), rgba(4,20,18,.34) 55%, rgba(4,20,18,0))}
+  .cap p{font:400 19px/1.22 var(--serif); font-style:italic; letter-spacing:-.005em; max-width:32ch; text-wrap:balance; text-shadow:0 1px 12px rgba(0,0,0,.3)}
+  .cap p.swap{animation:capin .9s var(--ease) both}
+  @keyframes capin{from{opacity:0; transform:translateY(12px)} to{opacity:1; transform:none}}
+  @media (min-width:960px){ .cap{padding:120px 40px 36px} .cap p{font-size:31px; line-height:1.14} }
+  .cap p::before{content:""; display:block; width:34px; height:3px; border-radius:2px; background:var(--yel); margin-bottom:14px}
+
+  .main{min-width:0; padding:30px 20px 128px}
+  @media (min-width:960px){ .main{padding:64px clamp(36px,5vw,88px) 72px} body.intro .main{min-height:calc(100dvh - 58px); display:flex; align-items:center} }
+  .inner{width:100%; max-width:600px; margin:0 auto}
+
+  /* ---------- Titres ---------- */
+  .eyebrow{font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--yel-d)}
+  .h{font:600 clamp(30px,3.8vw,44px)/1.05 var(--display); letter-spacing:-.035em; margin-top:10px; text-wrap:balance}
+  .h:focus, .h1:focus{outline:none}
+  .mask{display:block; overflow:hidden; padding-bottom:.14em; margin-bottom:-.14em}
+  .mask > span{display:block}
+  .nw{white-space:nowrap}
+  .on .mask > span, .screen .mask > span{animation:rise 1s var(--ease) both}
+  .mask + .mask > span{animation-delay:.09s}
+  @keyframes rise{from{transform:translateY(108%)} to{transform:none}}
+  .lead{color:var(--graphite); margin-top:14px; max-width:52ch}
+
+  /* ---------- Accueil ---------- */
+  .brand{display:flex; min-width:0}
+  .brand .wm{gap:14px}
+  .brand .wm-img{width:clamp(52px,6vw,60px); height:clamp(52px,6vw,60px); border-radius:14px}
+  .brand .wm-t{font-size:clamp(23px,3vw,28px)}
+  .with{margin-top:14px; font-size:13px; font-weight:500; color:var(--silver); letter-spacing:.02em}
+  .h1{font:600 clamp(46px,6vw,76px)/.98 var(--display); letter-spacing:-.045em; margin-top:30px}
+  .h1 em.sf{font-size:1.08em}
+  .screen .lead{font-size:18px; margin-top:20px}
+  .cta{display:flex; align-items:center; flex-wrap:wrap; gap:12px 18px; margin-top:30px}
+  .small{font-size:14px; color:var(--graphite)}
+  .path-h{margin-top:44px; font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--silver)}
+  .path{list-style:none; margin-top:14px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 14px}
+  .path li{display:flex; align-items:center; gap:10px; font-size:15px; font-weight:500; min-width:0; line-height:1.25}
+  .path .ic{flex:0 0 auto; width:32px; height:32px; border-radius:50%; background:var(--sand); color:var(--ink); display:grid; place-content:center; transition:background .3s, color .3s}
+  .path .ic svg{width:16px; height:16px}
+  .path li.done .ic{background:var(--pine); color:var(--yel)}
+  @media (min-width:960px){
+    .path{grid-template-columns:minmax(0,1fr); gap:0; position:relative}
+    .path::before{content:""; position:absolute; left:16px; top:18px; bottom:18px; width:1px; background:var(--hair-2)}
+    .path li{height:40px; position:relative}
+  }
+  .screen .cta, .screen .path-h, .screen .path, .screen .lead, .screen .with, .screen .brand{animation:up .8s var(--ease) both}
+  .screen .brand{animation-delay:0s} .screen .with{animation-delay:.05s} .screen .lead{animation-delay:.2s} .screen .cta{animation-delay:.28s}
+  .screen .path-h{animation-delay:.36s} .screen .path{animation-delay:.42s}
+
+  /* ---------- Étapes ---------- */
+  .step{display:none}
+  .step.on{display:block}
+  .qs{display:grid; grid-template-columns:minmax(0,1fr); gap:40px; margin-top:34px}
+  .on .qs > *{animation:up .7s var(--ease) both; animation-delay:calc(var(--i,0) * 70ms + 160ms)}
+  @keyframes up{from{opacity:0; transform:translateY(16px)} to{opacity:1; transform:none}}
+  .q{min-width:0}
+  .ql{display:block; font-size:17px; font-weight:600; letter-spacing:-.016em; margin-bottom:14px}
+  .ql.sm{font-size:15px; margin:18px 0 10px}
+  .hint{font-size:14.5px; color:var(--graphite); margin:-8px 0 16px; line-height:1.45}
+  .grid2{display:grid; gap:18px}
+  @media (min-width:640px){ .grid2{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  .fld{display:grid; gap:8px; min-width:0}
+  .fld > span{font-size:15px; font-weight:600; letter-spacing:-.012em}
+  .fld > small{font-size:14px; color:var(--graphite); margin-top:-4px; line-height:1.4}
+  .fld.sub{margin-top:12px}
+  .fld.sub > span{font-size:14px; font-weight:500; color:var(--graphite)}
+  input[type=text], input[type=email], input[type=tel], input[type=date], textarea{
+    width:100%; min-width:0; height:52px; padding:0 16px; border:1px solid transparent; border-radius:14px; background:var(--sand); font-size:17px;
+    transition:background .2s, border-color .2s, box-shadow .2s; -webkit-appearance:none; appearance:none}
+  input[type=date]{min-height:52px}
+  textarea{height:auto; min-height:112px; padding:14px 16px; resize:vertical; line-height:1.47}
+  input:focus, textarea:focus{outline:0; background:#fff; border-color:var(--ink); box-shadow:0 0 0 4px rgba(226,168,38,.3)}
+  ::placeholder{color:var(--silver); opacity:1}
+
+  .note{display:block; font-size:14.5px; line-height:1.45; border-radius:14px; padding:12px 14px; margin-top:12px; background:var(--sand); color:var(--ink)}
+  .note.warn{background:var(--amber-soft); color:var(--amber)}
+  .note.ok{background:var(--ok-soft); color:var(--ok)}
+  .note.info{display:flex; gap:12px; align-items:flex-start; margin:0; background:var(--yel-soft); color:#4a3500}
+  .note.info svg, .note.warn svg{width:20px; height:20px; flex:0 0 auto; margin-top:1px}
+  .note.warn.fx{display:flex; gap:12px; align-items:flex-start}
+  .note b{font-weight:600}
+
+  /* Pastilles */
+  .chips{display:flex; flex-wrap:wrap; gap:8px}
+  .chip{position:relative; display:inline-flex; align-items:center; gap:7px; min-height:42px; padding:9px 16px; border-radius:980px; background:var(--sand); font-size:15px; font-weight:500; line-height:1.2; cursor:pointer;
+    transition:background .25s, color .25s, transform .3s var(--spring)}
+  .chip:hover{background:var(--sand-2)}
+  .chip:active{transform:scale(.96)}
+  .chip input{position:absolute; opacity:0; pointer-events:none; width:1px; height:1px}
+  .chip:has(input:checked){background:var(--pine); color:#fff}
+  .chip:has(input:checked)::before{content:""; width:10px; height:5px; margin-top:-3px; border:solid var(--yel); border-width:0 0 2px 2px; transform:rotate(-45deg); animation:tick .35s var(--spring)}
+  @keyframes tick{from{transform:rotate(-45deg) scale(0)} to{transform:rotate(-45deg) scale(1)}}
+  .chip:has(input:focus-visible){outline:2px solid var(--ink); outline-offset:2px}
+  .mini-btn{display:inline-flex; align-items:center; gap:8px; margin-top:14px; min-height:40px; padding:0 16px; border-radius:980px; border:1px solid var(--hair-2); background:#fff; font-size:14.5px; font-weight:500; transition:background .2s}
+  .mini-btn:hover{background:var(--sand)}
+  .mini-btn svg{width:16px; height:16px}
+
+  /* Coche ronde (cartes) */
+  .tick{position:absolute; top:14px; right:14px; width:22px; height:22px; border-radius:50%; box-shadow:inset 0 0 0 1.5px var(--hair-2); display:grid; place-content:center; transition:background .25s, box-shadow .25s}
+  .tick::after{content:""; width:9px; height:5px; margin-top:-2px; border:solid var(--yel); border-width:0 0 2px 2px; transform:rotate(-45deg) scale(0); transition:transform .4s var(--spring)}
+  :checked ~ .tick{background:var(--pine); box-shadow:none}
+  :checked ~ .tick::after{transform:rotate(-45deg) scale(1)}
+
+  /* Cartes de choix */
+  .cards{display:grid; grid-template-columns:minmax(0,1fr); gap:10px}
+  @media (min-width:640px){ .cards.c2{grid-template-columns:repeat(2,minmax(0,1fr))} .cards.c2 .wide{grid-column:1 / -1} }
+  .card{position:relative; display:flex; gap:14px; align-items:flex-start; padding:16px; border-radius:18px; border:1px solid var(--hair); cursor:pointer; transition:border-color .25s, background .25s; min-width:0}
+  .card:hover{border-color:var(--hair-2)}
+  .card input{position:absolute; opacity:0; pointer-events:none}
+  .card .ic{flex:0 0 auto; width:42px; height:42px; border-radius:13px; background:var(--sand); display:grid; place-content:center; transition:background .3s, color .3s, transform .6s var(--spring)}
+  .card .ic svg{width:22px; height:22px}
+  .card .t{flex:1; min-width:0; padding-right:30px}
+  .card .t b{display:block; font-size:16px; font-weight:600; letter-spacing:-.016em; line-height:1.3}
+  .card .t small{display:block; font-size:14px; color:var(--graphite); margin-top:3px; line-height:1.42}
+  .card:has(input:checked){border-color:var(--pine); background:#f8f6ee}
+  .card:has(input:checked) .ic{background:var(--pine); color:var(--yel); transform:rotate(-6deg) scale(1.05)}
+  .card:has(input:focus-visible), .sty:has(input:focus-visible){outline:2px solid var(--ink); outline-offset:2px}
+  .t b:has(.badge){display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px}
+  .badge{display:inline-block; font-size:11px; font-weight:600; letter-spacing:0; color:var(--ok); background:var(--ok-soft); border-radius:980px; padding:2px 8px; white-space:nowrap}
+  .badge.was{color:var(--yel-d); background:var(--yel-soft)}
+  .card:has(input:checked) .badge{background:#fff}
+
+  /* Choix segmentés */
+  .seg{display:flex; padding:3px; gap:2px; border-radius:14px; background:var(--sand)}
+  .seg label{position:relative; flex:1; min-width:0; display:flex; align-items:center; justify-content:center; gap:7px; min-height:44px; padding:6px 8px; border-radius:11px;
+    font-size:14.5px; font-weight:500; line-height:1.2; text-align:center; cursor:pointer; transition:background .3s, box-shadow .3s}
+  .seg input{position:absolute; opacity:0; pointer-events:none}
+  .seg label:has(input:checked){background:#fff; font-weight:600; box-shadow:0 1px 3px rgba(var(--shadow),.16), 0 0 0 .5px rgba(var(--shadow),.08)}
+  .seg label:has(input:checked)::after{content:""; position:absolute; left:50%; bottom:4px; width:16px; height:3px; margin-left:-8px; border-radius:2px; background:var(--yel)}
+  .seg label:has(input:focus-visible){outline:2px solid var(--ink); outline-offset:1px}
+
+  /* Compteurs */
+  .caps{display:grid; gap:10px}
+  .capr{display:flex; align-items:center; justify-content:space-between; gap:10px; border:1px solid var(--hair); border-radius:18px; padding:9px 10px 9px 16px; min-width:0}
+  .capr > span{display:flex; align-items:center; gap:10px; font-size:15px; font-weight:600; line-height:1.3; min-width:0}
+  .capr > span svg{width:20px; height:20px; flex:0 0 auto; color:var(--graphite)}
+  .stp{display:flex; align-items:center; gap:6px; flex:0 0 auto}
+  .stp input{flex:0 0 64px; width:64px; min-width:0; height:auto; padding:2px 0; border:0; border-radius:10px; background:none; text-align:center;
+    font:600 26px/1 var(--display); letter-spacing:-.03em; font-variant-numeric:tabular-nums; -moz-appearance:textfield; appearance:textfield}
+  .stp input::-webkit-inner-spin-button, .stp input::-webkit-outer-spin-button{-webkit-appearance:none; margin:0}
+  .stp input:focus{background:none; border:0; box-shadow:0 0 0 3px rgba(226,168,38,.35)}
+  .stp input.bump{animation:bump .4s var(--ease)}
+  @keyframes bump{from{transform:translateY(var(--dy,30%)); opacity:.15} to{transform:none; opacity:1}}
+  .stp-b{position:relative; flex:0 0 auto; width:38px; height:38px; border-radius:50%; border:1px solid var(--hair-2); background:#fff;
+    touch-action:manipulation; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; transition:background .2s, transform .25s var(--spring)}
+  .stp-b:hover{background:var(--sand)}
+  .stp-b:active{transform:scale(.9)}
+  .stp-b::before, .stp-b[data-d="1"]::after{content:""; position:absolute; left:50%; top:50%; width:13px; height:2px; border-radius:1px; background:var(--ink); transform:translate(-50%,-50%)}
+  .stp-b[data-d="1"]::after{transform:translate(-50%,-50%) rotate(90deg)}
+  .stp .u{font-size:15px; font-weight:600; color:var(--graphite); margin:0 2px 0 -4px}
+  @media (max-width:420px){ .capr{padding-left:12px} .capr > span{font-size:14px} .capr > span svg{display:none} .stp input{flex-basis:54px; width:54px; font-size:23px} .stp-b{width:34px; height:34px} }
+
+  /* Chiffres clés, tels qu'ils apparaîtront */
+  .kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,118px),1fr)); gap:1px; background:#1f403b; border-radius:18px; overflow:hidden; margin-top:12px}
+  .kpis > div{background:var(--pine); color:#fff; padding:16px 14px; min-width:0}
+  .kpis > div.n{animation:capin .5s var(--ease) both}
+  .kpis b{display:block; font:600 30px/1 var(--display); color:var(--yel); letter-spacing:-.035em; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .kpis small{display:block; font-size:12.5px; color:rgba(255,255,255,.74); margin-top:6px; line-height:1.3}
+  .kpis-l{font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--silver); margin-top:16px}
+
+  /* Curseurs */
+  .amount{display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px}
+  .amount output{font:600 clamp(46px,6vw,60px)/1 var(--display); letter-spacing:-.05em; font-variant-numeric:tabular-nums}
+  .amount output.free{font-size:clamp(28px,4vw,36px); letter-spacing:-.03em}
+  .amount span{font-size:16px; color:var(--graphite)}
+  .range{margin-top:14px}
+  input[type=range]{-webkit-appearance:none; appearance:none; display:block; width:100%; height:30px; background:none; cursor:pointer; transition:opacity .3s}
+  input[type=range].off{opacity:.45}
+  input[type=range]::-webkit-slider-runnable-track{height:6px; border-radius:3px; background:linear-gradient(90deg, var(--yel) 0 var(--p,50%), var(--hair) var(--p,50%))}
+  input[type=range]::-moz-range-track{height:6px; border-radius:3px; background:linear-gradient(90deg, var(--yel) 0 var(--p,50%), var(--hair) var(--p,50%))}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:30px; height:30px; margin-top:-12px; border-radius:50%; background:#fff; box-shadow:0 2px 6px rgba(var(--shadow),.3), 0 0 0 .5px rgba(var(--shadow),.1); transition:transform .25s var(--spring)}
+  input[type=range]::-moz-range-thumb{width:30px; height:30px; border:0; border-radius:50%; background:#fff; box-shadow:0 2px 6px rgba(var(--shadow),.3), 0 0 0 .5px rgba(var(--shadow),.1)}
+  input[type=range]:active::-webkit-slider-thumb{transform:scale(1.12)}
+  input[type=range]:focus-visible{outline:none}
+  input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(226,168,38,.4), 0 2px 6px rgba(var(--shadow),.3)}
+  .range-l{display:flex; justify-content:space-between; font-size:13px; color:var(--silver); margin-top:4px; font-variant-numeric:tabular-nums}
+  .free-row{margin-top:14px}
+  .dots-cap{font-size:15px; color:var(--graphite); margin-top:14px; line-height:1.45}
+  .dots-cap b{color:var(--ink); font-weight:600}
+  .est{display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 10px; margin-top:14px; padding:14px 16px; border-radius:14px; background:var(--sand)}
+  .est b{font:600 clamp(19px,2.3vw,23px)/1.2 var(--display); letter-spacing:-.025em}
+  .est span{font-size:14px; color:var(--graphite)}
+
+  /* Grille de tarifs */
+  .tarifs{display:grid; gap:8px}
+  .tarif{display:flex; align-items:center; justify-content:space-between; gap:12px; border:1px solid var(--hair); border-radius:16px; padding:7px 7px 7px 16px; min-width:0; transition:border-color .25s}
+  .tarif:focus-within{border-color:var(--hair-2)}
+  .tarif > span{font-size:15px; font-weight:500; line-height:1.3; min-width:0}
+  .tarif > span small{display:block; font-size:13px; font-weight:400; color:var(--graphite)}
+  .eur{position:relative; flex:0 0 auto; width:112px}
+  .eur input{width:100%; height:46px; padding:0 32px 0 12px; border:1px solid transparent; border-radius:12px; background:var(--sand); text-align:right;
+    font:600 19px/1 var(--display); letter-spacing:-.02em; font-variant-numeric:tabular-nums; -moz-appearance:textfield; appearance:textfield; transition:background .2s, border-color .2s, box-shadow .2s}
+  .eur input::-webkit-inner-spin-button, .eur input::-webkit-outer-spin-button{-webkit-appearance:none; margin:0}
+  .eur::after{content:"€"; position:absolute; right:13px; top:50%; transform:translateY(-50%); font-size:16px; font-weight:500; color:var(--graphite); pointer-events:none}
+  @media (max-width:420px){ .tarif{padding-left:12px} .tarif > span{font-size:14px} .eur{width:96px} }
+  .grille{margin-top:14px; border-radius:18px; background:var(--pine); color:#fff; padding:18px 18px 16px}
+  .grille-h{display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap}
+  .grille-h b{font:600 17px/1.2 var(--display); letter-spacing:-.02em}
+  .grille-h small{font-size:12.5px; color:rgba(255,255,255,.66)}
+  .grille ul{list-style:none; margin-top:10px}
+  .grille li{display:flex; align-items:baseline; gap:8px; padding:7px 0; font-size:14.5px; line-height:1.35; border-top:1px solid rgba(255,255,255,.1)}
+  .grille li.n{animation:capin .45s var(--ease) both}
+  .grille li span{min-width:0}
+  .grille li i{flex:1; min-width:12px; border-bottom:1px dotted rgba(255,255,255,.3); transform:translateY(-4px)}
+  .grille li b{flex:0 0 auto; color:var(--yel); font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .grille p{font-size:12.5px; color:rgba(255,255,255,.66); margin-top:10px; line-height:1.4}
+  .grille .none{color:rgba(255,255,255,.66); font-size:14px; padding:6px 0 2px}
+
+  /* Carte du secteur */
+  .radar{background:var(--sand); border-radius:20px; padding:14px 14px 16px; margin-top:16px}
+  .radar-h{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 12px; margin-bottom:8px}
+  .radar-h b{font-size:14px; font-weight:600; display:flex; align-items:center; gap:8px; min-width:0}
+  .radar-h b i{width:10px; height:10px; border-radius:50%; background:var(--yel); box-shadow:0 0 0 2px var(--pine); flex:0 0 auto}
+  .radar-h small{font-size:13px; color:var(--graphite)}
+  .radar-in{position:relative; width:100%; max-width:470px; margin:0 auto}
+  .radar svg{width:100%; height:auto; aspect-ratio:1; overflow:hidden}
+  .radar .vg{fill:#c3c8c1; transition:fill .45s}
+  .radar .vg.in{fill:var(--pine)}
+  .radar .tl{font:500 8.4px var(--sans); fill:#959c97; letter-spacing:0; transition:fill .45s}
+  .radar .tl.in{fill:var(--ink); font-weight:600}
+  .radar .ring{fill:none; stroke:var(--hair-2); stroke-width:1; stroke-dasharray:3 5}
+  .radar .ring-l{font:500 7.6px var(--sans); fill:var(--silver)}
+  .radar .rz{fill:rgba(226,168,38,.16); stroke:var(--yel); stroke-width:1.6; vector-effect:non-scaling-stroke; transform-box:fill-box; transform-origin:center; transition:transform .7s var(--ease)}
+  .radar .riv{fill:none; stroke:#b9d0dd; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round}
+  .radar .riv-l{font:italic 500 7.8px var(--sans); fill:#7d9fb3}
+  .radar .ctry{font:600 7.4px var(--sans); letter-spacing:.2em; fill:#a9afa8}
+  .radar .pin{fill:var(--yel); stroke:var(--pine); stroke-width:1.8}
+  .radar .pin-c{fill:var(--pine)}
+  .radar .dots-cap{text-align:center; margin-top:10px}
+
+  /* Quatre ambiances, dessinées */
+  .styles{display:grid; grid-template-columns:minmax(0,1fr); gap:12px}
+  @media (min-width:640px){ .styles{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  .sty{position:relative; display:block; border:1px solid var(--hair); border-radius:18px; padding:10px 10px 14px; cursor:pointer; transition:border-color .25s, background .25s; min-width:0}
+  .sty:hover{border-color:var(--hair-2)}
+  .sty input{position:absolute; opacity:0; pointer-events:none}
+  .sty .t{display:block; position:relative; padding:12px 36px 0 6px}
+  .sty .t b{display:block; font-size:16px; font-weight:600; letter-spacing:-.016em; line-height:1.3}
+  .sty .t small{display:block; font-size:14px; color:var(--graphite); margin-top:3px; line-height:1.42}
+  .sty .tick{top:12px; right:4px}
+  .sty input:checked ~ .t .tick{background:var(--pine); box-shadow:none}
+  .sty input:checked ~ .t .tick::after{transform:rotate(-45deg) scale(1)}
+  .sty:has(input:checked){border-color:var(--pine); background:#f8f6ee}
+  .ms{position:relative; display:block; aspect-ratio:16/10; border-radius:10px; overflow:hidden; container-type:inline-size; font-family:var(--display); letter-spacing:0}
+  .ms > img{position:absolute; object-fit:cover}
+  .ms-nav{position:absolute; z-index:2; left:0; right:0; top:0; display:flex; align-items:center; gap:2cqw; padding:3.4cqw 4cqw; font-size:2.3cqw; font-weight:700; letter-spacing:.1em}
+  .ms-mk{width:5cqw; height:5cqw; border-radius:1.2cqw; flex:0 0 auto; display:block}
+  .ms-nav em{font-style:normal; white-space:nowrap}
+  .ms-btn{margin-left:auto; padding:1.2cqw 2.4cqw; border-radius:10cqw; font-size:2.1cqw; white-space:nowrap; letter-spacing:.02em}
+  .ms-hero{position:absolute; z-index:2; left:4.5cqw; top:25%; display:grid; gap:2.2cqw; justify-items:start}
+  .ms-k{font-size:2.1cqw; letter-spacing:.14em; font-weight:700; text-transform:uppercase}
+  .ms-h{font-size:6cqw; line-height:1; font-weight:600; letter-spacing:-.04em}
+  .ms-h i{font-family:var(--serif); font-weight:400; letter-spacing:-.01em}
+  .ms-cta{font-size:2.4cqw; font-weight:700; padding:1.7cqw 3.2cqw; border-radius:10cqw; white-space:nowrap; letter-spacing:.01em}
+  /* A : sapin et laiton, clair */
+  .ms-a{background:#f3f3ef; color:#0e1716}
+  .ms-a > img{top:17%; right:4cqw; width:42%; height:74%; border-radius:2cqw}
+  .ms-a .ms-btn{background:#11302c; color:#fff}
+  .ms-a .ms-k{color:#a87b22}
+  .ms-a .ms-h{max-width:48cqw}
+  .ms-a .ms-h i{color:#11302c}
+  .ms-a .ms-cta{background:#11302c; color:#fff}
+  /* B : nuit, comme le logo */
+  .ms-b{background:#002b28; color:#fff}
+  .ms-b > img{inset:0 0 0 auto; width:62%; height:100%; opacity:.9}
+  .ms-b::after{content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(90deg, #002b28 38%, rgba(0,43,40,.2))}
+  .ms-b .ms-btn{box-shadow:inset 0 0 0 .3cqw #e2a826; color:#e2a826}
+  .ms-b .ms-k{color:#e2a826}
+  .ms-b .ms-h{max-width:46cqw}
+  .ms-b .ms-h i{color:#e2a826}
+  .ms-b .ms-cta{background:#e2a826; color:#002b28}
+  /* C : urgence, jaune et noir */
+  .ms-c{background:#fff; color:#111}
+  .ms-c > img{right:0; top:0; width:40%; height:100%}
+  .ms-c .ms-nav{background:#111; color:#fff}
+  .ms-c .ms-btn{background:#ffd400; color:#111; border-radius:.8cqw}
+  .ms-c .ms-k{background:#ffd400; padding:.8cqw 1.6cqw; color:#111}
+  .ms-c .ms-h{font-size:7.4cqw; font-weight:700; text-transform:uppercase; letter-spacing:-.03em; max-width:54cqw; line-height:.92}
+  .ms-c .ms-cta{background:#111; color:#ffd400; border-radius:.8cqw; font-size:3.4cqw; padding:1.8cqw 3cqw}
+  /* D : bleu confiance */
+  .ms-d{background:#eef3f8; color:#14294a}
+  .ms-d > img{top:17%; right:4cqw; width:42%; height:74%; border-radius:6cqw 6cqw 1.5cqw 6cqw}
+  .ms-d .ms-mk{filter:hue-rotate(160deg) saturate(.7)}
+  .ms-d .ms-btn{background:#14294a; color:#fff}
+  .ms-d .ms-k{color:#3b74b5}
+  .ms-d .ms-h{max-width:46cqw}
+  .ms-d .ms-cta{background:#3b74b5; color:#fff}
+
+  /* Couleurs au choix */
+  .sw{display:flex; flex-wrap:wrap; gap:12px}
+  .sw-o{position:relative; display:block; width:44px; height:44px; border-radius:50%; background:var(--c); box-shadow:inset 0 0 0 1px rgba(0,0,0,.14); cursor:pointer; transition:transform .3s var(--spring)}
+  .sw-o:hover{transform:scale(1.06)}
+  .sw-o > input[type=radio]{position:absolute; opacity:0; pointer-events:none}
+  .sw-o:has(input[type=radio]:checked){box-shadow:inset 0 0 0 1px rgba(0,0,0,.14), 0 0 0 3px #fff, 0 0 0 5px var(--ink)}
+  .sw-o:has(input[type=radio]:checked)::after{content:""; position:absolute; left:50%; top:50%; width:13px; height:7px; margin:-6px 0 0 -7px; border:solid var(--on,#fff); border-width:0 0 2.5px 2.5px; transform:rotate(-45deg)}
+  .sw-o:has(input[type=radio]:focus-visible){outline:2px solid var(--ink); outline-offset:6px}
+  .sw-any{background:conic-gradient(#e2a826, #d7322b, #8a3fb8, #3b74b5, #2f9b6a, #e2a826)}
+  .sw-any input[type=color]{position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; border:0; padding:0}
+  .sw-l{display:flex; justify-content:space-between; gap:10px; font-size:13.5px; color:var(--graphite); margin-top:10px}
+  .colprev{margin-top:16px; border-radius:18px; overflow:hidden; border:1px solid var(--hair)}
+  .cp-in{padding:22px 20px 20px; background:var(--c1,#11302c); color:var(--t1,#fff); transition:background .4s, color .4s}
+  .cp-k{display:flex; align-items:center; gap:9px; font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; opacity:.86}
+  .cp-k img{width:24px; height:24px; border-radius:6px}
+  .cp-h{font:600 clamp(24px,3vw,30px)/1.05 var(--display); letter-spacing:-.04em; margin-top:14px}
+  .cp-h i{font-family:var(--serif); font-weight:400; color:var(--c2,#e2a826); transition:color .4s}
+  .cp-btn{display:inline-flex; align-items:center; gap:9px; margin-top:16px; height:46px; padding:0 20px; border-radius:980px; background:var(--c2,#e2a826); color:var(--t2,#002b28); font-size:15px; font-weight:600; transition:background .4s, color .4s}
+  .cp-btn svg{width:17px; height:17px}
+  .cp-l{font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--silver); padding:10px 14px; background:#fff}
+
+  .logo-q{display:flex; align-items:center; gap:14px; padding:12px 14px; border-radius:16px; background:var(--sand); margin-bottom:12px; font-size:14px; color:var(--graphite); line-height:1.45}
+  .logo-q img{width:64px; height:64px; border-radius:14px; flex:0 0 auto; object-fit:cover}
+  .logo-q img.wide{width:96px; height:64px; border-radius:12px}
+
+  /* Plan du site, qui se construit */
+  .tree{border:1px solid var(--hair); border-radius:18px; padding:14px 16px 16px; margin-top:14px; background:#fff}
+  .tree-h{display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap}
+  .tree-h b{font:600 15px/1.2 var(--display); letter-spacing:-.015em}
+  .tree-h small{font-size:13px; color:var(--graphite); font-weight:500}
+  .tree ul{list-style:none; margin-top:10px; display:grid; gap:1px; position:relative; padding-left:16px}
+  .tree ul::before{content:""; position:absolute; left:4px; top:4px; bottom:12px; width:1px; background:var(--hair-2)}
+  .tree li{position:relative; display:flex; align-items:baseline; gap:10px; min-width:0; font-size:14px; line-height:1.45; padding:3px 0}
+  .tree li::before{content:""; position:absolute; left:-12px; top:13px; width:8px; height:1px; background:var(--hair-2)}
+  .tree li .lb{flex:0 1 auto; min-width:0; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .tree li code{flex:1 1 0; min-width:0; text-align:right; font:12px/1.45 ui-monospace,"SF Mono",Consolas,monospace; color:var(--silver); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .tree li.sub{margin-left:16px}
+  .tree li.sub::before{left:-28px; width:24px}
+  .tree li.grp .lb{color:var(--graphite)}
+  .tree li.fix .lb{color:var(--graphite); font-weight:400}
+  .tree li.more .lb{color:var(--silver); font-weight:400}
+  .tree li.n{animation:capin .5s var(--ease) both}
+
+  /* Formulaire de contact : maquette sur téléphone */
+  .phone{position:relative; width:100%; max-width:280px; margin:14px auto 0; border-radius:32px; background:var(--ink); padding:9px; box-shadow:0 24px 40px -26px rgba(var(--shadow),.65)}
+  .phone-in{position:relative; border-radius:24px; background:#fff; overflow:hidden; min-height:440px; padding:18px 14px 64px}
+  .fm-top{display:flex; align-items:center; gap:7px; font:600 11.5px/1 var(--display); letter-spacing:-.01em}
+  .fm-top img{width:20px; height:20px; border-radius:5px}
+  .fm-top i{margin-left:auto; width:14px; height:9px; border-top:2px solid var(--ink); border-bottom:2px solid var(--ink)}
+  .fm-h{font:600 18px/1.12 var(--display); letter-spacing:-.03em; margin:16px 0 4px}
+  .fm-s{font-size:10.5px; color:var(--graphite); line-height:1.35}
+  .fm-row{display:grid; gap:3px; margin-top:9px}
+  .fm-row em{font-style:normal; font-size:10.5px; font-weight:500; color:var(--graphite)}
+  .fm-f{display:block; height:26px; border-radius:7px; background:var(--sand); position:relative}
+  .fm-f.big{height:50px}
+  .fm-f.sel::after{content:""; position:absolute; right:9px; top:8px; width:5px; height:5px; border:solid var(--graphite); border-width:0 1.5px 1.5px 0; transform:rotate(45deg)}
+  .fm-f.sel b{position:absolute; left:9px; top:6px; font-size:10px; font-weight:500; color:var(--ink)}
+  .fm-f.drop{background:#fff; border:1.5px dashed var(--hair-2); display:grid; place-content:center; font-size:10px; color:var(--silver)}
+  .fm-more{font-size:10.5px; color:var(--silver); margin-top:7px}
+  .fm-btn{margin-top:12px; height:34px; border-radius:9px; background:var(--pine); color:#fff; font-size:12px; font-weight:600; display:grid; place-content:center}
+  .fm-bar{position:absolute; left:10px; right:10px; bottom:10px; display:flex; gap:6px}
+  .fm-bar span{flex:1; min-width:0; height:36px; border-radius:980px; display:flex; align-items:center; justify-content:center; gap:5px; font-size:11px; font-weight:600; background:var(--pine); color:#fff; white-space:nowrap; overflow:hidden}
+  .fm-bar span.wa{background:#25d366; color:#063a1d}
+  .fm-bar span.sms{background:#fff; color:var(--ink); box-shadow:inset 0 0 0 1.5px var(--ink)}
+  .fm-bar svg{width:13px; height:13px; flex:0 0 auto}
+
+  /* Récapitulatif */
+  .recap{border-top:1px solid var(--hair)}
+  .recap section{padding:18px 0; border-bottom:1px solid var(--hair)}
+  .recap h3{display:flex; justify-content:space-between; align-items:center; gap:12px; font-size:16px; font-weight:600; letter-spacing:-.016em}
+  .recap h3 button{border:0; background:none; color:var(--yel-d); font-size:15px; font-weight:500; padding:4px 0}
+  .recap h3 button:hover{color:var(--ink)}
+  .recap dl{display:grid; gap:7px; margin-top:10px; font-size:15px; line-height:1.4}
+  .recap dl div{display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:14px}
+  .recap dt{color:var(--graphite)}
+  .recap dd{font-weight:500; overflow-wrap:anywhere; white-space:pre-line}
+  @media (max-width:520px){ .recap dl div{grid-template-columns:1fr; gap:1px} }
+  .recap .empty{color:var(--silver); font-size:15px; margin-top:6px}
+  .msg{display:none; font-size:15px; border-radius:14px; padding:12px 14px}
+  .msg.ko{display:block; background:var(--red-soft); color:#8c1f1a}
+  .msg a{color:inherit}
+  .hp{position:absolute; left:-9999px; width:1px; height:1px; opacity:0}
+
+  /* Envoyé */
+  .done .check{width:72px; height:72px}
+  .check circle{fill:none; stroke:var(--ok); stroke-width:2.5; stroke-dasharray:214; stroke-dashoffset:214; animation:draw .9s var(--ease) forwards}
+  .check path{fill:none; stroke:var(--ok); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:40; stroke-dashoffset:40; animation:draw .55s .6s var(--ease) forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .done .h{margin-top:22px}
+  .next-l{list-style:none; display:grid; gap:10px; margin-top:28px}
+  .next-l li{display:flex; gap:14px; align-items:center; padding:14px 16px; border:1px solid var(--hair); border-radius:16px; font-size:15px; line-height:1.35; animation:up .7s var(--ease) both}
+  .next-l li:nth-child(1){animation-delay:.7s} .next-l li:nth-child(2){animation-delay:.8s} .next-l li:nth-child(3){animation-delay:.9s}
+  .next-l .ic{flex:0 0 auto; width:38px; height:38px; border-radius:50%; background:var(--pine); color:var(--yel); display:grid; place-content:center}
+  .next-l .ic svg{width:18px; height:18px}
+  .next-l b{display:block; font-weight:600}
+  .next-l small{display:block; color:var(--graphite); font-size:14px}
+
+  /* ---------- Navigation ---------- */
+  .nav{display:flex; align-items:center; gap:12px; margin-top:48px; padding-top:24px; border-top:1px solid var(--hair)}
+  .saved{flex:1; font-size:13px; color:var(--silver); text-align:center; opacity:0; transition:opacity .5s}
+  .saved.show{opacity:1}
+  .back{flex:0 0 auto; width:52px; height:52px; border-radius:50%; border:1px solid var(--hair-2); background:#fff; display:grid; place-content:center; transition:background .2s}
+  .back:hover{background:var(--sand)}
+  .back svg{width:20px; height:20px}
+  @media (max-width:959px){
+    .nav{position:fixed; left:0; right:0; bottom:0; z-index:25; margin:0; padding:12px 16px calc(12px + env(safe-area-inset-bottom)); background:#fff; border-top:1px solid var(--hair)}
+    .nav .flow{flex:1; justify-content:center}
+    .saved{display:none}
+  }
+
+  /* Bouton principal : pilule bordée, cercle qui se déploie au survol */
+  .flow{position:relative; overflow:hidden; isolation:isolate; display:inline-flex; align-items:center; justify-content:center; height:52px; padding:0 54px 0 28px; border:1.5px solid var(--pine); border-radius:980px; background:#fff; color:var(--pine);
+    font-size:16px; font-weight:600; white-space:nowrap; transition:border-radius .8s var(--ease), color .45s var(--ease)}
+  .flow .circle{position:absolute; left:50%; top:50%; z-index:-1; width:24px; height:24px; margin:-12px 0 0 -12px; border-radius:50%; background:var(--pine); transform:scale(0); transition:transform .8s var(--ease)}
+  .flow .lbl{transition:transform .8s var(--spring)}
+  .flow .ar{position:absolute; top:50%; width:18px; height:18px; margin-top:-9px; transition:transform .8s var(--ease), opacity .45s}
+  .flow .ar svg{width:18px; height:18px}
+  .flow .ar-r{right:22px}
+  .flow .ar-l{left:20px; opacity:0; transform:translateX(-36px); color:var(--yel)}
+  @media (hover:hover){
+    .flow:hover{border-radius:14px; color:#fff}
+    .flow:hover .circle{transform:scale(22)}
+    .flow:hover .lbl{transform:translateX(12px)}
+    .flow:hover .ar-r{opacity:0; transform:translateX(36px)}
+    .flow:hover .ar-l{opacity:1; transform:none}
+  }
+  @media (hover:none){ .flow{background:var(--pine); color:#fff} .flow .ar-r{color:var(--yel)} }
+  .flow:disabled{opacity:.6; cursor:default}
+
+  footer{text-align:center; color:var(--silver); font-size:13px; padding:28px 20px 120px}
+  @media (min-width:960px){ footer{padding:16px 20px 32px} }
+
+  @media (prefers-reduced-motion:reduce){
+    *, *::before, *::after{animation-duration:.01ms !important; animation-delay:0s !important; animation-iteration-count:1 !important; transition-duration:.01ms !important}
+  }
+</style>
+</head>
+<body class="intro">
+
+<header class="top">
+  <div class="top-in">
+    <span class="tlogo" data-logo></span>
+    <span class="tsep" aria-hidden="true"></span>
+    <span class="ttl">Votre nouveau site</span>
+    <span class="prog" aria-hidden="true"><span class="prog-t" id="stepname"></span><span class="segs" id="segs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+  </div>
+</header>
+
+<div class="stage">
+  <div class="photo" id="photo"><div class="cap" id="cap"><p></p></div></div>
+
+  <main class="main">
+    <div class="inner">
+
+      <!-- Accueil -->
+      <section class="screen" id="intro" data-photo="accueil" data-cap="Porte claquée, clé perdue&nbsp;: votre futur client vous cherche sur son téléphone, sur le palier.">
+        <div class="brand" data-logo></div>
+        <p class="with">Préparé avec LinkedIA</p>
+        <h1 class="h1" tabindex="-1"><span class="mask"><span>Montons votre</span></span><span class="mask"><span>site <em class="sf">ensemble.</em></span></span></h1>
+        <p class="lead">J’ai relu topdepannage69.com&nbsp;: vos interventions, vos engagements, vos coordonnées. Ce qui y figure déjà est <b>coché d’avance</b>&nbsp;: vous corrigez, vous enlevez, vous ajoutez. Comptez une dizaine de minutes, tout s’enregistre au fur et à mesure.</p>
+        <div class="cta">
+          <button type="button" class="flow" id="start"><span class="circle"></span><i class="ar ar-l" data-i="arrow-r"></i><span class="lbl">Commencer</span><i class="ar ar-r" data-i="arrow-r"></i></button>
+          <span class="small" id="resumeNote">Vous pouvez vous arrêter et reprendre plus tard.</span>
+        </div>
+        <p class="path-h">Au programme</p>
+        <ol class="path" id="path">
+          <li><span class="ic" data-i="key"></span>Vos interventions</li>
+          <li><span class="ic" data-i="clock"></span>Urgences et horaires</li>
+          <li><span class="ic" data-i="euro"></span>Vos tarifs</li>
+          <li><span class="ic" data-i="pin"></span>Votre secteur</li>
+          <li><span class="ic" data-i="user"></span>Votre entreprise</li>
+          <li><span class="ic" data-i="palette"></span>Le style et les couleurs</li>
+          <li><span class="ic" data-i="layout"></span>Le contenu du site</li>
+          <li><span class="ic" data-i="flag"></span>Pour finir</li>
+        </ol>
+      </section>
+
+      <form id="f" novalidate>
+
+        <!-- 1. Interventions -->
+        <section class="step" data-k="interventions" data-title="Vos interventions" data-photo="cle-serrure" data-cap="On ne montre que ce que vous faites vraiment, et ce que vous voulez faire davantage.">
+          <p class="eyebrow">Vos interventions</p>
+          <h2 class="h" tabindex="-1"><span class="mask"><span>Qu’est-ce que vous faites, <span class="nw">exactement&nbsp;?</span></span></span></h2>
+          <p class="lead">Ce que dit votre site actuel est déjà coché. Décochez ce que vous ne faites pas, ajoutez le reste.</p>
+          <div class="qs">
+            <div class="q">
+              <span class="ql">Vos interventions</span>
+              <div class="cards c2" data-g="Interventions">
+                <label class="card"><input type="checkbox" name="inter" value="Ouverture de porte" checked><span class="ic" data-i="door"></span><span class="t"><b>Ouverture de porte<span class="badge was">Site actuel</span></b><small>Porte claquée ou fermée à clé, clés perdues ou volées</small></span><span class="tick"></span></label>
+                <label class="card"><input type="checkbox" name="inter" value="Changement de serrure" checked><span class="ic" data-i="lock"></span><span class="t"><b>Changement de serrure<span class="badge was">Site actuel</span></b><small>Cylindre, serrure en applique, multipoints</small></span><span class="tick"></span></label>
+                <label class="card"><input type="checkbox" name="inter" value="Sécurisation et renforcement de porte" checked><span class="ic" data-i="shield"></span><span class="t"><b>Sécurisation, renfort<span class="badge was">Site actuel</span></b><small>Cornières anti-pince, blindage, serrure 3 ou 5 points</small></span><span class="tick"></span></label>
+                <label class="card"><input type="checkbox" name="inter" value="Intervention après cambriolage ou effraction" checked><span class="ic" data-i="alert"></span><span class="t"><b>Après un cambriolage<span class="badge was">Site actuel</span></b><small>Mise en sécurité, fermeture provisoire, effraction</small></span><span class="tick"></span></label>
+                <label class="card"><input type="checkbox" name="inter" value="Serrure bloquée ou clé cassée"><span class="ic" data-i="tools"></span><span class="t"><b>Serrure bloquée, clé cassée</b><small>Extraction, déblocage, réparation sur place</small></span><span class="tick"></span></label>
+                <label class="card"><input type="checkbox" name="inter" value="Porte blindée"><span class="ic" data-i="vault"></span><span class="t"><b>Porte blindée</b><small>Fourniture et pose d’un bloc-porte</small></span><span class="tick"></span></label>
+                <label class="card"><input type="checkbox" name="inter" value="Rideau métallique"><span class="ic" data-i="shutter"></span><span class="t"><b>Rideau métallique</b><small>Commerces&nbsp;: déblocage, serrure, moteur</small></span><span class="tick"></span></label>
+                <label class="card"><input type="checkbox" name="inter" value="Coffre-fort"><span class="ic" data-i="safe"></span><span class="t"><b>Coffre-fort</b><small>Ouverture et installation</small></span><span class="tick"></span></label>
+                <label class="card"><input type="checkbox" name="inter" value="Boîte aux lettres"><span class="ic" data-i="mailbox"></span><span class="t"><b>Boîte aux lettres</b><small>Serrure, remplacement</small></span><span class="tick"></span></label>
+                <label class="card"><input type="checkbox" name="inter" value="Reproduction de clés"><span class="ic" data-i="key"></span><span class="t"><b>Double de clés</b><small>Clés simples et clés de sécurité</small></span><span class="tick"></span></label>
+                <label class="card"><input type="checkbox" name="inter" value="Vitrerie"><span class="ic" data-i="glass"></span><span class="t"><b>Vitrerie</b><small>Vitre cassée après une effraction</small></span><span class="tick"></span></label>
+                <label class="card"><input type="checkbox" name="inter" value="Digicode, interphone, contrôle d’accès"><span class="ic" data-i="keypad"></span><span class="t"><b>Digicode, interphone</b><small>Contrôle d’accès, ventouses</small></span><span class="tick"></span></label>
+                <label class="card wide"><input type="checkbox" name="inter" value="Autre"><span class="ic" data-i="plus"></span><span class="t"><b>Autre chose</b><small>Volets roulants, ferme-porte, serrurerie métallique…</small></span><span class="tick"></span></label>
+              </div>
+              <label class="fld sub"><span>Précisez, si besoin</span><input type="text" id="inter_autre" data-l="Autres interventions" placeholder="ex. volets roulants, portes de garage"></label>
+            </div>
+
+            <div class="q">
+              <span class="ql">Votre intervention phare</span>
+              <p class="hint">Celle qu’on voit en premier en ouvrant le site.</p>
+              <div class="chips" data-g="Intervention phare">
+                <label class="chip" data-p="Ouverture de porte"><input type="radio" name="phare" value="Ouverture de porte" checked>Ouverture de porte</label>
+                <label class="chip" data-p="Changement de serrure"><input type="radio" name="phare" value="Changement de serrure">Changement de serrure</label>
+                <label class="chip" data-p="Sécurisation et renforcement de porte"><input type="radio" name="phare" value="Sécurisation et renforcement de porte">Sécurisation</label>
+                <label class="chip" data-p="Intervention après cambriolage ou effraction"><input type="radio" name="phare" value="Intervention après cambriolage ou effraction">Après un cambriolage</label>
+                <label class="chip" data-p="Serrure bloquée ou clé cassée"><input type="radio" name="phare" value="Serrure bloquée ou clé cassée">Serrure bloquée</label>
+                <label class="chip" data-p="Porte blindée"><input type="radio" name="phare" value="Porte blindée">Porte blindée</label>
+                <label class="chip" data-p="Rideau métallique"><input type="radio" name="phare" value="Rideau métallique">Rideau métallique</label>
+                <label class="chip" data-p="Coffre-fort"><input type="radio" name="phare" value="Coffre-fort">Coffre-fort</label>
+              </div>
+            </div>
+
+            <div class="q">
+              <span class="ql">Vos clients</span>
+              <p class="hint">Votre site actuel parle de «&nbsp;partenariats de long terme avec l’ensemble des assureurs, des mutuelles et des courtiers&nbsp;».</p>
+              <div class="chips" data-g="Clients">
+                <label class="chip"><input type="checkbox" name="cible" value="Particuliers" checked>Particuliers</label>
+                <label class="chip"><input type="checkbox" name="cible" value="Assureurs, mutuelles et courtiers" checked>Assureurs, mutuelles, courtiers</label>
+                <label class="chip"><input type="checkbox" name="cible" value="Commerces">Commerces</label>
+                <label class="chip"><input type="checkbox" name="cible" value="Bureaux et entreprises">Bureaux et entreprises</label>
+                <label class="chip"><input type="checkbox" name="cible" value="Syndics et bailleurs">Syndics et bailleurs</label>
+                <label class="chip"><input type="checkbox" name="cible" value="Agences immobilières">Agences immobilières</label>
+                <label class="chip"><input type="checkbox" name="cible" value="Conciergeries et locations Airbnb">Conciergeries, Airbnb</label>
+              </div>
+            </div>
+
+            <label class="fld"><span>Les demandes que vous ne voulez plus recevoir</span><input type="text" id="refus" data-l="Demandes à éviter" placeholder="ex. coffres-forts, déplacements au-delà de 20 km"></label>
+          </div>
+        </section>
+
+        <!-- 2. Urgences et horaires -->
+        <section class="step" data-k="urgence" data-title="Urgences et horaires" data-photo="nuit" data-cap="À deux heures du matin, on appelle le premier numéro qui rassure.">
+          <p class="eyebrow">Urgences et horaires</p>
+          <h2 class="h" tabindex="-1"><span class="mask"><span>Quand peut-on <span class="nw">vous appeler&nbsp;?</span></span></span></h2>
+          <div class="qs">
+            <div class="q">
+              <span class="ql">Vous êtes joignable…</span>
+              <div class="cards" data-g="Disponibilité">
+                <label class="card"><input type="radio" name="dispo" value="24 h/24, 7 j/7" checked><span class="ic" data-i="moon"></span><span class="t"><b>24&nbsp;h/24, 7&nbsp;j/7<span class="badge was">Site actuel</span></b><small>Nuits, dimanches et jours fériés compris.</small></span><span class="tick"></span></label>
+                <label class="card"><input type="radio" name="dispo" value="Tous les jours, mais pas la nuit"><span class="ic" data-i="sun"></span><span class="t"><b>Tous les jours, mais pas la nuit</b><small>Par exemple de 7&nbsp;h à 22&nbsp;h.</small></span><span class="tick"></span></label>
+                <label class="card"><input type="radio" name="dispo" value="En semaine, urgences le week-end"><span class="ic" data-i="calendar"></span><span class="t"><b>En semaine, urgences le week-end</b><small>Horaires d’atelier, astreinte pour les urgences.</small></span><span class="tick"></span></label>
+              </div>
+              <label class="fld sub" id="horairesQ" hidden><span>Vos horaires</span><input type="text" id="horaires" data-l="Horaires" placeholder="ex. tous les jours de 7 h à 22 h"></label>
+            </div>
+
+            <div class="q">
+              <span class="ql">Qui décroche le téléphone&nbsp;?</span>
+              <p class="hint">Un client bloqué dehors veut parler au serrurier, pas à une plateforme. Si c’est vous, on le dit.</p>
+              <div class="chips" data-g="Qui décroche">
+                <label class="chip"><input type="radio" name="decroche" value="Moi, directement">Moi, directement</label>
+                <label class="chip"><input type="radio" name="decroche" value="Un technicien de l’équipe">Un technicien</label>
+                <label class="chip"><input type="radio" name="decroche" value="Un secrétariat">Un secrétariat</label>
+                <label class="chip"><input type="radio" name="decroche" value="Ça dépend de l’heure">Ça dépend de l’heure</label>
+              </div>
+            </div>
+
+            <div class="q">
+              <span class="ql">Le délai d’arrivée à afficher</span>
+              <div class="amount"><output id="delaiOut">30&nbsp;min</output><span id="delaiSub">en moyenne · faites glisser pour choisir</span></div>
+              <div class="range"><input type="range" id="delai_range" min="15" max="90" step="5" value="30" aria-label="Délai d’arrivée moyen, en minutes"></div>
+              <div class="range-l"><span>15&nbsp;min</span><span>1&nbsp;h&nbsp;30</span></div>
+              <input type="hidden" id="delai_val" data-l="Délai d’arrivée affiché">
+              <div class="chips free-row" data-g="Délai"><label class="chip"><input type="checkbox" id="delai_non" name="delai_non" value="Ne pas afficher de délai">Ne pas afficher de délai</label></div>
+              <div class="est" id="delaiPrev"><span>Sur le site&nbsp;:</span><b id="delaiTxt"></b></div>
+              <p class="dots-cap">Affichez un délai que vous tenez aussi un samedi soir&nbsp;: un délai dépassé, c’est un avis à une étoile.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Tarifs -->
+        <section class="step" data-k="tarifs" data-title="Vos tarifs" data-photo="cles" data-cap="Des prix clairs&nbsp;: c’est ce qui vous sépare des arnaques dont tout le monde a entendu parler.">
+          <p class="eyebrow">Vos tarifs</p>
+          <h2 class="h" tabindex="-1"><span class="mask"><span>Combien ça coûte, <span class="nw">au juste&nbsp;?</span></span></span></h2>
+          <div class="qs">
+            <p class="note info"><i data-i="info"></i><span><b>La loi le demande</b> (arrêté du 24&nbsp;janvier 2017)&nbsp;: un serrurier affiche les prix de ses principales prestations sur son site, et remet un devis détaillé avant les travaux. C’est aussi ce qui rassure le plus un client qui a peur de se faire avoir.</span></p>
+
+            <div class="q">
+              <span class="ql">Vos prix de départ, TTC</span>
+              <p class="hint">Laissez vide ce que vous ne faites pas. Ce sont des prix «&nbsp;à partir de&nbsp;»&nbsp;: le devis sur place fait foi.</p>
+              <div class="tarifs">
+                <label class="tarif"><span>Déplacement<small>Lyon et Villeurbanne</small></span><span class="eur"><input type="number" id="p_depl" min="0" step="1" inputmode="numeric" placeholder="—" data-l="Déplacement" data-u="€"></span></label>
+                <label class="tarif"><span>Ouverture de porte claquée<small>En journée</small></span><span class="eur"><input type="number" id="p_claq" min="0" step="1" inputmode="numeric" placeholder="—" data-l="Porte claquée, en journée" data-u="€"></span></label>
+                <label class="tarif"><span>Ouverture de porte claquée<small>Nuit, dimanche, jour férié</small></span><span class="eur"><input type="number" id="p_claq_n" min="0" step="1" inputmode="numeric" placeholder="—" data-l="Porte claquée, nuit et dimanche" data-u="€"></span></label>
+                <label class="tarif"><span>Ouverture de porte fermée à clé<small>En journée</small></span><span class="eur"><input type="number" id="p_cle" min="0" step="1" inputmode="numeric" placeholder="—" data-l="Porte fermée à clé" data-u="€"></span></label>
+                <label class="tarif"><span>Cylindre standard<small>Fourni et posé</small></span><span class="eur"><input type="number" id="p_cyl" min="0" step="1" inputmode="numeric" placeholder="—" data-l="Cylindre standard posé" data-u="€"></span></label>
+                <label class="tarif"><span>Cylindre haute sécurité<small>Certifié A2P, fourni et posé</small></span><span class="eur"><input type="number" id="p_a2p" min="0" step="1" inputmode="numeric" placeholder="—" data-l="Cylindre A2P posé" data-u="€"></span></label>
+                <label class="tarif"><span>Main-d’œuvre<small>Par heure</small></span><span class="eur"><input type="number" id="p_heure" min="0" step="1" inputmode="numeric" placeholder="—" data-l="Main-d’œuvre par heure" data-u="€"></span></label>
+              </div>
+              <div class="caps" style="margin-top:10px">
+                <div class="capr"><span><i data-i="moon"></i>Majoration nuit et dimanche</span><div class="stp" data-step="10"><button type="button" class="stp-b" data-d="-1" aria-label="10 % de moins"></button><input type="number" id="k_maj" min="0" inputmode="numeric" placeholder="0" data-l="Majoration nuit et dimanche" data-u="%" aria-label="Majoration de nuit, en pourcentage"><span class="u">%</span><button type="button" class="stp-b" data-d="1" aria-label="10 % de plus"></button></div></div>
+              </div>
+              <p class="kpis-l">Aperçu sur le site</p>
+              <div class="grille" id="grille" aria-hidden="true"></div>
+            </div>
+
+            <div class="q">
+              <span class="ql">Le prix est annoncé au téléphone&nbsp;?</span>
+              <p class="hint">Avant même de vous déplacer. Contre la peur de l’arnaque, c’est l’argument numéro un.</p>
+              <div class="seg" data-g="Prix au téléphone">
+                <label><input type="radio" name="prixtel" value="Oui, toujours">Oui, toujours</label>
+                <label><input type="radio" name="prixtel" value="Une fourchette">Une fourchette</label>
+                <label><input type="radio" name="prixtel" value="Non, sur place">Non, sur place</label>
+              </div>
+            </div>
+
+            <div class="q">
+              <span class="ql">Un devis écrit avant les travaux&nbsp;?</span>
+              <div class="seg" data-g="Devis écrit">
+                <label><input type="radio" name="devis" value="Oui, toujours">Oui, toujours</label>
+                <label><input type="radio" name="devis" value="Pas toujours">Pas toujours</label>
+              </div>
+              <p class="note warn fx" id="devisNote" hidden><i data-i="info"></i><span>Il est obligatoire, même en urgence et dès le premier euro. Je peux vous préparer un modèle de devis à remplir sur le téléphone, en deux minutes devant le client.</span></p>
+            </div>
+
+            <div class="q">
+              <span class="ql">Les paiements acceptés</span>
+              <div class="chips" data-g="Paiements">
+                <label class="chip"><input type="checkbox" name="paiement" value="Carte bancaire">Carte bancaire</label>
+                <label class="chip"><input type="checkbox" name="paiement" value="Espèces">Espèces</label>
+                <label class="chip"><input type="checkbox" name="paiement" value="Chèque">Chèque</label>
+                <label class="chip"><input type="checkbox" name="paiement" value="Virement">Virement</label>
+                <label class="chip"><input type="checkbox" name="paiement" value="Paiement en plusieurs fois">En plusieurs fois</label>
+              </div>
+            </div>
+
+            <div class="q">
+              <span class="ql">Et l’assurance&nbsp;?</span>
+              <p class="hint">Votre site actuel annonce «&nbsp;prise en charge à 100&nbsp;% (hors franchise)&nbsp;». Comment ça se passe, concrètement&nbsp;?</p>
+              <div class="cards" data-g="Assurance">
+                <label class="card"><input type="radio" name="assur" value="Le client paie, je lui donne la facture pour son assurance"><span class="ic" data-i="file"></span><span class="t"><b>Le client paie, puis se fait rembourser</b><small>Je lui remets une facture détaillée pour son assurance.</small></span><span class="tick"></span></label>
+                <label class="card"><input type="radio" name="assur" value="Je suis payé directement par l’assurance"><span class="ic" data-i="shield"></span><span class="t"><b>L’assurance me paie directement</b><small>Le client n’avance rien, sauf la franchise.</small></span><span class="tick"></span></label>
+                <label class="card"><input type="radio" name="assur" value="Les deux, selon l’assurance"><span class="ic" data-i="route"></span><span class="t"><b>Les deux, selon l’assurance</b><small>Ça dépend du contrat du client.</small></span><span class="tick"></span></label>
+              </div>
+              <p class="note">La prise en charge dépend du contrat de chaque client. Sur le nouveau site, on l’écrit de façon exacte, pour qu’aucun client ne se sente trompé.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Secteur -->
+        <section class="step" data-k="secteur" data-title="Votre secteur" data-photo="lyon" data-cap="«&nbsp;Lyon et ses environs&nbsp;», oui. Mais lesquels&nbsp;? Google veut des noms de villes.">
+          <p class="eyebrow">Votre secteur</p>
+          <h2 class="h" tabindex="-1"><span class="mask"><span>Jusqu’où vous <span class="nw">déplacez-vous&nbsp;?</span></span></span></h2>
+          <div class="qs">
+            <p class="note info"><i data-i="info"></i><span>Votre site actuel parle de <b>Cannes</b>&nbsp;: «&nbsp;Top Dépannage à Cannes&nbsp;», «&nbsp;la référence cannoise&nbsp;». C’est une erreur de texte, à corriger&nbsp;: elle brouille Google sur votre vrai secteur.</span></p>
+
+            <div class="q">
+              <span class="ql">Votre rayon d’intervention</span>
+              <div class="amount"><output id="rayonOut">12&nbsp;km</output><span id="rayonSub">autour de Villeurbanne</span></div>
+              <div class="range"><input type="range" id="rayon_range" min="3" max="30" step="1" value="12" aria-label="Rayon d’intervention en kilomètres"></div>
+              <div class="range-l"><span>3&nbsp;km</span><span>30&nbsp;km</span></div>
+              <input type="hidden" id="rayon_val" data-l="Rayon d’intervention">
+              <div class="radar" aria-hidden="true">
+                <div class="radar-h"><b><i></i>Villeurbanne</b><small>14 rue Charles Robin</small></div>
+                <div class="radar-in">
+                  <svg viewBox="-150 -150 300 300" id="map">
+                    <g id="mapRivers"></g>
+                    <circle class="ring" r="23"/><circle class="ring" r="46"/><circle class="ring" r="92"/><circle class="ring" r="138"/>
+                    <text class="ring-l" x="3" y="-48">10 km</text><text class="ring-l" x="3" y="-94">20 km</text><text class="ring-l" x="3" y="-140">30 km</text>
+                    <circle class="rz" id="rz" r="138"/>
+                    <g id="mapTowns"></g>
+                    <circle class="pin" r="5.5"/><circle class="pin-c" r="1.8"/>
+                  </svg>
+                </div>
+                <p class="dots-cap" id="zoneCap"></p>
+              </div>
+            </div>
+
+            <div class="q">
+              <span class="ql">Les communes à citer sur le site</span>
+              <p class="hint">Ce sont elles que Google associera à votre nom. Cochez celles où vous voulez des interventions.</p>
+              <div class="chips" data-g="Communes citées" id="cities">
+                <label class="chip" data-t="Lyon 1er"><input type="checkbox" name="ville" value="Lyon 1er" checked>Lyon 1er</label>
+                <label class="chip" data-t="Lyon 2e"><input type="checkbox" name="ville" value="Lyon 2e" checked>Lyon 2e</label>
+                <label class="chip" data-t="Lyon 3e"><input type="checkbox" name="ville" value="Lyon 3e" checked>Lyon 3e</label>
+                <label class="chip" data-t="Lyon 4e"><input type="checkbox" name="ville" value="Lyon 4e" checked>Lyon 4e</label>
+                <label class="chip" data-t="Lyon 5e"><input type="checkbox" name="ville" value="Lyon 5e" checked>Lyon 5e</label>
+                <label class="chip" data-t="Lyon 6e"><input type="checkbox" name="ville" value="Lyon 6e" checked>Lyon 6e</label>
+                <label class="chip" data-t="Lyon 7e"><input type="checkbox" name="ville" value="Lyon 7e" checked>Lyon 7e</label>
+                <label class="chip" data-t="Lyon 8e"><input type="checkbox" name="ville" value="Lyon 8e" checked>Lyon 8e</label>
+                <label class="chip" data-t="Lyon 9e"><input type="checkbox" name="ville" value="Lyon 9e" checked>Lyon 9e</label>
+                <label class="chip" data-t="Villeurbanne"><input type="checkbox" name="ville" value="Villeurbanne" checked>Villeurbanne</label>
+                <label class="chip" data-t="Vaulx-en-Velin"><input type="checkbox" name="ville" value="Vaulx-en-Velin">Vaulx-en-Velin</label>
+                <label class="chip" data-t="Bron"><input type="checkbox" name="ville" value="Bron">Bron</label>
+                <label class="chip" data-t="Caluire-et-Cuire"><input type="checkbox" name="ville" value="Caluire-et-Cuire">Caluire-et-Cuire</label>
+                <label class="chip" data-t="Rillieux-la-Pape"><input type="checkbox" name="ville" value="Rillieux-la-Pape">Rillieux-la-Pape</label>
+                <label class="chip" data-t="Décines-Charpieu"><input type="checkbox" name="ville" value="Décines-Charpieu">Décines-Charpieu</label>
+                <label class="chip" data-t="Vénissieux"><input type="checkbox" name="ville" value="Vénissieux">Vénissieux</label>
+                <label class="chip" data-t="Saint-Fons"><input type="checkbox" name="ville" value="Saint-Fons">Saint-Fons</label>
+                <label class="chip" data-t="Oullins-Pierre-Bénite"><input type="checkbox" name="ville" value="Oullins-Pierre-Bénite">Oullins-Pierre-Bénite</label>
+                <label class="chip" data-t="Sainte-Foy-lès-Lyon"><input type="checkbox" name="ville" value="Sainte-Foy-lès-Lyon">Sainte-Foy-lès-Lyon</label>
+                <label class="chip" data-t="Tassin-la-Demi-Lune"><input type="checkbox" name="ville" value="Tassin-la-Demi-Lune">Tassin-la-Demi-Lune</label>
+                <label class="chip" data-t="Écully"><input type="checkbox" name="ville" value="Écully">Écully</label>
+                <label class="chip" data-t="Champagne-au-Mont-d’Or"><input type="checkbox" name="ville" value="Champagne-au-Mont-d’Or">Champagne-au-Mont-d’Or</label>
+                <label class="chip" data-t="Sathonay-Camp"><input type="checkbox" name="ville" value="Sathonay-Camp">Sathonay-Camp</label>
+                <label class="chip" data-t="Meyzieu"><input type="checkbox" name="ville" value="Meyzieu">Meyzieu</label>
+                <label class="chip" data-t="Chassieu"><input type="checkbox" name="ville" value="Chassieu">Chassieu</label>
+                <label class="chip" data-t="Saint-Priest"><input type="checkbox" name="ville" value="Saint-Priest">Saint-Priest</label>
+                <label class="chip" data-t="Genas"><input type="checkbox" name="ville" value="Genas">Genas</label>
+                <label class="chip" data-t="Fontaines-sur-Saône"><input type="checkbox" name="ville" value="Fontaines-sur-Saône">Fontaines-sur-Saône</label>
+                <label class="chip" data-t="Francheville"><input type="checkbox" name="ville" value="Francheville">Francheville</label>
+                <label class="chip" data-t="Dardilly"><input type="checkbox" name="ville" value="Dardilly">Dardilly</label>
+                <label class="chip" data-t="Saint-Genis-Laval"><input type="checkbox" name="ville" value="Saint-Genis-Laval">Saint-Genis-Laval</label>
+                <label class="chip" data-t="Corbas"><input type="checkbox" name="ville" value="Corbas">Corbas</label>
+                <label class="chip" data-t="Feyzin"><input type="checkbox" name="ville" value="Feyzin">Feyzin</label>
+                <label class="chip" data-t="Mions"><input type="checkbox" name="ville" value="Mions">Mions</label>
+                <label class="chip" data-t="Limonest"><input type="checkbox" name="ville" value="Limonest">Limonest</label>
+                <label class="chip" data-t="Miribel"><input type="checkbox" name="ville" value="Miribel">Miribel</label>
+                <label class="chip" data-t="Neuville-sur-Saône"><input type="checkbox" name="ville" value="Neuville-sur-Saône">Neuville-sur-Saône</label>
+                <label class="chip"><input type="checkbox" name="ville" value="Toute la Métropole de Lyon">Toute la Métropole</label>
+              </div>
+              <button type="button" class="mini-btn" id="pickCities"><i data-i="target"></i><span>Cocher les communes de mon rayon</span></button>
+            </div>
+
+            <div class="q">
+              <span class="ql">Et en dehors de ce secteur&nbsp;?</span>
+              <div class="seg" data-g="Hors secteur">
+                <label><input type="radio" name="hors" value="Non">Non</label>
+                <label><input type="radio" name="hors" value="Oui, avec un supplément">Avec supplément</label>
+                <label><input type="radio" name="hors" value="Au cas par cas">Au cas par cas</label>
+              </div>
+            </div>
+
+            <label class="fld"><span>Une remarque sur votre secteur&nbsp;?</span><input type="text" id="secteur_note" data-l="Remarque sur le secteur" placeholder="ex. je vais aussi jusqu’à Villefranche"></label>
+          </div>
+        </section>
+
+        <!-- 5. Entreprise -->
+        <section class="step" data-k="entreprise" data-title="Votre entreprise" data-photo="marque" data-cap="Derrière le numéro, il y a quelqu’un&nbsp;: c’est ça qui donne envie d’appeler.">
+          <p class="eyebrow">Votre entreprise</p>
+          <h2 class="h" tabindex="-1"><span class="mask"><span>Qui se cache derrière <span class="nw">Top Dépannage&nbsp;?</span></span></span></h2>
+          <div class="qs">
+            <div class="q">
+              <span class="ql">Qui présente-t-on sur le site&nbsp;?</span>
+              <div class="cards" data-g="Présenté sur le site">
+                <label class="card"><input type="radio" name="visage" value="Vous, avec votre prénom et votre photo"><span class="ic" data-i="user"></span><span class="t"><b>Vous, avec votre prénom<span class="badge">Le plus rassurant</span></b><small>Votre photo et deux lignes sur votre parcours.</small></span><span class="tick"></span></label>
+                <label class="card"><input type="radio" name="visage" value="L’équipe"><span class="ic" data-i="users"></span><span class="t"><b>L’équipe</b><small>Une photo de groupe, devant le camion par exemple.</small></span><span class="tick"></span></label>
+                <label class="card"><input type="radio" name="visage" value="Pas de visage, seulement la marque"><span class="ic" data-i="key"></span><span class="t"><b>Pas de visage</b><small>Seulement la marque Top Dépannage.</small></span><span class="tick"></span></label>
+              </div>
+              <label class="fld sub"><span>Votre prénom (et votre nom, si vous voulez)</span><input type="text" id="prenom" data-l="Prénom affiché" autocomplete="name"></label>
+            </div>
+
+            <div class="q">
+              <span class="ql">La photo du technicien sur votre site actuel</span>
+              <div class="logo-q"><img class="wide" src="img/technicien.webp" alt="Photo d’un technicien souriant, sur le site actuel" decoding="async"><span>C’est vous, ou quelqu’un de votre équipe&nbsp;?</span></div>
+              <div class="seg" data-g="Photo du site actuel">
+                <label><input type="radio" name="photo_tech" value="C’est moi">C’est moi</label>
+                <label><input type="radio" name="photo_tech" value="Un collègue">Un collègue</label>
+                <label><input type="radio" name="photo_tech" value="Une photo d’illustration">Une illustration</label>
+              </div>
+              <p class="note" id="techNote" hidden>On la remplacera par une vraie photo de vous ou de votre camion&nbsp;: sur un site de serrurier, un vrai visage rassure plus qu’une photo d’illustration. Une photo prise au téléphone suffit.</p>
+            </div>
+
+            <label class="fld"><span>Votre parcours, en deux ou trois phrases</span><small>Comment vous êtes devenu serrurier, depuis quand, ce qui vous tient à cœur.</small><textarea id="parcours" data-l="Parcours à raconter" placeholder="Serrurier depuis…, j’ai monté Top Dépannage pour…"></textarea></label>
+
+            <div class="q">
+              <span class="ql">Vos chiffres clés</span>
+              <p class="hint">Laissez à zéro ce que vous ne voulez pas afficher.</p>
+              <div class="caps">
+                <div class="capr"><span><i data-i="calendar"></i>Année de création</span><div class="stp" data-step="1"><button type="button" class="stp-b" data-d="-1" aria-label="Un an de moins"></button><input type="number" id="k_annee" min="0" inputmode="numeric" placeholder="0" data-l="Année de création" aria-label="Année de création"><button type="button" class="stp-b" data-d="1" aria-label="Un an de plus"></button></div></div>
+                <div class="capr"><span><i data-i="tools"></i>Vos années de métier</span><div class="stp" data-step="1"><button type="button" class="stp-b" data-d="-1" aria-label="Un an de moins"></button><input type="number" id="k_metier" min="0" inputmode="numeric" placeholder="0" data-l="Années de métier" aria-label="Années de métier"><button type="button" class="stp-b" data-d="1" aria-label="Un an de plus"></button></div></div>
+                <div class="capr"><span><i data-i="users"></i>Techniciens sur la route</span><div class="stp" data-step="1"><button type="button" class="stp-b" data-d="-1" aria-label="Un technicien de moins"></button><input type="number" id="k_tech" min="0" inputmode="numeric" placeholder="0" data-l="Techniciens" aria-label="Nombre de techniciens"><button type="button" class="stp-b" data-d="1" aria-label="Un technicien de plus"></button></div></div>
+                <div class="capr"><span><i data-i="door"></i>Interventions par mois</span><div class="stp" data-step="10"><button type="button" class="stp-b" data-d="-1" aria-label="Dix interventions de moins"></button><input type="number" id="k_inter" min="0" inputmode="numeric" placeholder="0" data-l="Interventions par mois" aria-label="Interventions par mois"><button type="button" class="stp-b" data-d="1" aria-label="Dix interventions de plus"></button></div></div>
+              </div>
+              <p class="kpis-l">Aperçu sur le site</p>
+              <div class="kpis" id="kpis" aria-hidden="true"></div>
+            </div>
+
+            <div class="q">
+              <span class="ql">Ce qui vous distingue</span>
+              <p class="hint">Les six premiers viennent de votre site actuel.</p>
+              <div class="chips" data-g="Atouts">
+                <label class="chip"><input type="checkbox" name="atouts" value="Disponible 24 h/24 et 7 j/7" checked>24&nbsp;h/24 et 7&nbsp;j/7</label>
+                <label class="chip"><input type="checkbox" name="atouts" value="Intervention rapide" checked>Intervention rapide</label>
+                <label class="chip"><input type="checkbox" name="atouts" value="Partenaire des assureurs, mutuelles et courtiers" checked>Partenaire des assureurs</label>
+                <label class="chip"><input type="checkbox" name="atouts" value="Matériel certifié" checked>Matériel certifié</label>
+                <label class="chip"><input type="checkbox" name="atouts" value="Service discret et haut de gamme" checked>Discret et haut de gamme</label>
+                <label class="chip"><input type="checkbox" name="atouts" value="Techniciens qualifiés" checked>Techniciens qualifiés</label>
+                <label class="chip"><input type="checkbox" name="atouts" value="Ouverture sans casse quand c’est possible">Ouverture sans casse</label>
+                <label class="chip"><input type="checkbox" name="atouts" value="Prix annoncé avant de se déplacer">Prix annoncé avant de venir</label>
+                <label class="chip"><input type="checkbox" name="atouts" value="Artisan local, pas une plateforme">Artisan local, pas une plateforme</label>
+                <label class="chip"><input type="checkbox" name="atouts" value="Garantie sur la pose">Garantie sur la pose</label>
+                <label class="chip"><input type="checkbox" name="atouts" value="Facture détaillée pour l’assurance">Facture pour l’assurance</label>
+              </div>
+            </div>
+
+            <div class="q">
+              <span class="ql">Vos avis Google</span>
+              <p class="hint">Pour un serrurier, c’est la première chose qu’un client vérifie.</p>
+              <div class="seg" data-g="Avis Google">
+                <label><input type="radio" name="avis" value="J’en ai">J’en ai</label>
+                <label><input type="radio" name="avis" value="Pas encore">Pas encore</label>
+                <label><input type="radio" name="avis" value="Je ne sais pas">Je ne sais pas</label>
+              </div>
+              <label class="fld sub" id="avisQ" hidden><span>Combien, et quelle note&nbsp;?</span><input type="text" id="avis_detail" data-l="Avis Google" placeholder="ex. 38 avis, 4,8 sur 5"></label>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Style -->
+        <section class="step" data-k="style" data-title="Le style et les couleurs" data-photo="accueil" data-cap="Le site doit vous ressembler, pas ressembler à tous les serruriers.">
+          <p class="eyebrow">Le style et les couleurs</p>
+          <h2 class="h" tabindex="-1"><span class="mask"><span>À quoi doit ressembler <span class="nw">le site&nbsp;?</span></span></span></h2>
+          <p class="lead">Quatre ambiances, dessinées pour vous. Ce n’est pas encore le site&nbsp;: juste l’idée.</p>
+          <div class="qs">
+            <div class="styles" data-g="Ambiance choisie">
+              <label class="sty"><input type="radio" name="style" value="A · Clair, vert et or">
+                <span class="ms ms-a" aria-hidden="true"><img src="img/accueil.webp" alt="">
+                  <span class="ms-nav"><img class="ms-mk" src="img/mark.png" alt=""><em>TOP DÉPANNAGE</em><span class="ms-btn">Appeler</span></span>
+                  <span class="ms-hero"><span class="ms-k">Lyon · 24&nbsp;h/24</span><span class="ms-h">Serrurier à Lyon, <i>jour et nuit.</i></span><span class="ms-cta">07 56 82 11 36</span></span>
+                </span>
+                <span class="t"><b>A · Clair, vert et or</b><small>Les couleurs de votre logo sur fond clair. Sobre, haut de gamme.</small><span class="tick"></span></span>
+              </label>
+              <label class="sty"><input type="radio" name="style" value="B · Nuit, comme le logo">
+                <span class="ms ms-b" aria-hidden="true"><img src="img/nuit.webp" alt="">
+                  <span class="ms-nav"><img class="ms-mk" src="img/mark.png" alt=""><em>TOP DÉPANNAGE</em><span class="ms-btn">Appeler</span></span>
+                  <span class="ms-hero"><span class="ms-k">Urgence 24&nbsp;h/24</span><span class="ms-h">Porte claquée&nbsp;? <i>On arrive.</i></span><span class="ms-cta">07 56 82 11 36</span></span>
+                </span>
+                <span class="t"><b>B · Nuit, comme le logo</b><small>Fond vert nuit, touches d’or. Chic, on le remarque.</small><span class="tick"></span></span>
+              </label>
+              <label class="sty"><input type="radio" name="style" value="C · Urgence, jaune et noir">
+                <span class="ms ms-c" aria-hidden="true"><img src="img/cle-serrure.webp" alt="">
+                  <span class="ms-nav"><img class="ms-mk" src="img/mark.png" alt=""><em>TOP DÉPANNAGE</em><span class="ms-btn">Appeler</span></span>
+                  <span class="ms-hero"><span class="ms-k">Urgence 24&nbsp;h/24</span><span class="ms-h">Serrurier Lyon</span><span class="ms-cta">07 56 82 11 36</span></span>
+                </span>
+                <span class="t"><b>C · Urgence, jaune et noir</b><small>Le numéro en très grand. Direct, comme un panneau.</small><span class="tick"></span></span>
+              </label>
+              <label class="sty"><input type="radio" name="style" value="D · Bleu confiance">
+                <span class="ms ms-d" aria-hidden="true"><img src="img/cles.webp" alt="">
+                  <span class="ms-nav"><img class="ms-mk" src="img/mark.png" alt=""><em>TOP DÉPANNAGE</em><span class="ms-btn">Appeler</span></span>
+                  <span class="ms-hero"><span class="ms-k">Particuliers · Pros</span><span class="ms-h">Votre serrurier de confiance.</span><span class="ms-cta">07 56 82 11 36</span></span>
+                </span>
+                <span class="t"><b>D · Bleu confiance</b><small>Bleu marine et blanc. Rassurant, façon assurance.</small><span class="tick"></span></span>
+              </label>
+            </div>
+            <label class="fld"><span>Un commentaire sur votre choix&nbsp;?</span><input type="text" id="style_note" data-l="Commentaire sur le style" placeholder="ex. le B, mais avec plus de blanc"></label>
+
+            <div class="q">
+              <span class="ql">Les couleurs</span>
+              <div class="seg" data-g="Couleurs">
+                <label><input type="radio" name="couleurs" value="Celles du logo (vert et or)">Celles du logo</label>
+                <label><input type="radio" name="couleurs" value="D’autres couleurs">D’autres couleurs</label>
+                <label><input type="radio" name="couleurs" value="Je vous fais confiance">Je vous fais confiance</label>
+              </div>
+              <div id="colorsQ" hidden>
+                <span class="ql sm">La couleur principale</span>
+                <div class="sw" data-g="Couleur principale">
+                  <label class="sw-o" style="--c:#11302c" title="Vert sapin"><input type="radio" name="c1" value="Vert sapin #11302c"><span class="sr">Vert sapin</span></label>
+                  <label class="sw-o" style="--c:#14294a" title="Bleu marine"><input type="radio" name="c1" value="Bleu marine #14294a"><span class="sr">Bleu marine</span></label>
+                  <label class="sw-o" style="--c:#151515" title="Noir"><input type="radio" name="c1" value="Noir #151515"><span class="sr">Noir</span></label>
+                  <label class="sw-o" style="--c:#33383d" title="Gris anthracite"><input type="radio" name="c1" value="Gris anthracite #33383d"><span class="sr">Gris anthracite</span></label>
+                  <label class="sw-o" style="--c:#6b1d2a" title="Bordeaux"><input type="radio" name="c1" value="Bordeaux #6b1d2a"><span class="sr">Bordeaux</span></label>
+                  <label class="sw-o" style="--c:#f2f0ea; --on:#0f2522" title="Blanc cassé"><input type="radio" name="c1" value="Blanc cassé #f2f0ea"><span class="sr">Blanc cassé</span></label>
+                  <label class="sw-o sw-any" title="Une autre couleur"><input type="radio" name="c1" value="Autre" id="c1_any"><input type="color" id="c1_pick" value="#11302c" data-l="Couleur principale choisie" data-if="c1_any" aria-label="Choisir une autre couleur principale"></label>
+                </div>
+                <span class="ql sm">La couleur des boutons</span>
+                <div class="sw" data-g="Couleur des boutons">
+                  <label class="sw-o" style="--c:#e2a826; --on:#0f2522" title="Or"><input type="radio" name="c2" value="Or #e2a826"><span class="sr">Or</span></label>
+                  <label class="sw-o" style="--c:#ffd400; --on:#0f2522" title="Jaune"><input type="radio" name="c2" value="Jaune #ffd400"><span class="sr">Jaune</span></label>
+                  <label class="sw-o" style="--c:#f07c1a" title="Orange"><input type="radio" name="c2" value="Orange #f07c1a"><span class="sr">Orange</span></label>
+                  <label class="sw-o" style="--c:#d7322b" title="Rouge"><input type="radio" name="c2" value="Rouge #d7322b"><span class="sr">Rouge</span></label>
+                  <label class="sw-o" style="--c:#3b8ed0" title="Bleu vif"><input type="radio" name="c2" value="Bleu vif #3b8ed0"><span class="sr">Bleu vif</span></label>
+                  <label class="sw-o" style="--c:#2f9b6a" title="Vert"><input type="radio" name="c2" value="Vert #2f9b6a"><span class="sr">Vert</span></label>
+                  <label class="sw-o sw-any" title="Une autre couleur"><input type="radio" name="c2" value="Autre" id="c2_any"><input type="color" id="c2_pick" value="#e2a826" data-l="Couleur des boutons choisie" data-if="c2_any" aria-label="Choisir une autre couleur de boutons"></label>
+                </div>
+                <div class="colprev" aria-hidden="true">
+                  <div class="cp-in" id="colPrev">
+                    <span class="cp-k"><img src="img/mark.png" alt="">Top Dépannage</span>
+                    <p class="cp-h">Une porte claquée&nbsp;? <i>On arrive.</i></p>
+                    <span class="cp-btn"><i data-i="phone"></i>07 56 82 11 36</span>
+                  </div>
+                  <p class="cp-l">Aperçu avec vos couleurs</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="q">
+              <span class="ql">Votre logo</span>
+              <div class="logo-q"><img src="img/logo.png" alt="Logo actuel de Top Dépannage"><span>Une clé dorée sur fond vert nuit. Aujourd’hui, il n’existe qu’en image&nbsp;: pour le camion, les cartes de visite ou un autocollant, il faut une version nette à toutes les tailles.</span></div>
+              <div class="cards" data-g="Logo">
+                <label class="card"><input type="radio" name="logo" value="On le redessine au propre"><span class="ic" data-i="pen"></span><span class="t"><b>On le redessine au propre<span class="badge">Conseillé</span></b><small>Même clé, même or, en version nette à toutes les tailles.</small></span><span class="tick"></span></label>
+                <label class="card"><input type="radio" name="logo" value="J’ai le fichier d’origine"><span class="ic" data-i="file"></span><span class="t"><b>J’ai le fichier d’origine</b><small>Je vous l’envoie, on l’utilise tel quel.</small></span><span class="tick"></span></label>
+                <label class="card"><input type="radio" name="logo" value="On le garde tel quel"><span class="ic" data-i="check"></span><span class="t"><b>On le garde tel quel</b><small>L’image actuelle suffit pour le site.</small></span><span class="tick"></span></label>
+                <label class="card"><input type="radio" name="logo" value="Un nouveau logo"><span class="ic" data-i="sparkle"></span><span class="t"><b>Un nouveau logo</b><small>On repart d’une page blanche.</small></span><span class="tick"></span></label>
+              </div>
+            </div>
+
+            <div class="q">
+              <span class="ql">Le ton des textes</span>
+              <p class="hint">Votre site actuel parle d’un «&nbsp;service haut de gamme, discret et efficace&nbsp;».</p>
+              <div class="chips" data-g="Ton">
+                <label class="chip"><input type="radio" name="ton" value="Calme et rassurant">Calme et rassurant</label>
+                <label class="chip"><input type="radio" name="ton" value="Direct et efficace">Direct et efficace</label>
+                <label class="chip"><input type="radio" name="ton" value="Haut de gamme et discret">Haut de gamme et discret</label>
+              </div>
+            </div>
+
+            <div class="grid2">
+              <label class="fld"><span>Un site que vous trouvez réussi</span><input type="text" id="site_aime" data-l="Site apprécié" placeholder="un concurrent, ou n’importe quel secteur"></label>
+              <label class="fld"><span>Ce que vous ne voulez surtout pas</span><input type="text" id="pas_ca" data-l="À éviter" placeholder="ex. trop de texte, des photos de banque"></label>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. Contenu du site -->
+        <section class="step" data-k="site" data-title="Le contenu du site" data-photo="cle-serrure" data-cap="Un site d’urgence se lit en dix secondes, sur un téléphone, d’une seule main.">
+          <p class="eyebrow">Le contenu du site</p>
+          <h2 class="h" tabindex="-1"><span class="mask"><span>Qu’est-ce qu’on <span class="nw">met dedans&nbsp;?</span></span></span></h2>
+          <div class="qs">
+            <div class="q">
+              <span class="ql">La forme du site</span>
+              <div class="cards" data-g="Forme du site">
+                <label class="card"><input type="radio" name="forme" value="Une seule page, tout dedans" checked><span class="ic" data-i="phone-s"></span><span class="t"><b>Une seule page, tout dedans<span class="badge">Conseillé</span></b><small>On fait défiler&nbsp;: urgences, tarifs, secteur, avis, contact. Rapide sur téléphone.</small></span><span class="tick"></span></label>
+                <label class="card"><input type="radio" name="forme" value="Un accueil et quelques pages"><span class="ic" data-i="layout"></span><span class="t"><b>Un accueil et quelques pages</b><small>Interventions, tarifs, qui sommes-nous, contact.</small></span><span class="tick"></span></label>
+                <label class="card"><input type="radio" name="forme" value="En plus, une page par commune"><span class="ic" data-i="pin"></span><span class="t"><b>En plus, une page par commune</b><small>«&nbsp;Serrurier Villeurbanne&nbsp;», «&nbsp;Serrurier Lyon 3e&nbsp;»… Plus de visites depuis Google.</small></span><span class="tick"></span></label>
+              </div>
+            </div>
+
+            <div class="q">
+              <span class="ql">Les rubriques</span>
+              <p class="hint">Vos interventions, vos tarifs, le contact et les mentions légales sont prévus d’office.</p>
+              <div class="cards c2" data-g="Rubriques">
+                <label class="card"><input type="checkbox" name="rub" value="Comment ça se passe" checked><span class="ic" data-i="route"></span><span class="t"><b>Comment ça se passe</b><small>De l’appel à la facture, en quatre temps.</small></span><span class="tick"></span></label>
+                <label class="card"><input type="checkbox" name="rub" value="Zone d’intervention" checked><span class="ic" data-i="pin"></span><span class="t"><b>Zone d’intervention</b><small>Les communes où vous allez.</small></span><span class="tick"></span></label>
+                <label class="card"><input type="checkbox" name="rub" value="Avis clients"><span class="ic" data-i="star"></span><span class="t"><b>Avis clients</b><small>Vos avis Google, affichés sur le site.</small></span><span class="tick"></span></label>
+                <label class="card"><input type="checkbox" name="rub" value="Questions fréquentes" checked><span class="ic" data-i="help"></span><span class="t"><b>Questions fréquentes</b><small>Prix, délai, assurance&nbsp;: ce qu’on vous demande au téléphone.</small></span><span class="tick"></span></label>
+                <label class="card"><input type="checkbox" name="rub" value="Qui sommes-nous"><span class="ic" data-i="user"></span><span class="t"><b>Qui sommes-nous</b><small>Votre parcours, votre équipe.</small></span><span class="tick"></span></label>
+                <label class="card"><input type="checkbox" name="rub" value="Photos d’interventions"><span class="ic" data-i="camera"></span><span class="t"><b>Photos d’interventions</b><small>Portes renforcées, serrures posées.</small></span><span class="tick"></span></label>
+                <label class="card"><input type="checkbox" name="rub" value="Conseils sécurité"><span class="ic" data-i="shield"></span><span class="t"><b>Conseils sécurité</b><small>«&nbsp;Que faire après un cambriolage&nbsp;?&nbsp;»&nbsp;: utile, et Google aime.</small></span><span class="tick"></span></label>
+                <label class="card"><input type="checkbox" name="rub" value="Espace professionnels"><span class="ic" data-i="brief"></span><span class="t"><b>Espace professionnels</b><small>Syndics, agences, commerces&nbsp;: contrat et facturation.</small></span><span class="tick"></span></label>
+              </div>
+              <div class="tree" id="tree" aria-hidden="true"></div>
+            </div>
+
+            <div class="q">
+              <span class="ql">Pour vous joindre depuis le site</span>
+              <div class="chips" data-g="Moyens de contact">
+                <label class="chip"><input type="checkbox" name="contact" value="Bouton Appeler, toujours visible" checked>Bouton Appeler, toujours visible</label>
+                <label class="chip"><input type="checkbox" name="contact" value="On vous rappelle (le client laisse son numéro)">«&nbsp;On vous rappelle&nbsp;»</label>
+                <label class="chip"><input type="checkbox" name="contact" value="WhatsApp (photo de la serrure)">WhatsApp</label>
+                <label class="chip"><input type="checkbox" name="contact" value="SMS">SMS</label>
+                <label class="chip"><input type="checkbox" name="contact" value="Formulaire de demande de devis">Demande de devis</label>
+                <label class="chip"><input type="checkbox" name="contact" value="E-mail">E-mail</label>
+              </div>
+              <p class="note">Sur WhatsApp, le client vous envoie une photo de sa serrure&nbsp;: vous annoncez le bon prix avant de partir.</p>
+              <span class="ql sm">Ce que le formulaire demande</span>
+              <div class="chips" data-g="Champs du formulaire">
+                <label class="chip"><input type="checkbox" name="champs" value="Nom">Nom</label>
+                <label class="chip"><input type="checkbox" name="champs" value="Téléphone" checked>Téléphone</label>
+                <label class="chip"><input type="checkbox" name="champs" value="Commune">Commune</label>
+                <label class="chip"><input type="checkbox" name="champs" value="Type de problème">Type de problème</label>
+                <label class="chip"><input type="checkbox" name="champs" value="Photo de la serrure">Photo de la serrure</label>
+                <label class="chip"><input type="checkbox" name="champs" value="Message">Message</label>
+              </div>
+              <div class="phone" aria-hidden="true"><div class="phone-in" id="fm"></div></div>
+            </div>
+
+            <div class="q">
+              <span class="ql">Une version en anglais&nbsp;?</span>
+              <p class="hint">Touristes, étudiants, locations Airbnb&nbsp;: à Lyon, une partie des portes claquées se passe en anglais.</p>
+              <div class="seg" data-g="Version anglaise">
+                <label><input type="radio" name="anglais" value="Non">Non</label>
+                <label><input type="radio" name="anglais" value="Oui">Oui</label>
+                <label><input type="radio" name="anglais" value="À voir">À voir</label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. Pour finir -->
+        <section class="step" data-k="fin" data-title="Pour finir" data-photo="lyon" data-cap="Dernière ligne droite&nbsp;: les coordonnées, et on lance la fabrication.">
+          <p class="eyebrow">Pour finir</p>
+          <h2 class="h" tabindex="-1"><span class="mask"><span>Les dernières <span class="nw">infos pratiques</span></span></span></h2>
+          <div class="qs">
+            <div class="grid2">
+              <label class="fld"><span>Téléphone affiché</span><input type="tel" id="tel" data-l="Téléphone affiché" value="07 56 82 11 36" autocomplete="tel"></label>
+              <label class="fld"><span>E-mail qui reçoit les demandes</span><input type="email" id="mail_dem" data-l="E-mail qui reçoit les demandes" value="topdepannage69@gmail.com" autocomplete="email"></label>
+            </div>
+            <p class="note" style="margin-top:-24px">Une adresse contact@topdepannage69.com fait plus sérieux qu’un Gmail. On peut la créer, et vous continuez à tout lire sur votre Gmail.</p>
+
+            <div class="q">
+              <span class="ql">L’adresse sur le site</span>
+              <p class="hint">Sur votre site actuel&nbsp;: 14 rue Charles Robin, 69100 Villeurbanne. Si c’est aussi votre domicile, la ville suffit.</p>
+              <div class="seg" data-g="Adresse affichée">
+                <label><input type="radio" name="adresse" value="L’adresse complète">Complète</label>
+                <label><input type="radio" name="adresse" value="La ville seulement">La ville</label>
+                <label><input type="radio" name="adresse" value="Rien, juste le secteur">Rien</label>
+              </div>
+            </div>
+
+            <div class="q">
+              <span class="ql">Votre nom de domaine</span>
+              <p class="hint">topdepannage69.com est géré chez Wix. On le garde&nbsp;: c’est l’adresse que Google connaît déjà. Il me faudra un accès pour brancher le nouveau site dessus.</p>
+              <div class="seg" data-g="Accès au compte Wix">
+                <label><input type="radio" name="wix" value="J’ai les codes Wix">J’ai les codes</label>
+                <label><input type="radio" name="wix" value="Je ne les ai plus">Je ne les ai plus</label>
+                <label><input type="radio" name="wix" value="Je ne sais pas">Je ne sais pas</label>
+              </div>
+            </div>
+
+            <div class="q">
+              <span class="ql">Votre fiche Google (Google Maps)</span>
+              <p class="hint">Quand on tape «&nbsp;serrurier Villeurbanne&nbsp;», c’est elle qui sort en premier, avant les sites.</p>
+              <div class="seg" data-g="Fiche Google">
+                <label><input type="radio" name="fiche" value="J’en ai une">J’en ai une</label>
+                <label><input type="radio" name="fiche" value="Non">Non</label>
+                <label><input type="radio" name="fiche" value="Je ne sais pas">Je ne sais pas</label>
+              </div>
+            </div>
+
+            <div class="q">
+              <span class="ql">Vos réseaux sociaux</span>
+              <div class="chips" data-g="Réseaux">
+                <label class="chip"><input type="checkbox" name="reseaux" value="Facebook">Facebook</label>
+                <label class="chip"><input type="checkbox" name="reseaux" value="Instagram">Instagram</label>
+                <label class="chip"><input type="checkbox" name="reseaux" value="TikTok">TikTok</label>
+                <label class="chip"><input type="checkbox" name="reseaux" value="Aucun">Aucun</label>
+              </div>
+              <label class="fld sub"><span>Les liens, si vous les avez</span><input type="text" id="reseaux_liens" data-l="Liens des réseaux" placeholder="ex. facebook.com/topdepannage"></label>
+            </div>
+
+            <div class="q">
+              <span class="ql">Pour les mentions légales</span>
+              <p class="hint">Obligatoires en bas du site. Le SIRET figure sur vos factures.</p>
+              <div class="chips" data-g="Forme de l’entreprise">
+                <label class="chip"><input type="radio" name="forme_jur" value="Micro-entreprise">Micro-entreprise</label>
+                <label class="chip"><input type="radio" name="forme_jur" value="EI">EI</label>
+                <label class="chip"><input type="radio" name="forme_jur" value="EURL">EURL</label>
+                <label class="chip"><input type="radio" name="forme_jur" value="SARL">SARL</label>
+                <label class="chip"><input type="radio" name="forme_jur" value="SASU">SASU</label>
+                <label class="chip"><input type="radio" name="forme_jur" value="SAS">SAS</label>
+              </div>
+              <label class="fld sub"><span>Numéro SIRET</span><input type="text" id="siret" data-l="SIRET" inputmode="numeric" placeholder="14 chiffres"></label>
+            </div>
+
+            <label class="fld"><span>En ligne pour quand, idéalement&nbsp;?</span><input type="date" id="date_ligne" data-l="Mise en ligne souhaitée"></label>
+            <label class="fld"><span>Autre chose à me dire&nbsp;?</span><textarea id="autre" data-l="Autre chose" placeholder="Une idée, une inquiétude, un concurrent qui vous agace…"></textarea></label>
+          </div>
+        </section>
+
+        <!-- Récapitulatif -->
+        <section class="step" data-k="recap" data-title="Récapitulatif" data-photo="accueil" data-cap="Tout part de vos réponses." data-recap>
+          <p class="eyebrow">Récapitulatif</p>
+          <h2 class="h" tabindex="-1"><span class="mask"><span>Tout est bon&nbsp;?</span></span></h2>
+          <p class="lead">Vérifiez, puis envoyez&nbsp;: je reviens vers vous avec une première maquette.</p>
+          <div class="qs">
+            <div class="recap" id="recap"></div>
+            <div class="grid2">
+              <label class="fld"><span>Votre nom</span><input type="text" id="s_nom" autocomplete="name"></label>
+              <label class="fld"><span>Votre e-mail</span><input type="email" id="s_mail" autocomplete="email" value="topdepannage69@gmail.com"></label>
+            </div>
+            <input type="text" class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p class="msg" id="msg" role="status"></p>
+          </div>
+        </section>
+
+        <div class="done" id="done" hidden>
+          <svg class="check" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34"/><path d="M23 37l9 9 17-19"/></svg>
+          <h2 class="h" tabindex="-1">Merci, c’est bien reçu.</h2>
+          <p class="lead">Vos réponses restent enregistrées sur cet appareil. La suite&nbsp;:</p>
+          <ol class="next-l">
+            <li><span class="ic" data-i="layout"></span><span><b>Une maquette de l’accueil</b><small>Dans l’ambiance et les couleurs choisies.</small></span></li>
+            <li><span class="ic" data-i="euro"></span><span><b>Vos tarifs mis en page</b><small>Clairs, lisibles d’un coup d’œil, et conformes à la loi.</small></span></li>
+            <li><span class="ic" data-i="flag"></span><span><b>La mise en ligne</b><small>Sur topdepannage69.com, sans coupure.</small></span></li>
+          </ol>
+        </div>
+      </form>
+
+      <div class="nav" id="nav" hidden>
+        <button type="button" class="back" id="prev" aria-label="Étape précédente"><i data-i="arrow-l"></i></button>
+        <span class="saved" id="saved" aria-live="polite"></span>
+        <button type="button" class="flow" id="next"><span class="circle"></span><i class="ar ar-l" data-i="arrow-r"></i><span class="lbl">Continuer</span><i class="ar ar-r" data-i="arrow-r"></i></button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<footer>LinkedIA · 06 65 14 14 33 · contact@linkeedia.fr</footer>
+
+<script>
+/* ====== Client ====== */
+var CLIENT = "Top Dépannage";
+var LOGO = "img/mark.png";
+
+(function () {
+  'use strict';
+  var ENDPOINT = 'https://linkedia-contact.halimjeremy.workers.dev';
+  var KEY = 'linkedia-site-top-depannage';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
+  var form = $('f'), intro = $('intro'), done = $('done'), nav = $('nav'), prev = $('prev'), next = $('next'), msg = $('msg');
+  var steps = Array.prototype.slice.call(form.querySelectorAll('.step'));
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var NB = ' ';
+  var fmt0 = new Intl.NumberFormat('fr-FR');
+  var nf = { format: function (v) { return fmt0.format(v).replace(/\s/g, NB); } };
+  var cur = -1, resume = 0;
+
+  document.title = 'Votre nouveau site — ' + CLIENT + ' · LinkedIA';
+
+  /* ---------- Icônes et logo ---------- */
+  var ICONS = {
+    'arrow-r': '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    'arrow-l': '<path d="M19 12H5M11 18l-6-6 6-6"/>',
+    'chev-r': '<path d="M9.5 6l6 6-6 6"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    plus: '<circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/>',
+    info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.9v.1"/>',
+    key: '<circle cx="8" cy="15.5" r="4.3"/><path d="M11.1 12.4L20 3.5M16.4 7.1l2.6 2.6M13.8 9.7l2 2"/>',
+    clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    door: '<path d="M5.5 20.5v-16a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v16"/><path d="M3.5 20.5h17"/><circle cx="15" cy="12.5" r="1"/>',
+    lock: '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5v-3a4 4 0 0 1 8 0v3M12 14.5V17"/>',
+    shield: '<path d="M12 3.5l7.5 3v5.2c0 4.4-3.1 7.6-7.5 8.8-4.4-1.2-7.5-4.4-7.5-8.8V6.5z"/><path d="M9 12l2.2 2.2L15.5 10"/>',
+    alert: '<path d="M12 4l9 15.5H3z"/><path d="M12 10v4.5M12 17v.1"/>',
+    vault: '<path d="M6 20.5v-17h12v17"/><path d="M3.5 20.5h17M9 7.5h6M9 11.5h6M9 15.5h6"/>',
+    shutter: '<path d="M3.5 4.5h17M5 4.5V20M19 4.5V20"/><path d="M5 8h14M5 11h14M5 14h14M5 17h14"/>',
+    safe: '<rect x="3.5" y="4.5" width="17" height="14" rx="2"/><circle cx="11" cy="11.5" r="3.2"/><path d="M11 8.3v1M11 13.7v1M17 9.5v4M6.5 18.5V20M17.5 18.5V20"/>',
+    mailbox: '<path d="M4 19v-8.5a4 4 0 0 1 8 0V19z"/><path d="M8 6.5h8a4 4 0 0 1 4 4V19h-8"/><path d="M15.5 11h2M8 19v1.5"/>',
+    glass: '<rect x="4.5" y="3.5" width="15" height="17" rx="1"/><path d="M8 13l3-4M10 16l5-6.5"/>',
+    keypad: '<rect x="5.5" y="3" width="13" height="18" rx="2"/><path d="M9 7.5h.1M12 7.5h.1M15 7.5h.1M9 11h.1M12 11h.1M15 11h.1M9 14.5h.1M12 14.5h.1M15 14.5h.1M12 18h.1"/>',
+    moon: '<path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+    'phone-s': '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>',
+    sms: '<path d="M4 5.5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-9L6.5 21v-3.5H4a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1z"/>',
+    tools: '<path d="M14.7 6.3a4 4 0 0 0-5.3 5.3l-5.6 5.6a1.9 1.9 0 0 0 2.7 2.7l5.6-5.6a4 4 0 0 0 5.3-5.3l-2.4 2.4-2.6-.3-.3-2.6z"/>',
+    pin: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
+    route: '<circle cx="6" cy="18" r="2.3"/><circle cx="18" cy="6" r="2.3"/><path d="M8.3 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.7"/>',
+    camera: '<path d="M4 7.5h3l1.5-2h7l1.5 2h3a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/>',
+    users: '<circle cx="9" cy="8.5" r="3.3"/><path d="M3 19.5c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><path d="M15.5 5.6a3.2 3.2 0 0 1 0 6M17.5 14.8c1.8.6 3 2.1 3.4 4.7"/>',
+    user: '<circle cx="12" cy="8.3" r="3.6"/><path d="M5 20c.7-3.8 3.4-5.8 7-5.8s6.3 2 7 5.8"/>',
+    palette: '<path d="M12 3.5a8.5 8.5 0 0 0 0 17c1.2 0 1.8-.8 1.8-1.7 0-1.3-1.1-1.6-1.1-2.7 0-1 .8-1.6 1.8-1.6h2.1a3.9 3.9 0 0 0 3.9-3.9C20.5 6.9 16.7 3.5 12 3.5z"/><circle cx="7.8" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.8" r="1"/>',
+    layout: '<rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M3.5 8.5h17M9.5 8.5V20"/>',
+    flag: '<path d="M5 21V4M5 4.5h11l-2 3.5 2 3.5H5"/>',
+    calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    pen: '<path d="M4 20l1-4.5L16 4.5a2.1 2.1 0 0 1 3 3L8 18.5z"/><path d="M14 6.5l3 3"/>',
+    file: '<path d="M6.5 3.5h7l4.5 4.5v12.5h-11.5z"/><path d="M13.5 3.5V8H18M9.5 13h5M9.5 16.5h5"/>',
+    sparkle: '<path d="M12 3.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2-5.2-1.8 5.2-1.8z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>',
+    brief: '<rect x="3.5" y="7" width="17" height="13" rx="2"/><path d="M8.5 7V5.5a1.5 1.5 0 0 1 1.5-1.5h4a1.5 1.5 0 0 1 1.5 1.5V7M3.5 12.5h17"/>',
+    euro: '<path d="M17.5 6.5A6.5 6.5 0 1 0 17.5 17.5"/><path d="M4.5 10.3h9M4.5 13.7h9"/>',
+    star: '<path d="M12 3.8l2.5 5.2 5.7.8-4.1 4 1 5.6L12 16.7l-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/>',
+    help: '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 0 1 4.9.6c0 1.7-2.5 2.1-2.5 3.9M12 17v.1"/>',
+    target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".9"/>',
+    phone: '<path d="M5 3.5h3.5l2 5-2.5 1.6a11 11 0 0 0 5.9 5.9l1.6-2.5 5 2v3.5a2 2 0 0 1-2 2A17 17 0 0 1 3 5.5a2 2 0 0 1 2-2z"/>',
+    whatsapp: '<path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.4A8.5 8.5 0 1 1 20.5 11.5z"/><path d="M9.2 8.6c.1 3.2 2.4 5.9 6.2 6.2l.9-1.4-1.9-1-.9.9c-1.1-.4-2.4-1.7-2.8-2.8l.9-.9-1-1.9z"/>'
+  };
+  function icon(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[n] || '') + '</svg>'; }
+  function paint(root) { each((root || document).querySelectorAll('[data-i]'), function (el) { el.innerHTML = icon(el.getAttribute('data-i')); }); }
+  paint();
+  each(document.querySelectorAll('[data-logo]'), function (el) {
+    el.innerHTML = '<span class="wm" role="img"><img class="wm-img" src="' + LOGO + '" alt=""><span class="wm-t"></span></span>';
+    el.querySelector('.wm').setAttribute('aria-label', CLIENT);
+    el.querySelector('.wm-t').textContent = CLIENT;
+  });
+  each(document.querySelectorAll('.qs'), function (qs) { each(qs.children, function (el, k) { el.style.setProperty('--i', k); }); });
+
+  /* ---------- Photos du panneau ---------- */
+  var photo = $('photo'), capBox = $('cap'), capP = capBox.querySelector('p'), imgs = {};
+  function img(name) {
+    if (!imgs[name]) { var im = new Image(); im.alt = ''; im.decoding = 'async'; im.src = 'img/' + name + '.webp'; imgs[name] = im; }
+    return imgs[name];
+  }
+  function clean(keep) { each(photo.querySelectorAll('img.on'), function (o) { if (o !== keep) o.classList.remove('on', 'under', 'in'); }); }
+  function setPhoto(name, cap) {
+    var im = img(name);
+    if (!im.parentNode) photo.insertBefore(im, capBox);
+    if (!(im.classList.contains('on') && !im.classList.contains('under'))) {
+      var shown = photo.querySelectorAll('img.on');
+      each(shown, function (o) { if (o !== im) o.classList.add('under'); });
+      im.classList.remove('under');
+      im.classList.add('on');
+      if (!reduce && shown.length) {
+        im.classList.remove('in'); void im.offsetWidth; im.classList.add('in');
+        clearTimeout(im._t);
+        im._t = setTimeout(function () { im.classList.remove('in'); if (!im.classList.contains('under')) clean(im); }, 1150);
+      } else clean(im);
+    }
+    var t = cap.replace(/&nbsp;/g, NB);
+    if (capP.textContent !== t) {
+      capP.textContent = t;
+      if (!reduce) { capP.classList.remove('swap'); void capP.offsetWidth; capP.classList.add('swap'); }
+    }
+  }
+
+  /* ---------- Compteurs + / − (maintenir pour aller vite) ---------- */
+  each(form.querySelectorAll('.stp'), function (st) {
+    var inp = st.querySelector('input'), by = Number(st.getAttribute('data-step')) || 1, timer, rep;
+    function bump(d) {
+      var v = parseInt(inp.value, 10) || 0;
+      if (d < 0 && v <= 0) return;
+      inp.value = Math.max(0, v + d * by);
+      if (!reduce) { inp.style.setProperty('--dy', d > 0 ? '35%' : '-35%'); inp.classList.remove('bump'); void inp.offsetWidth; inp.classList.add('bump'); }
+      inp.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    function stop() { clearTimeout(timer); clearInterval(rep); }
+    each(st.querySelectorAll('.stp-b'), function (b) {
+      var d = Number(b.getAttribute('data-d'));
+      b.addEventListener('pointerdown', function (e) {
+        if (e.button) return;
+        bump(d);
+        timer = setTimeout(function () { rep = setInterval(function () { bump(d); }, 90); }, 420);
+      });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { b.addEventListener(ev, stop); });
+      b.addEventListener('click', function (e) { if (e.detail === 0) bump(d); });
+      b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    });
+  });
+
+  /* ---------- Outils ---------- */
+  function picked(name) { return Array.prototype.map.call(form.querySelectorAll('input[name="' + name + '"]:checked'), function (e) { return e.value; }); }
+  function one(name) { return (form.querySelector('input[name="' + name + '"]:checked') || {}).value; }
+  function has(name, v) { return picked(name).indexOf(v) >= 0; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function num(id) { return Math.max(0, parseInt($(id).value, 10) || 0); }
+  function pctOf(el, x) { var a = Number(el.min), b = Number(el.max); return Math.max(0, Math.min(100, (x - a) / (b - a) * 100)) + '%'; }
+  function slug(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’']/g, '-').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  function plural(n, one, many) { return n > 1 ? many : one; }
+  // Une animation d'entrée seulement pour les lignes nouvelles d'un aperçu
+  function fresh(box, keys) {
+    var old = box._k ? box._k.split('|') : null, key = keys.join('|');
+    if (box._k === key) return null;
+    box._k = key;
+    return function (k) { return old && old.indexOf(k) < 0 && !reduce ? ' class="n"' : ''; };
+  }
+
+  /* ---------- Interventions ---------- */
+  var INTER = {
+    'Ouverture de porte': ['Ouverture de porte', 'ouverture-de-porte'],
+    'Changement de serrure': ['Changement de serrure', 'changement-de-serrure'],
+    'Sécurisation et renforcement de porte': ['Sécurisation de porte', 'securisation-porte'],
+    'Intervention après cambriolage ou effraction': ['Après un cambriolage', 'apres-cambriolage'],
+    'Serrure bloquée ou clé cassée': ['Serrure bloquée', 'serrure-bloquee'],
+    'Porte blindée': ['Porte blindée', 'porte-blindee'],
+    'Rideau métallique': ['Rideau métallique', 'rideau-metallique'],
+    'Coffre-fort': ['Coffre-fort', 'coffre-fort'],
+    'Boîte aux lettres': ['Boîte aux lettres', 'boite-aux-lettres'],
+    'Reproduction de clés': ['Double de clés', 'double-de-cles'],
+    'Vitrerie': ['Vitrerie', 'vitrerie'],
+    'Digicode, interphone, contrôle d’accès': ['Digicode et interphone', 'digicode-interphone']
+  };
+  // La pastille « intervention phare » ne propose que les interventions cochées
+  function syncPrest() {
+    var sel = picked('inter');
+    each(form.querySelectorAll('[data-p]'), function (el) {
+      var hide = sel.indexOf(el.getAttribute('data-p')) < 0;
+      el.hidden = hide;
+      var box = el.querySelector('input');
+      if (hide && box && box.checked) box.checked = false;
+    });
+  }
+
+  /* ---------- Urgences : horaires et délai ---------- */
+  function syncDispo() { var d = one('dispo'); $('horairesQ').hidden = !d || d === '24 h/24, 7 j/7'; }
+  var dr = $('delai_range'), dv = $('delai_val'), dn = $('delai_non');
+  function fmtMin(m) { return m < 60 ? m + NB + 'min' : Math.floor(m / 60) + NB + 'h' + (m % 60 ? NB + (m % 60 < 10 ? '0' : '') + (m % 60) : ''); }
+  function renderDelai() {
+    var m = Number(dr.value), off = dn.checked, out = $('delaiOut');
+    dr.style.setProperty('--p', pctOf(dr, m));
+    dr.classList.toggle('off', off);
+    out.textContent = off ? 'Pas de délai affiché' : fmtMin(m);
+    out.classList.toggle('free', off);
+    $('delaiSub').textContent = off ? '' : dv.value ? 'en moyenne' : 'en moyenne · faites glisser pour choisir';
+    $('delaiPrev').hidden = off;
+    $('delaiTxt').textContent = '«' + NB + 'Un technicien chez vous en ' + (m < 60 ? m + NB + 'minutes' : fmtMin(m)) + ' environ' + NB + '»';
+  }
+  dr.addEventListener('input', function () { dn.checked = false; dv.value = fmtMin(Number(dr.value)) + ' en moyenne'; renderDelai(); });
+  dn.addEventListener('change', function () { if (dn.checked) dv.value = ''; renderDelai(); });
+
+  /* ---------- Tarifs : la grille telle qu'elle apparaîtra ---------- */
+  var TARIFS = [['p_depl', 'Déplacement', ''], ['p_claq', 'Porte claquée, en journée', 'dès'], ['p_claq_n', 'Porte claquée, nuit et dimanche', 'dès'],
+    ['p_cle', 'Porte fermée à clé', 'dès'], ['p_cyl', 'Cylindre standard posé', 'dès'], ['p_a2p', 'Cylindre A2P posé', 'dès'], ['p_heure', 'Main-d’œuvre', 'h']];
+  function renderGrille() {
+    var rows = [];
+    TARIFS.forEach(function (t) {
+      var v = num(t[0]);
+      if (!v) return;
+      var p = nf.format(v) + NB + '€';
+      rows.push([t[1], t[2] === 'dès' ? 'dès ' + p : t[2] === 'h' ? p + NB + '/' + NB + 'h' : p]);
+    });
+    var maj = num('k_maj');
+    if (maj) rows.push(['Nuit, dimanche, jours fériés', '+' + NB + maj + NB + '%']);
+    var tel = one('prixtel') === 'Oui, toujours';
+    var box = $('grille'), mark = fresh(box, rows.map(function (r) { return r[0] + r[1]; }).concat(tel ? ['tel'] : []));
+    if (!mark) return;
+    box.innerHTML = '<div class="grille-h"><b>Nos tarifs</b><small>Prix TTC</small></div>' +
+      (rows.length ? '<ul>' + rows.map(function (r) { return '<li' + mark(r[0] + r[1]) + '><span>' + esc(r[0]) + '</span><i></i><b>' + esc(r[1]) + '</b></li>'; }).join('') + '</ul>'
+        : '<p class="none">Renseignez un prix pour le voir apparaître ici.</p>') +
+      '<p>' + (tel ? 'Le prix est annoncé au téléphone, avant le déplacement. ' : '') + 'Un devis détaillé est remis avant toute intervention.</p>';
+  }
+  function syncDevis() { $('devisNote').hidden = one('devis') !== 'Pas toujours'; }
+
+  /* ---------- Le secteur : carte à l'échelle autour de Villeurbanne ---------- */
+  // [nom, latitude, longitude, étiquette affichée, position : r droite, l gauche, t dessus, b dessous, texte de l'étiquette]
+  var M = { name: 'Villeurbanne', lat: 45.7719, lon: 4.8902,
+    towns: [['Lyon 1er', 45.7700, 4.8300], ['Lyon 2e', 45.7500, 4.8270, 1, 'l', 'Lyon'], ['Lyon 3e', 45.7590, 4.8580], ['Lyon 4e', 45.7780, 4.8270], ['Lyon 5e', 45.7590, 4.8040],
+      ['Lyon 6e', 45.7700, 4.8520], ['Lyon 7e', 45.7380, 4.8420], ['Lyon 8e', 45.7350, 4.8690], ['Lyon 9e', 45.7740, 4.8060],
+      ['Vaulx-en-Velin', 45.7786, 4.9206, 1, 't', 'Vaulx'], ['Bron', 45.7386, 4.9128, 1, 'b'], ['Caluire-et-Cuire', 45.7953, 4.8467], ['Rillieux-la-Pape', 45.8214, 4.8983],
+      ['Décines-Charpieu', 45.7694, 4.9592], ['Vénissieux', 45.6975, 4.8858], ['Saint-Fons', 45.7086, 4.8533], ['Oullins-Pierre-Bénite', 45.7100, 4.8140], ['Sainte-Foy-lès-Lyon', 45.7336, 4.7928],
+      ['Tassin-la-Demi-Lune', 45.7640, 4.7800], ['Écully', 45.7747, 4.7775, 1, 'l'], ['Champagne-au-Mont-d’Or', 45.7950, 4.7900], ['Sathonay-Camp', 45.8250, 4.8740], ['Meyzieu', 45.7667, 5.0036, 1, 'r'],
+      ['Chassieu', 45.7372, 4.9706], ['Saint-Priest', 45.6967, 4.9439, 1, 'r'], ['Genas', 45.7317, 5.0019, 1, 'r'], ['Fontaines-sur-Saône', 45.8350, 4.8460], ['Francheville', 45.7360, 4.7630],
+      ['Dardilly', 45.8050, 4.7530], ['Saint-Genis-Laval', 45.6950, 4.7930], ['Corbas', 45.6680, 4.9020], ['Feyzin', 45.6720, 4.8580], ['Mions', 45.6630, 4.9530], ['Limonest', 45.8370, 4.7720, 1, 'l'],
+      ['Miribel', 45.8256, 4.9542, 1, 'r'], ['Neuville-sur-Saône', 45.8758, 4.8411, 1, 'l', 'Neuville'], ['Neyron', 45.8156, 4.9364], ['Jonage', 45.7958, 5.0464], ['Craponne', 45.7450, 4.7240],
+      ['Brignais', 45.6740, 4.7540, 1, 'l'], ['Givors', 45.5900, 4.7690, 1, 'b'], ['Vienne', 45.5253, 4.8744, 1, 'b'], ['Villefranche-sur-Saône', 45.9897, 4.7186, 1, 't', 'Villefranche']],
+    rivers: [['Rhône', [[45.903, 5.346], [45.86, 5.25], [45.80, 5.21], [45.81, 5.08], [45.815, 5.0], [45.825, 4.955], [45.80, 4.90], [45.775, 4.855], [45.75, 4.838], [45.72, 4.822], [45.66, 4.80], [45.59, 4.77], [45.525, 4.87], [45.42, 4.83]], [45.655, 4.80]],
+      ['Saône', [[46.16, 4.79], [46.08, 4.76], [45.99, 4.735], [45.94, 4.77], [45.875, 4.84], [45.82, 4.84], [45.775, 4.828], [45.75, 4.83]], [45.95, 4.762]]],
+    labels: [['AIN', 45.87, 5.02], ['ISÈRE', 45.62, 5.09]] };
+  var PXKM = 138 / 30;
+  function proj(la, lo) { return [(lo - M.lon) * 111.32 * Math.cos(M.lat * Math.PI / 180) * PXKM, -(la - M.lat) * 111.2 * PXKM]; }
+  function dist(la, lo) { var q = proj(la, lo); return Math.sqrt(q[0] * q[0] + q[1] * q[1]) / PXKM; }
+  function drawMap() {
+    var t = '', r = '';
+    M.rivers.forEach(function (rv) {
+      r += '<path class="riv" d="' + rv[1].map(function (p, i) { var q = proj(p[0], p[1]); return (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join('') + '"/>';
+      var l = proj(rv[2][0], rv[2][1]);
+      r += '<text class="riv-l" x="' + (l[0] + 4).toFixed(1) + '" y="' + l[1].toFixed(1) + '">' + rv[0] + '</text>';
+    });
+    M.labels.forEach(function (lb) { var q = proj(lb[1], lb[2]); r += '<text class="ctry" text-anchor="middle" x="' + q[0].toFixed(1) + '" y="' + q[1].toFixed(1) + '">' + lb[0] + '</text>'; });
+    M.towns.forEach(function (tw, k) {
+      var q = proj(tw[1], tw[2]), x = q[0].toFixed(1), y = q[1].toFixed(1);
+      t += '<circle class="vg" data-k="' + k + '" r="' + (tw[3] ? 3 : 2) + '" cx="' + x + '" cy="' + y + '"/>';
+      if (tw[3]) {
+        var a = tw[4], lx = q[0], ly = q[1] + 3, anc = 'start';
+        if (a === 'r') lx += 5.5; else if (a === 'l') { lx -= 5.5; anc = 'end'; } else if (a === 't') { ly = q[1] - 6; anc = 'middle'; } else { ly = q[1] + 12; anc = 'middle'; }
+        t += '<text class="tl" data-k="' + k + '" text-anchor="' + anc + '" x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '">' + esc(tw[5] || tw[0]) + '</text>';
+      }
+    });
+    $('mapRivers').innerHTML = r;
+    $('mapTowns').innerHTML = t;
+  }
+  function renderZone() {
+    var rr = $('rayon_range'), km = Number(rr.value), inside = [];
+    rr.style.setProperty('--p', pctOf(rr, km));
+    $('rz').style.transform = 'scale(' + (km / 30) + ')';
+    M.towns.forEach(function (tw, k) {
+      var ok = dist(tw[1], tw[2]) <= km;
+      if (ok) inside.push(tw);
+      each($('mapTowns').querySelectorAll('[data-k="' + k + '"]'), function (el) { el.classList.toggle('in', ok); });
+    });
+    $('rayonOut').textContent = km + NB + 'km';
+    $('rayonSub').textContent = $('rayon_val').value ? 'autour de Villeurbanne' : 'autour de Villeurbanne · faites glisser pour choisir';
+    var arr = inside.filter(function (tw) { return /^Lyon \d/.test(tw[0]); }), others = inside.filter(function (tw) { return arr.indexOf(tw) < 0; });
+    others.sort(function (a, b) { return (b[3] || 0) - (a[3] || 0) || M.towns.indexOf(a) - M.towns.indexOf(b); });
+    var names = ['Villeurbanne'];
+    if (arr.length) names.push(arr.length === 9 ? 'tout Lyon' : 'Lyon (' + arr.length + NB + plural(arr.length, 'arrondissement', 'arrondissements') + ')');
+    var main = names.concat(others.slice(0, 2).map(function (tw) { return tw[5] || tw[0]; })), rest = others.length - Math.min(2, others.length);
+    $('zoneCap').innerHTML = 'Votre site visera ce cercle&nbsp;: <b>' + esc(main.join(', ')) + '</b>' +
+      (rest > 0 ? ' et ' + rest + ' ' + plural(rest, 'autre commune', 'autres communes') + ' de la carte.' : '.');
+  }
+  $('rayon_range').addEventListener('input', function () { $('rayon_val').value = this.value + ' km'; renderZone(); });
+  $('pickCities').addEventListener('click', function () {
+    var km = Number($('rayon_range').value), n = 0, at = {}, btn = this, s = btn.querySelector('span');
+    M.towns.forEach(function (tw) { at[tw[0]] = tw; });
+    at[M.name] = [M.name, M.lat, M.lon];
+    each($('cities').querySelectorAll('[data-t]'), function (c) {
+      var tw = at[c.getAttribute('data-t')];
+      if (!tw) return;
+      var ok = dist(tw[1], tw[2]) <= km;
+      c.querySelector('input').checked = ok;
+      if (ok) n++;
+    });
+    if (!$('rayon_val').value) $('rayon_val').value = km + ' km';
+    s.textContent = n + ' ' + plural(n, 'commune cochée', 'communes cochées');
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function () { s.textContent = 'Cocher les communes de mon rayon'; }, 2200);
+    refresh();
+    save(true);
+  });
+
+  /* ---------- Entreprise ---------- */
+  function syncEntreprise() {
+    $('techNote').hidden = one('photo_tech') !== 'Une photo d’illustration';
+    $('avisQ').hidden = one('avis') !== 'J’en ai';
+  }
+  function renderKpis() {
+    var items = [], y = num('k_annee'), m = num('k_metier'), t = num('k_tech'), i = num('k_inter');
+    if (y > 1900) items.push([String(y), 'année de création']);
+    if (m) items.push([nf.format(m) + NB + 'ans', 'de métier']);
+    if (t) items.push([nf.format(t), plural(t, 'technicien', 'techniciens')]);
+    if (i) items.push([nf.format(i), 'interventions par mois']);
+    var box = $('kpis'), mark = fresh(box, items.map(function (x) { return x[0] + x[1]; }));
+    if (!mark) return;
+    box.innerHTML = items.length
+      ? items.map(function (x) { return '<div' + mark(x[0] + x[1]) + '><b>' + esc(x[0]) + '</b><small>' + esc(x[1]) + '</small></div>'; }).join('')
+      : '<div><small>Aucun chiffre affiché</small></div>';
+  }
+
+  /* ---------- Couleurs ---------- */
+  function lumi(hex) {
+    var c = [1, 3, 5].map(function (k) { var v = parseInt(hex.substr(k, 2), 16) / 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); });
+    return .2126 * c[0] + .7152 * c[1] + .0722 * c[2];
+  }
+  // Texte blanc ou foncé : celui qui contraste le plus
+  function textOn(hex) { var L = lumi(hex); return (L + .05) / .066 > 1.05 / (L + .05) ? '#0f2522' : '#ffffff'; }
+  function hexOf(name, dflt) {
+    var v = one(name);
+    if (!v) return dflt;
+    if (v === 'Autre') return $(name + '_pick').value;
+    var m = v.match(/#[0-9a-f]{6}/i);
+    return m ? m[0] : dflt;
+  }
+  function renderColors() {
+    var free = one('couleurs') === 'D’autres couleurs';
+    $('colorsQ').hidden = !free;
+    ['c1', 'c2'].forEach(function (n) {
+      var any = $(n + '_any'), lab = any.parentNode, hex = $(n + '_pick').value;
+      lab.style.background = any.checked ? hex : '';
+      lab.style.setProperty('--on', textOn(hex));
+    });
+    var c1 = hexOf('c1', '#11302c'), c2 = hexOf('c2', '#e2a826'), p = $('colPrev');
+    p.style.setProperty('--c1', c1); p.style.setProperty('--t1', textOn(c1));
+    p.style.setProperty('--c2', c2); p.style.setProperty('--t2', textOn(c2));
+  }
+  ['c1', 'c2'].forEach(function (n) {
+    var pick = $(n + '_pick'), any = $(n + '_any');
+    function sel() { if (!any.checked) { any.checked = true; any.dispatchEvent(new Event('change', { bubbles: true })); } else renderColors(); }
+    pick.addEventListener('click', sel);
+    pick.addEventListener('input', sel);
+  });
+
+  /* ---------- Plan du site ---------- */
+  var RUB = [['Comment ça se passe', 'Comment ça se passe', 'comment-ca-se-passe', 0], ['Zone d’intervention', 'Zone d’intervention', 'zone', 0], ['Avis clients', 'Avis clients', 'avis', 0],
+    ['Photos d’interventions', 'Photos', 'photos', 1], ['Qui sommes-nous', 'Qui sommes-nous', 'qui-sommes-nous', 1], ['Questions fréquentes', 'Questions fréquentes', 'questions', 1],
+    ['Conseils sécurité', 'Conseils sécurité', 'conseils', 1], ['Espace professionnels', 'Professionnels', 'professionnels', 1]];
+  function communes() {
+    return picked('ville').filter(function (v) { var c = $('cities').querySelector('input[value="' + v.replace(/"/g, '') + '"]'); return c && !c.closest('[hidden]') && !/^Toute/.test(v); });
+  }
+  function renderTree() {
+    var f = one('forme') || 'Une seule page, tout dedans', rub = picked('rub'), single = /seule page/.test(f), rows = [], pages;
+    var chosen = RUB.filter(function (r) { return rub.indexOf(r[0]) >= 0; });
+    if (single) {
+      rows.push(['Accueil', '/', 'fix']);
+      [['Vos interventions', 'interventions']].concat([['Tarifs', 'tarifs']], chosen.map(function (r) { return [r[1], r[2]]; }), [['Contact', 'contact']])
+        .forEach(function (r) { rows.push([r[0], '#' + r[1], 'sub']); });
+      rows.push(['Mentions légales', '/mentions-legales', 'fix']);
+      pages = 'une page, ' + (rows.length - 2) + ' rubriques';
+    } else {
+      rows.push(['Accueil', '/', 'fix']);
+      chosen.filter(function (r) { return !r[3]; }).forEach(function (r) { rows.push([r[1], '#' + r[2], 'sub']); });
+      var met = picked('inter').filter(function (x) { return INTER[x]; });
+      if (/commune/.test(f) && met.length) {
+        rows.push(['Interventions', '', 'grp']);
+        met.forEach(function (x) { rows.push([INTER[x][0], '/' + INTER[x][1], 'sub']); });
+      } else rows.push(['Interventions', '/interventions', '']);
+      rows.push(['Tarifs', '/tarifs', '']);
+      chosen.filter(function (r) { return r[3]; }).forEach(function (r) { rows.push([r[1], '/' + r[2], '']); });
+      if (/commune/.test(f)) {
+        var cs = communes();
+        if (cs.length) {
+          rows.push(['Communes', '', 'grp']);
+          cs.slice(0, 5).forEach(function (c) { rows.push(['Serrurier ' + c, '/serrurier-' + slug(c), 'sub']); });
+          if (cs.length > 5) rows.push(['+' + NB + (cs.length - 5) + ' ' + plural(cs.length - 5, 'autre commune', 'autres communes'), '', 'sub more']);
+        }
+      }
+      rows.push(['Contact', '/contact', 'fix'], ['Mentions légales', '/mentions-legales', 'fix']);
+      var n = rows.filter(function (r) { return r[1].charAt(0) === '/'; }).length + (/commune/.test(f) ? Math.max(0, communes().length - 5) : 0);
+      pages = n + ' pages';
+    }
+    var box = $('tree'), first = !!box._k, mark = fresh(box, rows.map(function (r) { return r[0] + r[1]; }).concat([pages]));
+    if (!mark) return;
+    box.innerHTML = '<div class="tree-h"><b>topdepannage69.com</b><small>' + esc(pages) + '</small></div><ul>' + rows.map(function (r) {
+      var cls = (r[2] + (first && mark(r[0] + r[1]) ? ' n' : '')).trim();
+      return '<li' + (cls ? ' class="' + cls + '"' : '') + '><span class="lb">' + esc(r[0]) + '</span>' + (r[1] ? '<code>' + esc(r[1]) + '</code>' : '') + '</li>';
+    }).join('') + '</ul>';
+  }
+
+  /* ---------- Formulaire de contact, sur téléphone ---------- */
+  function renderForm() {
+    var rappel = has('contact', 'On vous rappelle (le client laisse son numéro)'), devis = has('contact', 'Formulaire de demande de devis'), ch = picked('champs');
+    var html = '<div class="fm-top"><img src="' + LOGO + '" alt="">Top Dépannage<i></i></div>';
+    if (rappel || devis) {
+      var rows = ch.map(function (c) {
+        if (c === 'Type de problème') return '<span class="fm-row"><em>Votre problème</em><span class="fm-f sel"><b>Porte claquée</b></span></span>';
+        if (c === 'Photo de la serrure') return '<span class="fm-row"><em>Photo de la serrure</em><span class="fm-f drop">+ Ajouter une photo</span></span>';
+        if (c === 'Message') return '<span class="fm-row"><em>Message</em><span class="fm-f big"></span></span>';
+        return '<span class="fm-row"><em>' + esc(c) + '</em><span class="fm-f"></span></span>';
+      });
+      html += '<p class="fm-h">' + (rappel && !devis ? 'On vous rappelle' : 'Votre demande') + '</p>' +
+        '<p class="fm-s">' + (rappel && !devis ? 'Laissez votre numéro&nbsp;: on vous rappelle.' : 'Décrivez le problème, on vous répond avec un prix.') + '</p>' +
+        (rows.length ? rows.join('') : '<p class="fm-more">Cochez au moins un champ.</p>') +
+        '<span class="fm-btn">' + (rappel && !devis ? 'Rappelez-moi' : 'Envoyer ma demande') + '</span>';
+    } else {
+      html += '<p class="fm-h">Une urgence&nbsp;?</p><p class="fm-s">Pas de formulaire&nbsp;: le client vous appelle directement.</p>';
+    }
+    var bar = [];
+    if (has('contact', 'Bouton Appeler, toujours visible')) bar.push('<span>' + icon('phone') + 'Appeler</span>');
+    if (has('contact', 'WhatsApp (photo de la serrure)')) bar.push('<span class="wa">' + icon('whatsapp') + 'WhatsApp</span>');
+    if (has('contact', 'SMS')) bar.push('<span class="sms">' + icon('sms') + 'SMS</span>');
+    if (bar.length) html += '<span class="fm-bar">' + bar.join('') + '</span>';
+    var box = $('fm');
+    if (box._h !== html) { box._h = html; box.innerHTML = html; }
+  }
+
+  function refresh() {
+    syncPrest(); syncDispo(); syncDevis(); syncEntreprise();
+    renderDelai(); renderGrille(); renderZone(); renderKpis(); renderColors(); renderTree(); renderForm();
+  }
+
+  /* ---------- Sauvegarde sur l'appareil ---------- */
+  function fields() { return form.querySelectorAll('input:not(.hp), textarea'); }
+  function keyOf(el) { return el.id || (el.name + '|' + el.value); }
+  var savedEl = $('saved'), savedT;
+  function save(notify) {
+    var d = { _step: resume };
+    each(fields(), function (el) { d[keyOf(el)] = (el.type === 'checkbox' || el.type === 'radio') ? el.checked : el.value; });
+    try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
+    if (notify) {
+      savedEl.textContent = 'Enregistré sur cet appareil';
+      savedEl.classList.add('show');
+      clearTimeout(savedT);
+      savedT = setTimeout(function () { savedEl.classList.remove('show'); }, 1800);
+    }
+  }
+  function load() {
+    var d;
+    try { d = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { d = {}; }
+    each(fields(), function (el) {
+      var k = keyOf(el);
+      if (!(k in d)) return;
+      if (el.type === 'checkbox' || el.type === 'radio') el.checked = !!d[k];
+      else el.value = d[k];
+    });
+    return typeof d._step === 'number' ? Math.max(0, Math.min(d._step, steps.length - 1)) : 0;
+  }
+
+  /* ---------- Récapitulatif ---------- */
+  function valueOf(el) {
+    var v = el.value.trim();
+    if (!v || v === '0') return '';
+    if (el.type === 'date') { var d = new Date(v + 'T12:00:00'); if (!isNaN(d)) return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }); }
+    var u = el.getAttribute('data-u');
+    return u ? v + NB + u : v;
+  }
+  function blocks() {
+    var out = [];
+    steps.forEach(function (sec, i) {
+      if (sec.hasAttribute('data-recap')) return;
+      var lines = [];
+      each(sec.querySelectorAll('[data-l], [data-g]'), function (el) {
+        if (el.closest('[hidden]')) return;
+        if (el.hasAttribute('data-l')) {
+          var cond = el.getAttribute('data-if');
+          if (cond && !$(cond).checked) return;
+          var v = valueOf(el);
+          if (v) lines.push([el.getAttribute('data-l'), v]);
+        } else {
+          var vals = Array.prototype.filter.call(el.querySelectorAll('input:checked'), function (x) { return !x.closest('[hidden]'); }).map(function (x) { return x.value; });
+          if (vals.length) lines.push([el.getAttribute('data-g'), vals.join(', ')]);
+        }
+      });
+      out.push({ i: i, title: sec.getAttribute('data-title'), lines: lines });
+    });
+    return out;
+  }
+  function renderRecap() {
+    $('recap').innerHTML = blocks().map(function (b) {
+      return '<section><h3>' + esc(b.title) + '<button type="button" data-go="' + b.i + '">Modifier</button></h3>' +
+        (b.lines.length
+          ? '<dl>' + b.lines.map(function (l) { return '<div><dt>' + esc(l[0]) + '</dt><dd>' + esc(l[1]) + '</dd></div>'; }).join('') + '</dl>'
+          : '<p class="empty">Rien de renseigné</p>') + '</section>';
+    }).join('');
+  }
+  $('recap').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-go]');
+    if (b) show(Number(b.getAttribute('data-go')));
+  });
+
+  /* ---------- Navigation ---------- */
+  var segs = Array.prototype.slice.call($('segs').children);
+  function lbl(text) { next.querySelector('.lbl').textContent = text; }
+  function show(i, opts) {
+    opts = opts || {};
+    cur = i;
+    document.body.classList.toggle('intro', i < 0);
+    intro.hidden = i >= 0;
+    nav.hidden = i < 0;
+    steps.forEach(function (s, j) { s.classList.toggle('on', j === i); });
+    var sec = i < 0 ? intro : steps[i];
+    setPhoto(sec.getAttribute('data-photo'), sec.getAttribute('data-cap'));
+    var after = steps[i + 1];
+    if (after) img(after.getAttribute('data-photo'));
+    segs.forEach(function (s, j) { s.classList.toggle('on', j <= i); });
+    if (i >= 0) {
+      resume = i;
+      var last = i === steps.length - 1;
+      lbl(last ? 'Envoyer mes réponses' : i === steps.length - 2 ? 'Voir le récapitulatif' : 'Continuer');
+      $('stepname').textContent = sec.getAttribute('data-title');
+      if (last) renderRecap();
+      save();
+    } else markPath();
+    if (opts.focus !== false) {
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      var h = sec.querySelector('.h, .h1');
+      if (h) h.focus({ preventScroll: true });
+    }
+  }
+  function markPath() {
+    each($('path').children, function (li, j) { li.classList.toggle('done', j < resume); });
+    if (resume > 0) {
+      $('start').querySelector('.lbl').textContent = 'Reprendre';
+      $('resumeNote').textContent = 'Vous en étiez à «' + NB + steps[resume].getAttribute('data-title') + NB + '».';
+    }
+  }
+  $('start').addEventListener('click', function () { show(resume); });
+  prev.addEventListener('click', function () { show(cur - 1); });
+  next.addEventListener('click', function () { if (cur < steps.length - 1) show(cur + 1); else send(); });
+
+  var typing;
+  form.addEventListener('input', function (e) {
+    var id = e.target.id || '';
+    if (/^k_/.test(id)) renderKpis();
+    if (/^p_|^k_maj$/.test(id)) renderGrille();
+    clearTimeout(typing);
+    typing = setTimeout(function () { save(true); }, 350);
+  });
+  form.addEventListener('change', function () { refresh(); save(true); });
+
+  /* ---------- Envoi (plusieurs e-mails numérotés si c'est long) ---------- */
+  function parts() {
+    var res = [], acc = '';
+    blocks().forEach(function (b) {
+      if (!b.lines.length) return;
+      var txt = '== ' + b.title.toUpperCase() + ' ==\n' + b.lines.map(function (l) { return '- ' + l[0] + ' : ' + l[1]; }).join('\n');
+      while (txt.length > 3700) { if (acc) { res.push(acc); acc = ''; } res.push(txt.slice(0, 3700)); txt = txt.slice(3700); }
+      if (acc && (acc + '\n\n' + txt).length > 3700) { res.push(acc); acc = txt; } else acc = acc ? acc + '\n\n' + txt : txt;
+    });
+    if (acc) res.push(acc);
+    return res.length ? res : ['(aucune réponse)'];
+  }
+  var busy = false;
+  function send() {
+    if (busy) return;
+    var nom = $('s_nom').value.trim(), mail = $('s_mail').value.trim();
+    msg.className = 'msg';
+    if (!nom || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) {
+      msg.className = 'msg ko';
+      msg.textContent = 'Indiquez votre nom et un e-mail valide pour envoyer.';
+      (nom ? $('s_mail') : $('s_nom')).focus();
+      return;
+    }
+    busy = true;
+    next.disabled = true;
+    lbl('Envoi…');
+    var list = parts(), chain = Promise.resolve();
+    list.forEach(function (txt, i) {
+      chain = chain.then(function () {
+        return fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: nom,
+            email: mail,
+            type: 'Questionnaire site vitrine ' + CLIENT + (list.length > 1 ? ' (' + (i + 1) + '/' + list.length + ')' : ''),
+            msg: txt,
+            website: $('website').value
+          })
+        }).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); });
+      });
+    });
+    chain.then(function () {
+      steps.forEach(function (s) { s.classList.remove('on'); });
+      nav.hidden = true;
+      done.hidden = false;
+      segs.forEach(function (s) { s.classList.add('on'); });
+      $('stepname').textContent = 'Envoyé';
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      done.querySelector('.h').focus({ preventScroll: true });
+    }).catch(function () {
+      busy = false;
+      next.disabled = false;
+      lbl('Envoyer mes réponses');
+      msg.className = 'msg ko';
+      msg.innerHTML = 'L’envoi n’a pas abouti. Réessayez, ou écrivez-moi à <a href="mailto:contact@linkeedia.fr">contact@linkeedia.fr</a>. Vos réponses restent enregistrées.';
+    });
+  }
+
+  /* ---------- Démarrage ---------- */
+  resume = load();
+  $('date_ligne').min = new Date().toISOString().slice(0, 10);
+  drawMap();
+  refresh();
+  show(-1, { focus: false });
+})();
+</script>
+</body>
+</html>
