@@ -1,0 +1,1808 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Votre étude pompe à chaleur gratuite à domicile | Aleco Energy</title>
+<meta name="description" content="Réservez en 2 minutes la visite gratuite et sans engagement d’un conseiller Aleco Energy, artisan RGE QualiPAC, chez vous dans l’Aube et alentour.">
+<!-- Page de campagne (publicités Meta) hébergée sur le domaine de LinkedIA : ne pas indexer -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2221B8">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Aleco Energy · Réservez votre étude pompe à chaleur gratuite à domicile">
+<meta property="og:description" content="Réservez en 2 minutes la visite gratuite et sans engagement d’un conseiller Aleco Energy, artisan RGE QualiPAC, chez vous dans l’Aube et alentour.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="preload" as="image" href="img/conseiller.webp" fetchpriority="high">
+<style>
+  /* Police de titre de la charte Aleco : « Luktao ». Le fichier de police est introuvable (ni dans MONTAGE IA,
+     ni dans Windows\Fonts ; le dossier de scénarios d'Aleco l'a lui-même remplacée par Poppins Bold).
+     Les titres sont donc en Poppins 700. Pour activer Luktao : déposer fonts/luktao.woff2 à côté de cette page
+     et retirer les commentaires autour du bloc ci-dessous.
+  @font-face{font-family:"Luktao"; src:url("fonts/luktao.woff2") format("woff2"); font-weight:100 900; font-display:swap}
+  */
+  :root{
+    --police:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    --titre:"Luktao","Poppins",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    --encre:#16154a; --texte:#35374f; --doux:#5d6079; --lien:#2221B8;
+    --filet:#e3e4f0; --filet-2:#c9cbe0; --fond-2:#f4f5fb;
+    --marque:#2221B8; --point:#15E485; --mot-cle:#2221B8; --ic-atout:#2221B8;
+    --sel:#2221B8; --sel-doux:#eff0fd; --sel-ic:#2221B8; --coche:#15E485; --coche-texte:#16154a;
+    --plein:#2221B8; --disque:#15E485;
+    --cta:#2221B8; --cta-texte:#fff; --cta-puce:#15E485; --cta-puce-texte:#16154a;
+    --barre:linear-gradient(90deg,#2221B8,#15E485); --focus:rgba(34,33,184,.25);
+    --ciel:#edeffb; --soleil:#FFDE59; --jaune:#FFDE59; --vert:#15E485;
+    --erreur:#b3261e; --erreur-doux:#fdeeec;
+    --ease:cubic-bezier(.22,1,.36,1); --ressort:cubic-bezier(.34,1.56,.64,1);
+    color-scheme:light;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{-webkit-text-size-adjust:100%; scroll-padding-top:84px}
+  body{margin:0; background:#fff; color:var(--texte); font:400 16px/1.55 var(--police); -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility}
+  img, svg{display:block}
+  a{color:var(--lien)}
+  button, input{font:inherit; color:inherit}
+  button{cursor:pointer; -webkit-tap-highlight-color:transparent}
+  :focus-visible{outline:3px solid var(--focus); outline-offset:2px}
+  .sr{position:absolute !important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+
+  /* ---------- En-tête ---------- */
+  .entete{position:sticky; top:0; z-index:50; background:#fff; box-shadow:0 1px 0 var(--filet)}
+  .entete-in{position:relative; max-width:1200px; margin:0 auto; height:64px; padding:0 16px; display:flex; align-items:center; justify-content:space-between; gap:12px}
+  .logo{flex:0 0 auto; display:flex; align-items:center; min-height:48px; border-radius:8px}
+  .logo img{height:40px; width:auto}
+  .tel-haut{display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 14px 0 11px; border-radius:999px; background:var(--fond-2); color:var(--encre); font-weight:600; font-size:14px; text-decoration:none; white-space:nowrap; transition:background-color .2s}
+  .tel-haut svg{width:18px; height:18px; color:var(--marque)}
+  @media (hover:hover){ .tel-haut:hover{background:var(--filet)} }
+  .avance{position:absolute; left:0; right:0; bottom:-1px; height:3px; overflow:hidden}
+  .avance i{display:block; height:100%; background:var(--barre); transform:scaleX(0); transform-origin:0 50%; transition:transform .7s var(--ease)}
+
+  /* ---------- Mise en page ---------- */
+  .page{max-width:1200px; margin:0 auto}
+  .visuel{display:none}
+  .contenu{min-width:0; padding:18px 16px 150px; overflow-x:clip}
+  @media (min-width:960px){
+    .page{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.08fr); gap:clamp(36px,5vw,72px); padding:24px 32px 48px; align-items:start}
+    .visuel{display:block; position:sticky; top:88px; height:calc(100vh - 112px); min-height:540px; max-height:840px; border-radius:28px; overflow:hidden; background:var(--fond-2); isolation:isolate}
+    .contenu{padding:28px 0 24px; max-width:580px}
+  }
+  .visuel img.ph{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transform:scale(1.04); transition:opacity .9s var(--ease), transform 1.4s var(--ease)}
+  .visuel img.ph.vu{opacity:1; transform:none}
+  .visuel .legende{position:absolute; left:0; right:0; bottom:0; z-index:2; padding:140px 32px 30px; color:#fff; background:linear-gradient(to top, rgba(8,8,32,.74), rgba(8,8,32,.32) 55%, rgba(8,8,32,0))}
+  .visuel .legende p{margin:0; max-width:24ch; font:600 25px/1.28 var(--titre); letter-spacing:-.015em; text-wrap:balance}
+  .visuel .legende p.change{animation:monte .7s var(--ease) both}
+  .visuel .carte-rge{position:absolute; top:20px; left:20px; z-index:2; display:flex; align-items:center; gap:10px; padding:10px 14px 10px 10px; border-radius:18px; background:#fff; box-shadow:0 14px 30px -18px rgba(8,8,32,.6); font-size:13px; font-weight:600; color:var(--encre); line-height:1.3}
+  .visuel .carte-rge img{height:40px; width:auto}
+
+  /* ---------- Accueil ---------- */
+  .reprise{display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px; padding:12px 16px; margin:0 0 16px; border-radius:18px; background:var(--sel-doux); color:var(--encre); font-size:14.5px}
+  .reprise b{flex-basis:100%; font-weight:600}
+  .hero-photo{position:relative; height:clamp(200px,30vh,270px); border-radius:24px; overflow:hidden; background:var(--fond-2); margin-bottom:22px}
+  .hero-photo img{width:100%; height:100%; object-fit:cover; object-position:50% 22%}
+  .hero-photo .etiquette{position:absolute; left:12px; bottom:12px; display:inline-flex; align-items:center; gap:8px; max-width:calc(100% - 24px); padding:8px 14px 8px 12px; border-radius:999px; background:#fff; color:var(--encre); font-size:13px; font-weight:600; line-height:1.25; box-shadow:0 10px 24px -12px rgba(8,8,32,.5)}
+  .hero-photo .etiquette i{flex:0 0 auto; width:9px; height:9px; border-radius:50%; background:var(--point)}
+  @media (min-width:960px){ .hero-photo{display:none} }
+  h1{margin:0; font:700 clamp(30px,8vw,48px)/1.1 var(--titre); letter-spacing:-.028em; color:var(--encre); text-wrap:balance}
+  h1 em{font-style:normal; color:var(--mot-cle)}
+  .chapo{margin:14px 0 0; font-size:16.5px; line-height:1.6; max-width:46ch}
+  .atouts{list-style:none; margin:22px 0 0; padding:0; display:grid; gap:10px}
+  .atouts li{display:flex; align-items:center; gap:12px; font-weight:600; font-size:15.5px; line-height:1.35; color:var(--encre)}
+  .atouts .ic{flex:0 0 auto; width:38px; height:38px; border-radius:12px; background:var(--sel-doux); color:var(--ic-atout); display:grid; place-items:center}
+  .atouts .ic svg{width:20px; height:20px}
+  .cta-ligne{margin-top:26px}
+  .cta-ligne .btn-principal{width:100%}
+  @media (min-width:960px){ .cta-ligne .btn-principal{width:auto; padding:0 18px 0 28px} }
+  .sous-cta{display:flex; align-items:center; gap:8px; margin:12px 0 0; font-size:13.5px; color:var(--doux)}
+  .sous-cta svg{flex:0 0 auto; width:16px; height:16px}
+  .badges{display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin-top:30px}
+  .badges img{height:54px; width:auto}
+  .badges img.mpr{height:58px; border-radius:8px}
+  .badge-texte{display:inline-flex; align-items:center; gap:7px; height:40px; padding:0 14px; border-radius:12px; background:var(--fond-2); color:var(--encre); font-size:14px; font-weight:600; white-space:nowrap}
+  .badge-texte i{width:8px; height:8px; border-radius:50%; background:var(--point)}
+  .badges .note-badges{flex-basis:100%; margin:0; font-size:13px; color:var(--doux)}
+  .deroule{margin-top:34px}
+  .deroule h2{margin:0 0 12px; font:700 21px/1.25 var(--titre); letter-spacing:-.015em; color:var(--encre)}
+  .deroule ol{list-style:none; margin:0; padding:0; display:grid; gap:10px}
+  .deroule li{display:flex; gap:14px; align-items:flex-start; padding:14px; border-radius:20px; background:var(--fond-2)}
+  .deroule .ic{flex:0 0 auto; width:42px; height:42px; border-radius:14px; background:#fff; color:var(--marque); display:grid; place-items:center; box-shadow:0 6px 14px -10px rgba(8,8,32,.4)}
+  .deroule .ic svg{width:21px; height:21px}
+  .deroule b{display:block; color:var(--encre); font-weight:600; line-height:1.35}
+  .deroule span{display:block; font-size:14.5px; color:var(--doux); margin-top:2px; line-height:1.5}
+  .france-renov{display:flex; gap:12px; align-items:flex-start; margin-top:16px; padding:16px; border-radius:20px; border:1.5px solid var(--filet); font-size:14px; line-height:1.55; color:var(--texte)}
+  .france-renov svg{flex:0 0 auto; width:22px; height:22px; color:var(--marque); margin-top:1px}
+  .france-renov a{color:var(--encre); font-weight:600; text-underline-offset:3px; overflow-wrap:anywhere}
+  .accueil-in > *{animation:monte .7s var(--ease) backwards}
+  .accueil-in > :nth-child(2){animation-delay:.05s} .accueil-in > :nth-child(3){animation-delay:.1s} .accueil-in > :nth-child(4){animation-delay:.15s} .accueil-in > :nth-child(5){animation-delay:.2s} .accueil-in > :nth-child(n+6){animation-delay:.25s}
+
+  /* ---------- Écrans ---------- */
+  .ecran{display:none}
+  .ecran.actif{display:block; animation:entre-d .45s var(--ease) both}
+  .ecran.actif.retour{animation-name:entre-g}
+  @keyframes entre-d{from{opacity:0; transform:translateX(26px)} to{opacity:1; transform:none}}
+  @keyframes entre-g{from{opacity:0; transform:translateX(-26px)} to{opacity:1; transform:none}}
+  @keyframes monte{from{opacity:0; transform:translateY(12px)} to{opacity:1; transform:none}}
+  .etape-l{display:flex; align-items:center; gap:8px; margin:0 0 10px; font-size:13.5px; font-weight:500; color:var(--doux)}
+  .etape-l b{font-weight:600; color:var(--lien)}
+  .q{margin:0; font:700 clamp(24px,6.6vw,34px)/1.18 var(--titre); letter-spacing:-.022em; color:var(--encre); text-wrap:balance}
+  .q:focus{outline:none}
+  .aide{margin:8px 0 0; font-size:15px; line-height:1.55; color:var(--doux)}
+  .groupe{margin-top:22px}
+  .groupe + .groupe{margin-top:26px}
+  .groupe-t{margin:0 0 10px; font-size:16px; font-weight:600; color:var(--encre)}
+  .choix{display:grid; gap:10px; margin-top:20px}
+  .groupe .choix{margin-top:0}
+  .choix.tuiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media (min-width:640px){ .choix.tuiles.t3{grid-template-columns:repeat(3,minmax(0,1fr))} }
+
+  /* Options cliquables */
+  .opt{position:relative; display:flex; align-items:center; gap:14px; width:100%; min-height:64px; padding:12px 46px 12px 12px; border:1.5px solid var(--filet); border-radius:18px; background:#fff; color:var(--encre); text-align:left; line-height:1.3;
+    transition:border-color .2s, background-color .2s, box-shadow .2s, transform .3s var(--ressort)}
+  .ecran.actif .opt{animation:monte .5s var(--ease) backwards; animation-delay:calc(var(--i,0) * 45ms + 90ms)}
+  .opt:active{transform:scale(.975)}
+  @media (hover:hover){ .opt:hover{border-color:var(--filet-2)} }
+  .opt .ic{flex:0 0 auto; width:46px; height:46px; border-radius:14px; background:var(--fond-2); color:var(--encre); display:grid; place-items:center; transition:background-color .25s, color .25s, transform .5s var(--ressort)}
+  .opt .ic svg{width:25px; height:25px}
+  .opt .t{min-width:0}
+  .opt b{display:block; font-size:16px; font-weight:600}
+  .opt small{display:block; margin-top:2px; font-size:13.5px; color:var(--doux); line-height:1.35}
+  .opt .coche{position:absolute; top:50%; right:14px; width:24px; height:24px; margin-top:-12px; border-radius:50%; box-shadow:inset 0 0 0 1.5px var(--filet-2); display:grid; place-items:center; transition:background-color .2s, box-shadow .2s}
+  .opt .coche::after{content:""; width:10px; height:5px; margin-top:-2px; border:solid var(--coche-texte); border-width:0 0 2.2px 2.2px; transform:rotate(-45deg) scale(0); transition:transform .35s var(--ressort)}
+  .opt[aria-checked="true"]{border-color:var(--sel); background:var(--sel-doux); box-shadow:inset 0 0 0 1px var(--sel)}
+  .opt[aria-checked="true"] .ic{background:var(--sel-ic); color:#fff; transform:rotate(-6deg) scale(1.05)}
+  .opt[aria-checked="true"] .coche{background:var(--coche); box-shadow:none}
+  .opt[aria-checked="true"] .coche::after{transform:rotate(-45deg) scale(1)}
+  /* Tuiles : icône en haut */
+  .tuiles .opt{flex-direction:column; align-items:flex-start; justify-content:space-between; gap:12px; min-height:112px; padding:14px 14px 14px}
+  .tuiles .opt .coche{top:14px; margin-top:0}
+  .tuiles .opt.large{grid-column:1 / -1; flex-direction:row; align-items:center; justify-content:flex-start; min-height:72px; padding-right:48px}
+  .tuiles .opt.large .coche{top:50%; margin-top:-12px}
+  /* Lignes : rond à gauche */
+  .lignes .opt{padding:12px 16px; min-height:60px}
+  .lignes .opt .rond{flex:0 0 auto; width:24px; height:24px; border-radius:50%; box-shadow:inset 0 0 0 1.5px var(--filet-2); display:grid; place-items:center; transition:box-shadow .2s, background-color .2s}
+  .lignes .opt .rond::after{content:""; width:10px; height:10px; border-radius:50%; background:#fff; transform:scale(0); transition:transform .35s var(--ressort)}
+  .lignes .opt[aria-checked="true"] .rond{background:var(--sel-ic); box-shadow:none}
+  .lignes .opt[aria-checked="true"] .rond::after{transform:scale(1)}
+  .lignes .opt .coche{display:none}
+  .opt .ic.mpr{background:#fff; box-shadow:inset 0 0 0 1.5px var(--filet)}
+  .opt .ic.mpr::after{content:""; width:20px; height:20px; border-radius:50%; background:var(--c); box-shadow:0 0 0 5px color-mix(in srgb, var(--c) 20%, transparent)}
+  .opt[aria-checked="true"] .ic.mpr{background:#fff}
+
+  /* Refus poli (appartement ou locataire) */
+  .refus{margin-top:22px; padding:18px; border-radius:20px; background:var(--fond-2); color:var(--texte); font-size:15px; line-height:1.55; animation:monte .5s var(--ease) both}
+  .refus b{display:block; margin-bottom:6px; color:var(--encre); font-size:17px; line-height:1.35}
+  .refus p{margin:0 0 10px}
+  .refus a{color:var(--encre); font-weight:600; overflow-wrap:anywhere}
+
+  /* Champs */
+  .champs{display:grid; gap:16px; margin-top:22px}
+  .duo{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+  .champ{min-width:0}
+  .champ label{display:block; margin-bottom:6px; font-size:14.5px; font-weight:600; color:var(--encre)}
+  .champ label small{font-weight:400; color:var(--doux); font-size:13.5px}
+  .txt{display:block; width:100%; min-width:0; height:56px; padding:0 16px; border:1.5px solid var(--filet-2); border-radius:14px; background:#fff; color:var(--encre); font-size:17px; -webkit-appearance:none; appearance:none; transition:border-color .2s, box-shadow .2s, background-color .2s}
+  .txt::placeholder{color:#9aa1b2; opacity:1}
+  .txt:focus{outline:none; border-color:var(--sel); box-shadow:0 0 0 4px var(--focus)}
+  .champ .err-t{display:none; margin-top:6px; color:var(--erreur); font-size:13.5px; line-height:1.4}
+  .champ.err .txt{border-color:var(--erreur); background:var(--erreur-doux)}
+  .champ.err .err-t{display:block}
+  .note-champ{margin-top:6px; font-size:13.5px; color:var(--doux); line-height:1.45}
+  .txt.cp{max-width:170px; font-size:24px; font-weight:600; letter-spacing:.14em; font-variant-numeric:tabular-nums}
+  .communes{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .commune{min-height:46px; padding:8px 18px; border-radius:999px; border:1.5px solid var(--filet-2); background:#fff; color:var(--encre); font-weight:500; font-size:15.5px; transition:background-color .2s, border-color .2s, color .2s, transform .3s var(--ressort)}
+  .commune:active{transform:scale(.96)}
+  .commune[aria-checked="true"]{background:var(--plein); border-color:var(--plein); color:#fff}
+  .etat-cp{margin-top:10px; font-size:14px; color:var(--doux)}
+  .lien-btn{display:inline-flex; align-items:center; min-height:44px; padding:0; border:0; background:none; color:var(--lien); font-weight:600; font-size:14.5px; text-decoration:underline; text-underline-offset:3px}
+  .zone{display:flex; gap:10px; align-items:flex-start; margin-top:18px; padding:12px 14px; border-radius:16px; background:var(--fond-2); font-size:14.5px; line-height:1.5; color:var(--texte); animation:monte .45s var(--ease) both}
+  .zone.ok{background:#e8f7ee; color:#155338}
+  .zone svg{flex:0 0 auto; width:20px; height:20px; margin-top:1px}
+
+  /* Rendez-vous */
+  .jours{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; margin-top:20px}
+  .jour{display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:0; min-height:76px; padding:8px 2px; border:1.5px solid var(--filet); border-radius:16px; background:#fff; color:var(--encre); line-height:1.15; transition:background-color .2s, border-color .2s, color .2s, transform .3s var(--ressort)}
+  .ecran.actif .jour{animation:monte .45s var(--ease) backwards; animation-delay:calc(var(--i,0) * 30ms + 80ms)}
+  .jour:active{transform:scale(.95)}
+  @media (hover:hover){ .jour:hover{border-color:var(--filet-2)} }
+  .jour .js{font-size:12.5px; font-weight:500; color:var(--doux)}
+  .jour .jn{margin:2px 0 1px; font-size:22px; font-weight:700; letter-spacing:-.02em}
+  .jour .jm{font-size:12px; color:var(--doux)}
+  .jour[aria-checked="true"]{background:var(--plein); border-color:var(--plein); color:#fff}
+  .jour[aria-checked="true"] .js, .jour[aria-checked="true"] .jm{color:rgba(255,255,255,.86)}
+  .heures-bloc{margin-top:24px; animation:monte .5s var(--ease) both}
+  .heures-t{margin:0; font-size:16px; font-weight:600; color:var(--encre)}
+  .heures-t span{font-weight:400; color:var(--doux)}
+  .periode{margin-top:12px}
+  .periode-t{margin:0 0 6px; font-size:13px; font-weight:500; color:var(--doux)}
+  .heures{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+  .heure{min-height:52px; border:1.5px solid var(--filet); border-radius:14px; background:#fff; color:var(--encre); font-size:17px; font-weight:600; font-variant-numeric:tabular-nums; transition:background-color .2s, border-color .2s, color .2s, transform .3s var(--ressort)}
+  .heure:active{transform:scale(.95)}
+  @media (hover:hover){ .heure:hover{border-color:var(--filet-2)} }
+  .heure[aria-checked="true"]{background:var(--plein); border-color:var(--plein); color:#fff}
+  .info-l{display:flex; gap:10px; align-items:flex-start; margin-top:18px; padding:12px 14px; border-radius:16px; background:var(--fond-2); font-size:14px; line-height:1.5; color:var(--texte)}
+  .info-l svg{flex:0 0 auto; width:20px; height:20px; margin-top:1px; color:var(--marque)}
+
+  /* Billet de rendez-vous */
+  .billet{position:relative; margin-top:20px; border-radius:24px; background:var(--plein); color:#fff; overflow:hidden; isolation:isolate; box-shadow:0 22px 44px -26px rgba(8,8,32,.7)}
+  .billet::before{content:""; position:absolute; z-index:-1; right:-38px; top:-38px; width:92px; height:92px; border-radius:50%; background:var(--disque)}
+  .billet-haut{display:flex; align-items:center; gap:12px; padding:18px 58px 10px 18px}
+  .billet-haut img{flex:0 0 auto; width:54px; height:54px; border-radius:50%; object-fit:cover; object-position:50% 18%; box-shadow:0 0 0 2.5px #fff}
+  .billet-haut small{display:block; font-size:13px; color:rgba(255,255,255,.8); line-height:1.3}
+  .billet-haut b{display:block; font-size:15.5px; font-weight:600; line-height:1.3}
+  .billet-date{padding:6px 18px 18px}
+  .billet-date strong{display:block; font:700 clamp(24px,6.6vw,30px)/1.15 var(--titre); letter-spacing:-.02em}
+  .billet-date .h{display:inline-flex; align-items:center; gap:8px; margin-top:10px; padding:6px 12px 6px 9px; border-radius:999px; background:#fff; color:var(--plein); font-weight:700; font-size:15px}
+  .billet-date .h svg{width:17px; height:17px}
+  .billet-date .h em{font-style:normal; font-weight:500; color:var(--doux)}
+  .billet-pied{position:relative; padding:14px 18px 16px; border-top:2px dashed rgba(255,255,255,.3); font-size:13.5px; line-height:1.5; color:rgba(255,255,255,.9)}
+  .billet-pied::before, .billet-pied::after{content:""; position:absolute; top:-12px; width:22px; height:22px; border-radius:50%; background:#fff}
+  .billet-pied::before{left:-11px} .billet-pied::after{right:-11px}
+  .billet-pied .lien-btn{color:#fff; min-height:44px; margin:0 0 -8px}
+  .billet.envoye .statut{display:inline-flex; align-items:center; gap:6px; margin-top:4px; padding:3px 10px; border-radius:999px; background:rgba(255,255,255,.16); font-size:12.5px; font-weight:600}
+  .billet.envoye .statut i{width:7px; height:7px; border-radius:50%; background:var(--disque)}
+
+  /* Récapitulatif */
+  .recap-t{margin:28px 0 0; font-size:16px; font-weight:600; color:var(--encre)}
+  .recap{margin:10px 0 0; padding:4px 16px; border-radius:20px; background:var(--fond-2)}
+  .recap-l{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:12px 0}
+  .recap-l + .recap-l{box-shadow:0 -1px 0 var(--filet)}
+  .recap-l .rt{display:block; font-size:13px; color:var(--doux)}
+  .recap-l .rv{display:block; margin:2px 0 0; font-size:15px; font-weight:500; color:var(--encre); line-height:1.45; overflow-wrap:anywhere; white-space:pre-line}
+  .recap-l .lien-btn{flex:0 0 auto; min-height:44px; margin:-8px 0; font-size:14px}
+
+  /* Accord (case obligatoire) */
+  .accord{position:relative; display:flex; gap:12px; align-items:flex-start; margin-top:18px; padding:16px; border:1.5px solid var(--filet-2); border-radius:18px; background:#fff; cursor:pointer; transition:border-color .2s, background-color .2s}
+  .accord input{position:absolute; opacity:0; width:1px; height:1px; pointer-events:none}
+  .accord .case{flex:0 0 auto; width:26px; height:26px; margin-top:1px; border-radius:8px; box-shadow:inset 0 0 0 2px var(--filet-2); display:grid; place-items:center; transition:background-color .2s, box-shadow .2s}
+  .accord .case::after{content:""; width:11px; height:6px; margin-top:-3px; border:solid #fff; border-width:0 0 2.4px 2.4px; transform:rotate(-45deg) scale(0); transition:transform .35s var(--ressort)}
+  .accord input:checked + .case{background:var(--plein); box-shadow:none}
+  .accord input:checked + .case::after{transform:rotate(-45deg) scale(1)}
+  .accord input:focus-visible + .case{outline:3px solid var(--focus); outline-offset:2px}
+  .accord:has(input:checked){border-color:var(--plein); background:var(--sel-doux)}
+  .accord .t{font-size:15px; font-weight:500; line-height:1.5; color:var(--encre)}
+  .accord.err{border-color:var(--erreur); background:var(--erreur-doux)}
+  .accord-err{display:none; margin-top:8px; color:var(--erreur); font-size:13.5px}
+  .accord.err + .accord-err{display:block}
+  .rgpd{margin:12px 0 0; font-size:13px; line-height:1.55; color:var(--doux)}
+  .rgpd a{color:var(--doux)}
+  .msg-envoi{margin-top:16px; padding:14px 16px; border-radius:16px; background:var(--erreur-doux); color:#7f1d17; font-size:14.5px; line-height:1.55}
+  .msg-envoi a{color:inherit; font-weight:700}
+  .piege{position:absolute !important; left:-10000px; top:auto; width:1px; height:1px; overflow:hidden}
+
+  /* Confirmation */
+  .valide{width:74px; height:74px; margin-bottom:18px}
+  .valide circle{fill:var(--sel-doux); stroke:var(--sel-ic); stroke-width:2.5; stroke-dasharray:214; stroke-dashoffset:214; animation:trace .9s var(--ease) forwards}
+  .valide path{fill:none; stroke:var(--sel-ic); stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:40; stroke-dashoffset:40; animation:trace .5s .55s var(--ease) forwards}
+  @keyframes trace{to{stroke-dashoffset:0}}
+  .actions{display:grid; gap:10px; margin-top:20px}
+  .btn-sec{display:flex; align-items:center; justify-content:center; gap:10px; width:100%; min-height:56px; padding:0 18px; border:1.5px solid var(--filet-2); border-radius:16px; background:#fff; color:var(--encre); font-weight:600; font-size:16px; text-decoration:none; text-align:center; line-height:1.25; transition:background-color .2s, border-color .2s}
+  .btn-sec svg{flex:0 0 auto; width:20px; height:20px; color:var(--marque)}
+  @media (hover:hover){ .btn-sec:hover{background:var(--fond-2)} }
+  .btn-sec.plein{background:var(--plein); border-color:var(--plein); color:#fff}
+  .btn-sec.plein svg{color:#fff}
+  .lien-google{margin:0; text-align:center; font-size:14px}
+  .lien-google a{display:inline-flex; align-items:center; min-height:44px}
+  .suite{margin-top:28px}
+  .suite h2{margin:0 0 12px; font:700 20px/1.25 var(--titre); letter-spacing:-.015em; color:var(--encre)}
+  .nouvelle{margin-top:22px; text-align:center}
+
+  /* Illustration de l'étape 3 */
+  .scene-place:empty{display:none}
+  .scene{width:100%; height:auto; margin:0 0 18px; border-radius:20px; overflow:hidden}
+  .scene .sc-ciel{fill:var(--ciel)}
+  .scene .sc-sol{fill:#dfe6da}
+  .scene .sc-soleil{fill:var(--jaune); stroke:var(--jaune); stroke-width:2.4; stroke-linecap:round}
+  .scene .sc-soleil circle{stroke:none}
+  .scene .sc-mur{fill:#fff; stroke:var(--encre); stroke-width:2}
+  .scene .sc-toit{fill:var(--marque); stroke:var(--encre); stroke-width:2; stroke-linejoin:round}
+  .scene .sc-fen{fill:var(--jaune); stroke:var(--encre); stroke-width:1.6}
+  .scene .sc-porte{fill:var(--encre)}
+  .scene .sc-badge{fill:#fff; stroke:var(--encre); stroke-width:1.6}
+  .scene .sc-ic g{fill:none; stroke:var(--marque); stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; opacity:0; transition:opacity .4s}
+  .scene .sc-ic .i-autre circle{fill:var(--marque)}
+  .scene[data-chauffage="vide"] .i-vide, .scene[data-chauffage="fioul"] .i-fioul, .scene[data-chauffage="gaz"] .i-gaz, .scene[data-chauffage="elec"] .i-elec,
+  .scene[data-chauffage="bois"] .i-bois, .scene[data-chauffage="pac"] .i-pac, .scene[data-chauffage="autre"] .i-autre{opacity:1}
+  .scene .sc-maison{transform-origin:185px 117px; transition:transform .8s var(--ressort)}
+  .scene[data-surface="s"] .sc-maison{transform:scale(.82)}
+  .scene[data-surface="m"] .sc-maison{transform:scale(.92)}
+  .scene[data-surface="l"] .sc-maison{transform:scale(1.02)}
+  .scene[data-surface="xl"] .sc-maison{transform:scale(1.1)}
+  .scene .sc-pac rect{fill:#fff; stroke:var(--encre); stroke-width:2}
+  .scene .sc-pac circle, .scene .sc-pac path{fill:none; stroke:var(--encre); stroke-width:1.6; stroke-linecap:round}
+  .scene .sc-tuyau{fill:none; stroke:var(--vert); stroke-width:3; stroke-linecap:round; stroke-dasharray:3 6}
+  .scene .sc-age{opacity:0; transform:translateY(10px); transition:opacity .5s, transform .7s var(--ressort)}
+  .scene:not([data-age="vide"]):not([data-age="nsp"]) .sc-age{opacity:1; transform:none}
+  .scene .sc-age rect{fill:#fff; stroke:var(--encre); stroke-width:1.6}
+  .scene .sc-age .poteau{fill:var(--encre); stroke:none}
+  .scene .sc-age text{font:600 10px var(--police); fill:var(--encre); text-anchor:middle}
+
+  /* ---------- Barre d'action (fixe en bas sur téléphone) ---------- */
+  .nav{position:fixed; left:0; right:0; bottom:0; z-index:45; display:flex; align-items:center; gap:10px; padding:12px 16px calc(12px + env(safe-area-inset-bottom)); background:#fff; box-shadow:0 -12px 30px -20px rgba(8,8,32,.45), 0 -1px 0 var(--filet); transition:transform .4s var(--ease)}
+  .nav.masque{transform:translateY(130%); pointer-events:none}
+  .astuce{position:absolute; left:16px; right:16px; bottom:100%; margin-bottom:10px; padding:10px 14px; border-radius:14px; background:var(--encre); color:#fff; font-size:14px; line-height:1.4; text-align:center; opacity:0; transform:translateY(8px); transition:opacity .25s, transform .3s var(--ease); pointer-events:none}
+  .astuce.vu{opacity:1; transform:none}
+  .btn-retour{flex:0 0 56px; height:56px; border:1.5px solid var(--filet-2); border-radius:16px; background:#fff; color:var(--encre); display:grid; place-items:center; transition:background-color .2s}
+  .btn-retour svg{width:22px; height:22px}
+  @media (hover:hover){ .btn-retour:hover{background:var(--fond-2)} }
+  .btn-principal{position:relative; flex:1 1 auto; display:inline-flex; align-items:center; justify-content:center; gap:12px; min-width:0; min-height:56px; padding:0 14px; border:0; border-radius:16px; background:var(--cta); color:var(--cta-texte); font-weight:700; font-size:17px; line-height:1.2; letter-spacing:-.01em; text-align:center; transition:transform .2s, opacity .2s, background-color .2s}
+  .btn-principal:active{transform:scale(.98)}
+  .btn-principal .duree{font-weight:500; opacity:.82}
+  .btn-principal .puce{flex:0 0 auto; width:32px; height:32px; border-radius:50%; background:var(--cta-puce); color:var(--cta-puce-texte); display:grid; place-items:center; transition:transform .4s var(--ressort)}
+  .btn-principal .puce svg{width:18px; height:18px}
+  @media (hover:hover){ .btn-principal:hover .puce{transform:translateX(4px)} }
+  .btn-principal[aria-disabled="true"]{background:#c3c8d2; color:#fff}
+  .btn-principal[aria-disabled="true"] .puce{background:rgba(255,255,255,.35); color:#fff}
+  .btn-principal.charge[aria-disabled="true"]{background:var(--cta)}
+  .btn-principal.charge .puce svg{display:none}
+  .btn-principal.charge .puce::after{content:""; width:16px; height:16px; border-radius:50%; border:2.4px solid currentColor; border-right-color:transparent; animation:tourne .8s linear infinite}
+  @keyframes tourne{to{transform:rotate(360deg)}}
+  @media (max-width:380px){ .btn-principal .puce{display:none} .btn-principal{font-size:16.5px} }
+  /* Clavier ouvert sur téléphone : la barre se range (elle masquerait les champs) ; « Entrée » passe au champ suivant */
+  @media (max-width:959px){ body.clavier .nav{transform:translateY(130%); pointer-events:none} }
+  @media (min-width:960px){
+    .nav{position:relative; left:auto; right:auto; bottom:auto; margin-top:34px; padding:0; box-shadow:none; background:none; transform:none !important}
+    .nav.masque{display:none}
+    .nav .btn-principal{flex:0 1 auto; padding:0 18px 0 28px}
+    .astuce{left:0; right:auto}
+  }
+
+  /* ---------- Accord cookies (affiché seulement si un pixel Meta est configuré) ---------- */
+  .cookies{position:fixed; left:12px; right:12px; bottom:calc(92px + env(safe-area-inset-bottom)); z-index:60; max-width:520px; margin:0 auto; padding:16px; border-radius:20px; background:#fff; color:var(--texte); font-size:14px; line-height:1.5; box-shadow:0 24px 50px -20px rgba(8,8,32,.55), 0 0 0 1px var(--filet)}
+  @media (min-width:960px){ .cookies{left:auto; right:24px; bottom:24px} }
+  .cookies p{margin:0}
+  .cookies div{display:flex; gap:10px; margin-top:12px}
+  .cookies button{flex:1; min-height:46px; border-radius:14px; border:1.5px solid var(--filet-2); background:#fff; color:var(--encre); font-weight:600; font-size:15px}
+  .cookies button.oui{background:var(--plein); border-color:var(--plein); color:#fff}
+
+  /* ---------- Pied de page ---------- */
+  .pied{background:var(--fond-2); padding:30px 16px calc(130px + env(safe-area-inset-bottom)); font-size:13px; line-height:1.65; color:var(--doux)}
+  @media (min-width:960px){ .pied{padding:30px 32px 34px} }
+  .pied-in{max-width:1200px; margin:0 auto; display:grid; gap:8px}
+  .pied img{height:30px; width:auto; margin-bottom:6px}
+  .pied p{margin:0}
+  .pied a{color:var(--encre)}
+  .noscript{margin:20px 16px; padding:16px; border-radius:16px; background:var(--fond-2); color:var(--encre)}
+
+  @media (prefers-reduced-motion:reduce){
+    *, *::before, *::after{animation-duration:.01ms !important; animation-delay:0s !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important}
+  }
+</style>
+</head>
+<body class="accueil">
+
+<header class="entete">
+  <div class="entete-in">
+    <a class="logo" href="./" aria-label="Aleco Energy, retour au début"><img src="img/logo.png" alt="Aleco Energy" width="123" height="40"></a>
+    <a class="tel-haut" href="tel:+33970704823" data-suivi="tel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></svg><span class="sr">Appeler Aleco Energy au </span>09 70 70 48 23</a>
+    <div class="avance" id="avance" hidden><i></i></div>
+  </div>
+</header>
+
+<noscript><p class="noscript">Pour réserver votre visite à domicile, appelez-nous au <a href="tel:+33970704823">09 70 70 48 23</a>.</p></noscript>
+
+<div class="page">
+  <aside class="visuel" aria-hidden="true">
+    <img class="ph" data-v="conseiller" src="img/conseiller.webp" alt="" width="864" height="1080">
+    <img class="ph" data-v="visite" src="img/visite.webp" alt="" width="864" height="1080" loading="lazy">
+    <img class="ph" data-v="pac" src="img/pac.webp" alt="" width="864" height="1080" loading="lazy">
+    <!-- Images extraites des pubs Aleco : conseiller.webp (vidéo 8, 157 s), visite.webp (vidéo 8, 95 s), pac.webp (vidéo 6, 10,7 s). -->
+    <div class="carte-rge"><img src="img/rge-qualipac.png" alt="" width="94" height="40"><span>Artisan RGE<br>Qualit’EnR</span></div>
+    <div class="legende"><p id="legende"></p></div>
+  </aside>
+
+  <main class="contenu" id="contenu">
+    <form id="formulaire" novalidate autocomplete="on">
+
+      <!-- ===== Accueil ===== -->
+      <section class="ecran actif" id="e-intro" aria-labelledby="titre-accueil">
+        <div class="accueil-in">
+          <div class="reprise" id="reprise" hidden>
+            <b>Vous avez déjà commencé votre demande.</b>
+            <button type="button" class="lien-btn" data-action="reprendre">Reprendre où j’en étais</button>
+            <button type="button" class="lien-btn" data-action="recommencer">Recommencer</button>
+          </div>
+          <div class="hero-photo">
+            <img src="img/conseiller.webp" alt="Un conseiller Aleco Energy en polo de la marque, assis sur un canapé, une tablette à la main" width="864" height="1080" fetchpriority="high">
+            <span class="etiquette"><i></i>Vu dans nos vidéos · Aleco Energy</span>
+          </div>
+          <h1 id="titre-accueil" data-focus tabindex="-1">Votre étude pompe à chaleur <em>gratuite</em> à domicile</h1>
+          <p class="chapo">Un conseiller Aleco Energy vient chez vous : il regarde votre maison et votre chauffage, et vous explique les solutions de pompe à chaleur et les aides possibles (sous conditions). Vous choisissez le jour et l’heure.</p>
+          <ul class="atouts">
+            <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.7"/></svg></span>Gratuit et sans engagement</li>
+            <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.4 7.2 21l4.8-2.7 4.8 2.7-1.4-7.6"/></svg></span>Artisan RGE QualiPAC</li>
+            <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg></span>Un conseiller vient chez vous</li>
+          </ul>
+          <div class="cta-ligne" id="cta-accueil">
+            <button type="button" class="btn-principal" data-action="commencer"><span class="lbl">Je réserve ma visite <span class="duree">(2&nbsp;min)</span></span><span class="puce" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+            <p class="sous-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Sans engagement. Vos réponses restent sur cet appareil jusqu’à l’envoi.</p>
+          </div>
+          <div class="badges">
+            <img src="img/rge-qualipac.png" alt="RGE QualiPAC (Qualit’EnR)" width="360" height="153" loading="lazy">
+            <img class="mpr" src="img/maprimerenov.svg" alt="MaPrimeRénov’" width="90" height="58" loading="lazy">
+            <span class="badge-texte"><i></i>Prime CEE</span>
+            <p class="note-badges">Aides sous conditions. Qualification RGE QualiPAC délivrée par Qualit’EnR à Étude et Conseil du Bâtiment, qui exploite la marque Aleco Energy.</p>
+          </div>
+          <div class="deroule">
+            <h2>Comment se passe la visite&nbsp;?</h2>
+            <ol>
+              <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><div><b>Vous choisissez votre créneau</b><span>Ici, en 2 minutes&nbsp;: le jour et l’heure qui vous arrangent.</span></div></li>
+              <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></svg></span><div><b>Votre conseiller vous appelle</b><span>Pour confirmer avec vous le jour et l’heure de passage.</span></div></li>
+              <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg></span><div><b>Il vient chez vous</b><span>Il étudie votre maison et votre chauffage, et fait le point sur les aides possibles (sous conditions). Vous décidez ensuite, sans engagement.</span></div></li>
+            </ol>
+          </div>
+          <p class="france-renov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.9" r=".8" fill="currentColor"/></svg><span>Avant de vous engager, le service public vous informe gratuitement pour préparer et sécuriser votre projet&nbsp;: <a href="https://france-renov.gouv.fr/" target="_blank" rel="noopener">www.france-renov.gouv.fr</a></span></p>
+        </div>
+      </section>
+
+      <div id="ecrans"></div>
+
+      <!-- Champ piège anti-robot : invisible pour les humains, jamais rempli par l'autocomplétion -->
+      <div class="piege" aria-hidden="true">
+        <label for="botcheck_aleco">Ne pas remplir</label>
+        <input type="text" id="botcheck_aleco" name="botcheck_aleco" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore data-form-type="other">
+      </div>
+
+      <div class="nav masque" id="nav">
+        <p class="astuce" id="astuce" role="status" aria-live="polite"></p>
+        <button type="button" class="btn-retour" id="retour" aria-label="Revenir à l’étape précédente" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button type="submit" class="btn-principal" id="suivant"><span class="lbl">Continuer</span><span class="puce" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+      </div>
+    </form>
+  </main>
+</div>
+
+<div class="cookies" id="cookies" role="dialog" aria-label="Cookies de mesure" hidden>
+  <p>Avec votre accord, un cookie de mesure Meta (Facebook, Instagram) nous indique si nos publicités vous ont été utiles. Aucun cookie publicitaire sans votre accord.</p>
+  <div><button type="button" data-action="cookies-non">Refuser</button><button type="button" class="oui" data-action="cookies-oui">Accepter</button></div>
+</div>
+
+<footer class="pied">
+  <div class="pied-in">
+    <img src="img/logo.png" alt="Aleco Energy" width="92" height="30" loading="lazy">
+    <p><strong>Aleco Energy</strong> est une marque de ÉTUDE ET CONSEIL DU BÂTIMENT — SIRET 951 696 335 00011 — 3 rue Brulard, 10000 Troyes — RGE Qualit’EnR (QualiPAC).</p>
+    <p>Téléphone : <a href="tel:+33970704823">09 70 70 48 23</a> · <a href="https://alecoenergy.fr/" target="_blank" rel="noopener">alecoenergy.fr</a></p>
+    <p>Aides (MaPrimeRénov’, prime CEE) : sous conditions de ressources et d’éligibilité des travaux ; leur montant n’est connu qu’après étude de votre dossier.</p>
+    <p>Vos données : utilisées uniquement par Aleco Energy (Étude et Conseil du Bâtiment) pour organiser la visite que vous demandez, jamais vendues ni cédées, conservées au plus 3 ans après le dernier contact. Pour y accéder, les corriger ou les faire supprimer : 09 70 70 48 23 ou courrier au 3 rue Brulard, 10000 Troyes. Vous pouvez aussi vous adresser à la CNIL (cnil.fr).</p>
+    <p>France Rénov’, le service public de la rénovation de l’habitat, informe gratuitement : <a href="https://france-renov.gouv.fr/" target="_blank" rel="noopener">france-renov.gouv.fr</a> · 0 808 800 700.</p>
+    <p>Cookies : aucun cookie publicitaire sans votre accord. Vos réponses en cours restent seulement dans votre navigateur jusqu’à l’envoi.</p>
+    <p>Page hébergée par Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis (site linkeedia.fr).</p>
+  </div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+
+</svg>
+<template id="modele-scene">
+<svg class="scene" viewBox="0 0 360 132" role="img" aria-label="Illustration de votre maison et de son chauffage" data-chauffage="vide" data-surface="vide" data-age="vide">
+  <rect class="sc-ciel" width="360" height="132"/>
+  <g class="sc-soleil" transform="translate(150 22)"><circle r="9"/><path d="M0-14v-4M0 14v4M-14 0h-4M14 0h4M-10-10l-2.8-2.8M10 10l2.8 2.8M-10 10l-2.8 2.8M10-10l2.8-2.8"/></g>
+  <rect class="sc-sol" y="117" width="360" height="15"/>
+  <path class="sc-tuyau" d="M296 108h-26"/>
+  <g class="sc-maison">
+    <rect class="sc-mur" x="110" y="72" width="150" height="45" rx="2"/>
+    <path class="sc-toit" d="M98 74 140 32h90l42 42z"/>
+    <rect class="sc-fen" x="124" y="84" width="24" height="18" rx="2"/>
+    <rect class="sc-fen" x="222" y="84" width="24" height="18" rx="2"/>
+    <rect class="sc-porte" x="175" y="93" width="20" height="24" rx="2"/>
+    <circle class="sc-badge" cx="185" cy="55" r="15"/>
+    <g class="sc-ic" transform="translate(176 46) scale(.75)"><g class="i-vide"><path d="M10 14.6V5a2 2 0 0 1 4 0v9.6a4 4 0 1 1-4 0z"/><path d="M12 9v7"/></g><g class="i-fioul"><path d="M12 3.2c3.2 4.2 5.6 7.4 5.6 10.4a5.6 5.6 0 0 1-11.2 0c0-3 2.4-6.2 5.6-10.4z"/></g><g class="i-gaz"><path d="M12 21.5c-3.6 0-6.2-2.6-6.2-6 0-3.9 3-6 4-9.5 1.6 1.3 2.4 3 2.4 4.6 1-.6 1.6-1.6 1.8-3 1.9 1.8 4.2 4.3 4.2 7.9 0 3.4-2.6 6-6.2 6z"/></g><g class="i-elec"><path d="M13 2.8 5 13.5h6l-1 7.7 8-10.7h-6z"/></g><g class="i-bois"><rect x="3" y="13" width="18" height="6.2" rx="3.1"/><rect x="5" y="5.8" width="14" height="6.2" rx="3.1"/></g><g class="i-pac"><rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="10" cy="12" r="4.3"/><path d="M17.6 9v6"/></g><g class="i-autre"><circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/></g></g>
+  </g>
+  <g class="sc-pac" transform="translate(296 88)"><rect width="52" height="29" rx="4"/><circle cx="17" cy="14.5" r="9.5"/><path d="M17 6v17M8.5 14.5h17M36 8v13M42 8v13"/></g>
+  <g class="sc-age"><rect class="poteau" x="56" y="96" width="4" height="22" rx="1.5"/><rect x="22" y="76" width="72" height="22" rx="6"/><text x="58" y="91" data-texte-age></text></g>
+</svg>
+</template>
+
+<script>
+/* =====================================================================
+   Aleco Energy — page de prise de rendez-vous (visite à domicile)
+   Page statique : aucune base de données. La demande part par e-mail
+   (Web3Forms) au moment de l'envoi ; les réponses en cours restent dans
+   le navigateur du visiteur (localStorage) pour qu'il puisse reprendre.
+   ===================================================================== */
+
+/* ============ RÉGLAGES — à modifier ici ============ */
+/* Clé d'accès Web3Forms (https://web3forms.com, gratuite) : la créer avec l'adresse e-mail qui doit RECEVOIR
+   les demandes d'Aleco Energy, puis la coller entre les guillemets. Envoi direct navigateur → Web3Forms (FormData).
+   Tant qu'elle est vide, les demandes passent par le relais LinkedIA (Worker Cloudflare « linkedia-contact »,
+   le même que les questionnaires) et arrivent dans la boîte de Jeremy. */
+var WEB3FORMS_KEY = '';
+var RELAIS_LINKEDIA = 'https://linkedia-contact.halimjeremy.workers.dev';
+
+/* Pixel Meta : coller l'identifiant (chiffres) pour activer PageView, Lead (à l'envoi) et Schedule (créneau choisi). */
+var PIXEL_ID = '';
+
+/* Marque et contact */
+var MARQUE = 'Aleco Energy';
+var TEL = '09 70 70 48 23';
+var TEL_LIEN = '+33970704823';
+
+/* Zone d'intervention habituelle (numéros de département). Hors zone, on NE bloque PAS :
+   le visiteur lit « nous vérifions que nous intervenons chez vous » et la demande le signale. */
+var ZONE_DEPARTEMENTS = ['10', '51', '52', '89', '77', '21'];
+
+/* Rendez-vous. Pas de serveur : aucun créneau ne peut être verrouillé. Le jour et l'heure choisis sont un
+   souhait envoyé par e-mail ; le conseiller appelle le client pour le confirmer. */
+var CRENEAUX = ['9h00', '10h30', '14h00', '15h30', '17h00'];   // heures de passage proposées (heure de début)
+var NB_JOURS = 10;                       // nombre de jours proposés : les prochains jours ouvrés, à partir de demain
+var JOURS_OUVRES = [1, 2, 3, 4, 5, 6];   // 0 = dimanche, 1 = lundi … 6 = samedi ; les jours fériés sont exclus d'office
+var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le fichier agenda (.ics)
+/* ============ fin des réglages ============ */
+
+(function () {
+  'use strict';
+
+  var CONTENU = {
+    "slug": "energy",
+    "etapes": [
+      "Votre logement",
+      "Votre adresse",
+      "Votre maison",
+      "Votre budget",
+      "Vos coordonnées",
+      "Votre rendez-vous"
+    ],
+    "ecrans": [
+      {
+        "id": "logement",
+        "etape": 1,
+        "type": "logement",
+        "visuel": "visite"
+      },
+      {
+        "id": "adresse",
+        "etape": 2,
+        "type": "adresse",
+        "visuel": "visite"
+      },
+      {
+        "id": "chauffage",
+        "etape": 3,
+        "type": "choix",
+        "q": "chauffage",
+        "scene": true,
+        "visuel": "pac"
+      },
+      {
+        "id": "surface",
+        "etape": 3,
+        "type": "choix",
+        "q": "surface",
+        "scene": true,
+        "visuel": "pac"
+      },
+      {
+        "id": "age",
+        "etape": 3,
+        "type": "choix",
+        "q": "age",
+        "scene": true,
+        "visuel": "pac"
+      },
+      {
+        "id": "facture",
+        "etape": 4,
+        "type": "choix",
+        "q": "facture",
+        "visuel": "visite"
+      },
+      {
+        "id": "revenus",
+        "etape": 4,
+        "type": "choix",
+        "q": "revenus",
+        "visuel": "visite"
+      },
+      {
+        "id": "coordonnees",
+        "etape": 5,
+        "type": "coordonnees",
+        "visuel": "conseiller"
+      },
+      {
+        "id": "rdv",
+        "etape": 6,
+        "type": "rdv",
+        "visuel": "conseiller"
+      },
+      {
+        "id": "verif",
+        "etape": 6,
+        "type": "verif",
+        "visuel": "conseiller"
+      }
+    ],
+    "sceneQuestions": [
+      "chauffage",
+      "surface",
+      "age"
+    ],
+    "legendes": {
+      "conseiller": "Un conseiller Aleco Energy vient chez vous, sur rendez-vous.",
+      "visite": "Une étude chez vous, à votre table, sans engagement.",
+      "pac": "Il étudie la pompe à chaleur adaptée à votre maison."
+    },
+    "questions": {
+      "type": {
+        "titre": "Vous habitez…",
+        "libelle": "Type de logement",
+        "dispo": "tuiles",
+        "options": [
+          {
+            "v": "Maison individuelle",
+            "t": "Une maison",
+            "s": "individuelle",
+            "ic": "maison"
+          },
+          {
+            "v": "Appartement",
+            "t": "Un appartement",
+            "ic": "immeuble"
+          }
+        ]
+      },
+      "statut": {
+        "titre": "Vous êtes…",
+        "libelle": "Statut",
+        "dispo": "tuiles",
+        "options": [
+          {
+            "v": "Propriétaire",
+            "t": "Propriétaire",
+            "ic": "cle"
+          },
+          {
+            "v": "Locataire",
+            "t": "Locataire",
+            "ic": "bail"
+          }
+        ]
+      },
+      "chauffage": {
+        "titre": "Comment chauffez-vous votre maison aujourd’hui ?",
+        "libelle": "Chauffage actuel",
+        "dispo": "tuiles",
+        "options": [
+          {
+            "v": "Fioul",
+            "t": "Fioul",
+            "ic": "goutte",
+            "k": "fioul",
+            "recap": "Chauffage au fioul"
+          },
+          {
+            "v": "Gaz",
+            "t": "Gaz",
+            "ic": "flamme",
+            "k": "gaz",
+            "recap": "Chauffage au gaz"
+          },
+          {
+            "v": "Électricité",
+            "t": "Électricité",
+            "s": "radiateurs, convecteurs",
+            "ic": "eclair",
+            "k": "elec",
+            "recap": "Chauffage électrique"
+          },
+          {
+            "v": "Bois ou granulés",
+            "t": "Bois ou granulés",
+            "ic": "bois",
+            "k": "bois",
+            "recap": "Chauffage au bois ou aux granulés"
+          },
+          {
+            "v": "Ancienne pompe à chaleur",
+            "t": "Ancienne pompe à chaleur",
+            "ic": "pac",
+            "k": "pac"
+          },
+          {
+            "v": "Autre",
+            "t": "Autre",
+            "ic": "autre",
+            "k": "autre",
+            "recap": "Autre chauffage"
+          }
+        ]
+      },
+      "surface": {
+        "titre": "Quelle est la surface habitable ?",
+        "libelle": "Surface habitable",
+        "aide": "Une estimation suffit.",
+        "dispo": "lignes",
+        "options": [
+          {
+            "v": "Moins de 80 m²",
+            "t": "Moins de 80 m²",
+            "k": "s"
+          },
+          {
+            "v": "De 80 à 120 m²",
+            "t": "De 80 à 120 m²",
+            "k": "m"
+          },
+          {
+            "v": "De 120 à 160 m²",
+            "t": "De 120 à 160 m²",
+            "k": "l"
+          },
+          {
+            "v": "Plus de 160 m²",
+            "t": "Plus de 160 m²",
+            "k": "xl"
+          },
+          {
+            "v": "Je ne sais pas",
+            "t": "Je ne sais pas",
+            "k": "nsp",
+            "recap": "Surface : je ne sais pas"
+          }
+        ]
+      },
+      "age": {
+        "titre": "Votre maison a été construite il y a…",
+        "libelle": "Âge de la maison",
+        "dispo": "lignes",
+        "options": [
+          {
+            "v": "Moins de 2 ans",
+            "t": "Moins de 2 ans",
+            "k": "a",
+            "court": "moins de 2 ans",
+            "recap": "Construite il y a moins de 2 ans"
+          },
+          {
+            "v": "Entre 2 et 15 ans",
+            "t": "Entre 2 et 15 ans",
+            "k": "b",
+            "court": "2 à 15 ans",
+            "recap": "Construite il y a 2 à 15 ans"
+          },
+          {
+            "v": "Plus de 15 ans",
+            "t": "Plus de 15 ans",
+            "k": "c",
+            "court": "+ de 15 ans",
+            "recap": "Construite il y a plus de 15 ans"
+          },
+          {
+            "v": "Je ne sais pas",
+            "t": "Je ne sais pas",
+            "k": "nsp",
+            "court": "",
+            "recap": "Âge de la maison : je ne sais pas"
+          }
+        ]
+      },
+      "facture": {
+        "titre": "Votre budget chauffage, par mois ?",
+        "libelle": "Budget chauffage par mois",
+        "aide": "Fioul, gaz, électricité ou bois : une moyenne sur l’année, ramenée au mois.",
+        "dispo": "lignes",
+        "options": [
+          {
+            "v": "Moins de 100 €",
+            "t": "Moins de 100 €",
+            "recap": "Chauffage : moins de 100 € par mois"
+          },
+          {
+            "v": "De 100 à 200 €",
+            "t": "De 100 à 200 €",
+            "recap": "Chauffage : de 100 à 200 € par mois"
+          },
+          {
+            "v": "De 200 à 300 €",
+            "t": "De 200 à 300 €",
+            "recap": "Chauffage : de 200 à 300 € par mois"
+          },
+          {
+            "v": "Plus de 300 €",
+            "t": "Plus de 300 €",
+            "recap": "Chauffage : plus de 300 € par mois"
+          },
+          {
+            "v": "Je ne sais pas",
+            "t": "Je ne sais pas",
+            "recap": "Budget chauffage : je ne sais pas"
+          }
+        ]
+      },
+      "revenus": {
+        "titre": "Les revenus de votre foyer",
+        "libelle": "Revenus du foyer (catégorie MaPrimeRénov’)",
+        "alerte": "Les aides dépendent de vos revenus : aides sous conditions.",
+        "aide": "Votre catégorie dépend du revenu fiscal de référence et du nombre de personnes du foyer. Pas sûr(e) ? Choisissez « Je ne sais pas » : votre conseiller fera le point avec vous.",
+        "dispo": "cartes",
+        "options": [
+          {
+            "v": "Très modestes (MaPrimeRénov’ Bleu)",
+            "t": "Très modestes",
+            "s": "MaPrimeRénov’ Bleu",
+            "couleur": "#2f5bb0",
+            "recap": "Revenus très modestes (Bleu)"
+          },
+          {
+            "v": "Modestes (MaPrimeRénov’ Jaune)",
+            "t": "Modestes",
+            "s": "MaPrimeRénov’ Jaune",
+            "couleur": "#e5b31f",
+            "recap": "Revenus modestes (Jaune)"
+          },
+          {
+            "v": "Intermédiaires (MaPrimeRénov’ Violet)",
+            "t": "Intermédiaires",
+            "s": "MaPrimeRénov’ Violet",
+            "couleur": "#7b4fa6",
+            "recap": "Revenus intermédiaires (Violet)"
+          },
+          {
+            "v": "Supérieurs (MaPrimeRénov’ Rose)",
+            "t": "Supérieurs",
+            "s": "MaPrimeRénov’ Rose",
+            "couleur": "#d6619a",
+            "recap": "Revenus supérieurs (Rose)"
+          },
+          {
+            "v": "Je ne sais pas",
+            "t": "Je ne sais pas",
+            "ic": "question",
+            "recap": "Revenus : je ne sais pas"
+          }
+        ]
+      }
+    },
+    "recap": [
+      {
+        "titre": "Votre logement",
+        "questions": [
+          "type",
+          "statut"
+        ],
+        "ecran": "logement",
+        "jusqua": "logement"
+      },
+      {
+        "titre": "Votre commune",
+        "special": "commune",
+        "questions": [],
+        "ecran": "adresse",
+        "jusqua": "adresse"
+      },
+      {
+        "titre": "Votre maison",
+        "questions": [
+          "chauffage",
+          "surface",
+          "age"
+        ],
+        "ecran": "chauffage",
+        "jusqua": "age"
+      },
+      {
+        "titre": "Budget et revenus",
+        "questions": [
+          "facture",
+          "revenus"
+        ],
+        "ecran": "facture",
+        "jusqua": "revenus"
+      }
+    ],
+    "demo": {
+      "chauffage": "Fioul",
+      "surface": "De 80 à 120 m²",
+      "age": "Plus de 15 ans",
+      "facture": "De 100 à 200 €",
+      "revenus": "Modestes (MaPrimeRénov’ Jaune)"
+    },
+    "textes": {
+      "logementTitre": "Votre logement",
+      "logementAide": "Deux questions rapides pour commencer.",
+      "refus": "L’étude à domicile d’Aleco Energy est réservée aux propriétaires d’une maison.",
+      "accord": "Je demande une visite technique à mon domicile et j’accepte d’être contacté(e) par Aleco Energy uniquement pour l’organiser.",
+      "rgpd": "Vos données servent uniquement à organiser cette visite : elles ne sont ni vendues ni cédées. Vous pouvez y accéder ou les faire supprimer à tout moment en appelant le <a href=\"tel:+33970704823\">09 70 70 48 23</a>.",
+      "billetObjet": "Étude pompe à chaleur gratuite",
+      "preparer": "Gardez sous la main une facture de chauffage récente et votre dernier avis d’impôt : votre conseiller s’en sert pour étudier votre projet et les aides possibles (sous conditions)."
+    }
+  };
+
+  var I = {
+    maison: '<path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/>',
+    immeuble: '<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7.5h1.5M13.5 7.5H15M9 11.5h1.5M13.5 11.5H15M9 15.5h1.5M13.5 15.5H15"/>',
+    cle: '<circle cx="8.5" cy="15.5" r="4"/><path d="m11.4 12.6 8.1-8.1M17 7l2.2 2.2M14.6 9.4l2 2"/>',
+    bail: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h3"/>',
+    sud: '<circle cx="12" cy="12" r="9"/><path d="M12 19.4 9.5 12h5z" fill="currentColor"/><path d="M12 4.6l2.5 7.4h-5z"/>',
+    nord: '<circle cx="12" cy="12" r="9"/><path d="M12 4.6l2.5 7.4h-5z" fill="currentColor"/><path d="M12 19.4 9.5 12h5z"/>',
+    estouest: '<circle cx="12" cy="12" r="9"/><path d="M4.6 12 12 9.5v5zM19.4 12 12 14.5v-5z" fill="currentColor"/>',
+    question: '<circle cx="12" cy="12" r="9"/><path d="M9.7 9.4a2.4 2.4 0 1 1 3.5 2.1c-.8.4-1.2 1-1.2 1.8v.3"/><circle cx="12" cy="16.9" r=".7" fill="currentColor"/>',
+    tuiles: '<path d="M3 8c1.5 2 3 2 4.5 0 1.5 2 3 2 4.5 0 1.5 2 3 2 4.5 0 1.5 2 3 2 4.5 0M3 12.5c1.5 2 3 2 4.5 0 1.5 2 3 2 4.5 0 1.5 2 3 2 4.5 0 1.5 2 3 2 4.5 0M3 17c1.5 2 3 2 4.5 0 1.5 2 3 2 4.5 0 1.5 2 3 2 4.5 0 1.5 2 3 2 4.5 0"/>',
+    ardoises: '<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 9.7h18M3 14.3h18M8 5v4.7M14 5v4.7M5 9.7v4.6M11 9.7v4.6M17 9.7v4.6M8 14.3V19M14 14.3V19"/>',
+    bac: '<rect x="3" y="5.5" width="18" height="13" rx="1"/><path d="M6.6 5.5v13M10.2 5.5v13M13.8 5.5v13M17.4 5.5v13"/>',
+    plat: '<path d="M3 8h18v2H3z"/><path d="M4.5 10v10h15V10"/><path d="M10 20v-4.5h4V20"/>',
+    soleil: '<circle cx="12" cy="12" r="4"/><path d="M12 2.6v2M12 19.4v2M2.6 12h2M19.4 12h2M5.4 5.4l1.4 1.4M17.2 17.2l1.4 1.4M5.4 18.6l1.4-1.4M17.2 6.8l1.4-1.4"/>',
+    peuombre: '<circle cx="8.5" cy="8.5" r="3.2"/><path d="M8.5 2.4v1.4M2.4 8.5h1.4M4.2 4.2l1 1M12.8 4.2l-1 1"/><path d="M16.5 21v-3.6"/><path d="M16.5 17.4c-2.7 0-4.4-1.6-4.4-3.8s1.8-3.9 4.4-3.9 4.4 1.7 4.4 3.9-1.7 3.8-4.4 3.8z"/>',
+    arbre: '<path d="M12 21.5v-5.5"/><path d="M12 16c-4 0-6.6-2.4-6.6-5.6 0-2.6 1.8-4.4 3.9-5A4 4 0 0 1 12 2.6a4 4 0 0 1 2.7 2.8c2.1.6 3.9 2.4 3.9 5 0 3.2-2.6 5.6-6.6 5.6z"/>',
+    goutte: '<path d="M12 3.2c3.2 4.2 5.6 7.4 5.6 10.4a5.6 5.6 0 0 1-11.2 0c0-3 2.4-6.2 5.6-10.4z"/><path d="M9.6 14.6a2.6 2.6 0 0 0 2.2 2.4"/>',
+    flamme: '<path d="M12 21.5c-3.6 0-6.2-2.6-6.2-6 0-3.9 3-6 4-9.5 1.6 1.3 2.4 3 2.4 4.6 1-.6 1.6-1.6 1.8-3 1.9 1.8 4.2 4.3 4.2 7.9 0 3.4-2.6 6-6.2 6z"/>',
+    eclair: '<path d="M13 2.8 5 13.5h6l-1 7.7 8-10.7h-6z"/>',
+    bois: '<rect x="3" y="13" width="18" height="6.2" rx="3.1"/><rect x="5" y="5.8" width="14" height="6.2" rx="3.1"/><circle cx="6.1" cy="16.1" r="1.5"/><circle cx="8.1" cy="8.9" r="1.5"/>',
+    pac: '<rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="10" cy="12" r="4.3"/><path d="M10 7.7v8.6M5.7 12h8.6"/><path d="M17.6 9v6"/>',
+    autre: '<circle cx="6" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="18" cy="12" r="1.5" fill="currentColor"/>',
+    calendrier: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    horloge: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
+    telephone: '<path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.9" r=".8" fill="currentColor"/>',
+    epingle: '<path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
+    ok: '<circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.7"/>',
+    agenda: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/>',
+    document: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>'
+  };
+  function ic(nom) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (I[nom] || '') + '</svg>';
+  }
+
+  /* ---------- Outils ---------- */
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function majuscule(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+  var params = new URLSearchParams(location.search);
+  /* Paramètres de test (sans effet pour un visiteur normal) : ?etape=1…7 ouvre directement une étape,
+     ?ecran=<id> ouvre un écran précis, &demo=1 pré-remplit des réponses fictives. En mode test, rien n'est
+     enregistré dans le navigateur et RIEN n'est envoyé (l'envoi est simulé). */
+  var MODE_TEST = params.has('etape') || params.has('ecran') || params.get('demo') === '1';
+  var reduit = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mobile = window.matchMedia('(max-width: 959px)');
+
+  /* ---------- Mémoire du navigateur (reprise si on quitte la page) ---------- */
+  var CLE = 'aleco-' + CONTENU.slug + '-rdv-v1', CLE_ORIGINE = CLE + '-origine';
+  function lire(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function ecrire(k, v) { if (MODE_TEST) return; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function oublier(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function neuf() { return { rep: {}, ecran: null, maj: 0 }; }
+  var etat = MODE_TEST ? null : lire(CLE);
+  if (!etat || typeof etat !== 'object' || !etat.rep) etat = neuf();
+  if (etat.envoyeLe && Date.now() - etat.envoyeLe > 14 * 864e5) etat = neuf();          // demande envoyée il y a plus de 14 jours
+  if (!etat.envoyeLe && etat.maj && Date.now() - etat.maj > 60 * 864e5) etat = neuf();  // brouillon abandonné depuis 2 mois
+  var R = etat.rep;
+  var minuterie = null;
+  function sauver() { etat.maj = Date.now(); clearTimeout(minuterie); minuterie = setTimeout(function () { ecrire(CLE, etat); }, 200); }
+  function sauverTout() { etat.maj = Date.now(); clearTimeout(minuterie); ecrire(CLE, etat); }
+  window.addEventListener('pagehide', sauverTout);
+
+  /* ---------- Origine de la visite (pub, campagne…) ---------- */
+  var origine = lire(CLE_ORIGINE) || {};
+  var CLES_ORIGINE = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'src'];
+  var arriveeMarquee = CLES_ORIGINE.some(function (k) { return params.get(k); }) || params.get('fbclid');
+  if (arriveeMarquee || !origine.page) {
+    origine = { page: location.href.split('#')[0].slice(0, 600), referent: (document.referrer || '').slice(0, 300), arrivee: Date.now() };
+    CLES_ORIGINE.forEach(function (k) { var v = params.get(k); if (v) origine[k] = v.slice(0, 200); });
+    if (params.get('fbclid')) origine.fbclid = 'oui';
+    ecrire(CLE_ORIGINE, origine);
+  }
+
+  /* ---------- Pixel Meta (inactif tant que PIXEL_ID est vide) ----------
+     Le pixel dépose des cookies publicitaires : il ne se charge qu'après « Accepter » (règles CNIL).
+     Sans pixel configuré, le bandeau n'apparaît jamais. */
+  var CLE_COOKIES = 'aleco-cookies-v1';
+  function pixel(evt, donnees) {
+    if (!PIXEL_ID || !window.fbq || MODE_TEST) return;
+    try { window.fbq('track', evt, donnees || {}); } catch (e) {}
+  }
+  function chargerPixel() {
+    if (!PIXEL_ID || MODE_TEST || window.fbq) return;
+    !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/fr_FR/fbevents.js');
+    window.fbq('init', PIXEL_ID);
+    window.fbq('track', 'PageView');
+  }
+  if (PIXEL_ID && !MODE_TEST) {
+    var choixCookies = lire(CLE_COOKIES);
+    if (choixCookies === 'oui') chargerPixel();
+    else if (choixCookies !== 'non') document.getElementById('cookies').hidden = false;
+  }
+
+  /* ---------- Dates ---------- */
+  function isoDe(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function dateDe(iso) { var p = String(iso).split('-'); return new Date(+p[0], +p[1] - 1, +p[2], 12); }
+  var fJourLong = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+  var fJourAn = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  var fSemaine = new Intl.DateTimeFormat('fr-FR', { weekday: 'short' });
+  var fMois = new Intl.DateTimeFormat('fr-FR', { month: 'short' });
+  function jourLong(iso) { return fJourLong.format(dateDe(iso)); }
+  function horodatage(t) { var d = new Date(t); return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear() + ' à ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+  function paques(an) {
+    var a = an % 19, b = Math.floor(an / 100), c = an % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3),
+      h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451),
+      mois = Math.floor((h + l - 7 * m + 114) / 31), jour = ((h + l - 7 * m + 114) % 31) + 1;
+    return new Date(an, mois - 1, jour, 12);
+  }
+  var feriesCache = {};
+  function estFerie(d) {
+    var an = d.getFullYear();
+    if (!feriesCache[an]) {
+      var liste = ['01-01', '05-01', '05-08', '07-14', '08-15', '11-01', '11-11', '12-25'].map(function (md) { return an + '-' + md; });
+      var p = paques(an);
+      [1, 39, 50].forEach(function (n) { var x = new Date(p); x.setDate(x.getDate() + n); liste.push(isoDe(x)); }); // lundi de Pâques, Ascension, lundi de Pentecôte
+      feriesCache[an] = liste;
+    }
+    return feriesCache[an].indexOf(isoDe(d)) >= 0;
+  }
+  /* Les NB_JOURS prochains jours ouvrés (JOURS_OUVRES, jours fériés exclus), à partir de demain. */
+  function joursProposes() {
+    var res = [], d = new Date(); d.setHours(12, 0, 0, 0);
+    var garde = 0;
+    while (res.length < NB_JOURS && garde++ < 60) {
+      d.setDate(d.getDate() + 1);
+      if (JOURS_OUVRES.indexOf(d.getDay()) < 0 || estFerie(d)) continue;
+      res.push(isoDe(d));
+    }
+    return res;
+  }
+
+  /* ---------- Construction des écrans ---------- */
+  var ECRANS = CONTENU.ecrans, ORDRE = ECRANS.map(function (e) { return e.id; });
+  var Q = CONTENU.questions;
+  function ecranDe(id) { for (var i = 0; i < ECRANS.length; i++) if (ECRANS[i].id === id) return ECRANS[i]; return null; }
+  function libEtape(e) { return '<p class="etape-l"><b>Étape ' + e.etape + ' sur ' + CONTENU.etapes.length + '</b><span aria-hidden="true">·</span><span>' + esc(CONTENU.etapes[e.etape - 1]) + '</span></p>'; }
+
+  function htmlOption(q, o, i, dispo) {
+    var vis;
+    if (dispo === 'lignes') vis = '<span class="rond" aria-hidden="true"></span>';
+    else if (o.couleur) vis = '<span class="ic mpr" style="--c:' + o.couleur + '" aria-hidden="true"></span>';
+    else vis = '<span class="ic">' + ic(o.ic) + '</span>';
+    return '<button type="button" class="opt' + (o.large ? ' large' : '') + '" role="radio" aria-checked="false" data-q="' + q + '" data-v="' + esc(o.v) + '" style="--i:' + i + '">' +
+      vis + '<span class="t"><b>' + esc(o.t) + '</b>' + (o.s ? '<small>' + esc(o.s) + '</small>' : '') + '</span><span class="coche" aria-hidden="true"></span></button>';
+  }
+  function htmlChoix(q, idTitre) {
+    var d = Q[q];
+    return '<div class="choix ' + d.dispo + (d.options.length === 3 || d.options.length === 6 ? ' t3' : '') + '" role="radiogroup" aria-labelledby="' + idTitre + '">' +
+      d.options.map(function (o, i) { return htmlOption(q, o, i, d.dispo); }).join('') + '</div>';
+  }
+
+  function construire() {
+    var html = ECRANS.map(function (e) {
+      var h = '<section class="ecran" id="e-' + e.id + '" aria-labelledby="t-' + e.id + '">' + libEtape(e);
+      if (e.type === 'logement') {
+        h += '<h2 class="q" id="t-' + e.id + '" tabindex="-1" data-focus>' + esc(CONTENU.textes.logementTitre) + '</h2>' +
+          '<p class="aide">' + esc(CONTENU.textes.logementAide) + '</p>' +
+          ['type', 'statut'].map(function (q) {
+            return '<div class="groupe"><p class="groupe-t" id="g-' + q + '">' + esc(Q[q].titre) + '</p>' + htmlChoix(q, 'g-' + q) + '</div>';
+          }).join('') +
+          '<div class="refus" id="refus" hidden role="status"><b>Merci pour votre réponse&nbsp;!</b><p>' + esc(CONTENU.textes.refus) + '</p>' +
+          '<p>Pour votre situation, <strong>France Rénov’</strong>, le service public de la rénovation, vous conseille gratuitement&nbsp;: <a href="https://france-renov.gouv.fr/" target="_blank" rel="noopener">www.france-renov.gouv.fr</a> ou au <a href="tel:+33808800700">0&nbsp;808&nbsp;800&nbsp;700</a> (service gratuit + prix d’un appel).</p>' +
+          '<button type="button" class="lien-btn" data-action="corriger">Je me suis trompé(e), je corrige</button></div>';
+      } else if (e.type === 'choix') {
+        var d = Q[e.q];
+        h += (e.scene ? '<div class="scene-place"></div>' : '') +
+          '<h2 class="q" id="t-' + e.id + '" tabindex="-1" data-focus>' + esc(d.titre) + '</h2>' +
+          (d.alerte ? '<p class="info-l" style="margin-top:12px">' + ic('info') + '<span><strong>' + esc(d.alerte) + '</strong></span></p>' : '') +
+          (d.aide ? '<p class="aide">' + esc(d.aide) + '</p>' : '') + htmlChoix(e.q, 't-' + e.id);
+      } else if (e.type === 'adresse') {
+        h += '<h2 class="q" id="t-' + e.id + '" tabindex="-1" data-focus>Où se trouve votre maison&nbsp;?</h2>' +
+          '<p class="aide">Pour vérifier que votre conseiller peut venir chez vous.</p>' +
+          '<div class="champs"><div class="champ" id="ch-cp"><label for="c-cp">Code postal</label>' +
+          '<input class="txt cp" id="c-cp" name="code_postal" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="postal-code" enterkeyhint="next" placeholder="10000">' +
+          '<p class="err-t">Le code postal compte 5 chiffres, par exemple 10000.</p></div>' +
+          '<div class="champ" id="ch-commune"><p class="etat-cp" id="etat-cp" aria-live="polite"></p>' +
+          '<div class="communes" id="communes" role="radiogroup" aria-label="Votre commune"></div>' +
+          '<div id="commune-libre" hidden><label for="c-commune">Commune</label><input class="txt" id="c-commune" name="commune" type="text" autocomplete="address-level2" autocapitalize="words" enterkeyhint="next" placeholder="Votre commune"></div>' +
+          '<button type="button" class="lien-btn" id="pas-liste" hidden data-action="commune-libre">Ma commune n’est pas dans la liste</button>' +
+          '<p class="err-t">Choisissez ou écrivez votre commune.</p></div></div>' +
+          '<div id="zone"></div>';
+      } else if (e.type === 'coordonnees') {
+        h += '<h2 class="q" id="t-' + e.id + '" tabindex="-1" data-focus>Vos coordonnées</h2>' +
+          '<p class="aide">Pour que votre conseiller puisse confirmer la visite avec vous.</p>' +
+          '<div class="champs"><div class="duo">' +
+          champ('prenom', 'Prénom', 'text', 'given-name', 'Indiquez votre prénom.', ' autocapitalize="words"') +
+          champ('nom', 'Nom', 'text', 'family-name', 'Indiquez votre nom.', ' autocapitalize="words"') + '</div>' +
+          champ('tel', 'Téléphone', 'tel', 'tel', 'Indiquez un numéro français à 10 chiffres, par exemple 06 12 34 56 78.', ' inputmode="tel" placeholder="06 12 34 56 78"', 'De préférence votre mobile&nbsp;: il sert uniquement à confirmer la visite.') +
+          champ('email', 'E-mail <small>(facultatif)</small>', 'email', 'email', 'Cette adresse e-mail semble incomplète, par exemple prenom.nom@gmail.com.', ' inputmode="email" autocapitalize="off" spellcheck="false" placeholder="prenom.nom@exemple.fr"') +
+          champ('adresse', 'Adresse <small>(facultatif)</small>', 'text', 'address-line1', '', ' placeholder="N° et nom de la rue" data-dernier', 'Votre conseiller vous la demandera sinon au téléphone.') +
+          '</div>';
+      } else if (e.type === 'rdv') {
+        h += '<h2 class="q" id="t-' + e.id + '" tabindex="-1" data-focus>Quel jour vous arrange&nbsp;?</h2>' +
+          '<p class="aide">Choisissez un jour, puis une heure de passage.</p>' +
+          '<div class="jours" id="jours" role="radiogroup" aria-labelledby="t-' + e.id + '"></div>' +
+          '<div class="heures-bloc" id="heures-bloc" hidden><p class="heures-t" id="heures-t">Heure de passage <span id="heures-jour"></span></p><div id="heures"></div></div>' +
+          '<p class="info-l">' + ic('telephone') + '<span><strong>Créneau souhaité</strong>&nbsp;: votre conseiller vous appelle pour le confirmer.</span></p>';
+      } else if (e.type === 'verif') {
+        h += '<h2 class="q" id="t-' + e.id + '" tabindex="-1" data-focus>Vérifiez et envoyez</h2>' +
+          '<div id="billet-verif"></div>' +
+          '<label class="accord" id="accord"><input type="checkbox" id="c-accord" name="accord"><span class="case" aria-hidden="true"></span><span class="t">' + esc(CONTENU.textes.accord) + '</span></label>' +
+          '<p class="accord-err" role="alert">Cochez la case pour confirmer votre demande de visite.</p>' +
+          '<p class="rgpd">' + CONTENU.textes.rgpd + '</p>' +
+          '<div class="msg-envoi" id="msg-envoi" role="alert" hidden></div>' +
+          '<h3 class="recap-t">Vos réponses</h3><div class="recap" id="recap"></div>';
+      }
+      return h + '</section>';
+    }).join('');
+
+    html += '<section class="ecran" id="e-confirmation" aria-labelledby="t-confirmation">' +
+      '<svg class="valide" viewBox="0 0 74 74" aria-hidden="true"><circle cx="37" cy="37" r="34"/><path d="m24 38 9 9 18-19"/></svg>' +
+      '<h2 class="q" id="t-confirmation" tabindex="-1" data-focus></h2>' +
+      '<p class="aide" id="conf-texte"></p>' +
+      '<div id="billet-conf"></div>' +
+      '<div class="actions">' +
+      '<button type="button" class="btn-sec plein" data-action="agenda">' + ic('agenda') + 'Ajouter à mon agenda</button>' +
+      '<p class="lien-google"><a id="lien-google" href="#" target="_blank" rel="noopener">ou l’ajouter dans Google Agenda</a></p>' +
+      '<a class="btn-sec" href="tel:' + TEL_LIEN + '" data-suivi="tel">' + ic('telephone') + 'Un empêchement&nbsp;? Appelez-nous au ' + TEL + '</a>' +
+      '</div>' +
+      '<div class="suite"><h2>Pour préparer la visite</h2><p class="info-l" style="margin-top:0">' + ic('document') + '<span>' + esc(CONTENU.textes.preparer) + '</span></p>' +
+      '<p class="france-renov">' + ic('info') + '<span>Avant de vous engager, le service public vous informe gratuitement pour préparer et sécuriser votre projet&nbsp;: <a href="https://france-renov.gouv.fr/" target="_blank" rel="noopener">www.france-renov.gouv.fr</a></span></p></div>' +
+      '<p class="nouvelle"><button type="button" class="lien-btn" data-action="nouvelle">Faire une autre demande</button></p>' +
+      '</section>';
+    $('#ecrans').innerHTML = html;
+  }
+  function champ(id, label, type, auto, err, extra, note) {
+    return '<div class="champ" id="ch-' + id + '"><label for="c-' + id + '">' + label + '</label>' +
+      '<input class="txt" id="c-' + id + '" name="' + id + '" type="' + type + '" autocomplete="' + auto + '" enterkeyhint="' + (/data-dernier/.test(extra || '') ? 'done' : 'next') + '"' + (extra || '') + '>' +
+      (note ? '<p class="note-champ">' + note + '</p>' : '') + (err ? '<p class="err-t">' + err + '</p>' : '') + '</div>';
+  }
+
+  /* ---------- Réponses ---------- */
+  function optionDe(q, v) { var d = Q[q]; if (!d) return null; for (var i = 0; i < d.options.length; i++) if (d.options[i].v === v) return d.options[i]; return null; }
+  function eligible() { return R.type === 'Maison individuelle' && R.statut === 'Propriétaire'; }
+  function normTel(v) {
+    var d = String(v || '').replace(/[\s.\-()\/]/g, '');
+    if (/^\+33/.test(d)) d = '0' + d.slice(3); else if (/^0033/.test(d)) d = '0' + d.slice(4);
+    d = d.replace(/^0(0)/, '0$1');
+    return /^0[1-79]\d{8}$/.test(d) ? d : null;
+  }
+  function joliTel(d) { return d.replace(/(\d{2})(?=\d)/g, '$1 '); }
+  function emailOk(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
+  function lireCoord() {
+    ['prenom', 'nom', 'tel', 'email', 'adresse'].forEach(function (k) { var el = $('#c-' + k); if (el) R[k] = el.value.trim().slice(0, 160); });
+  }
+  function erreursCoord() {
+    var e = [];
+    if (!R.prenom) e.push('prenom');
+    if (!R.nom) e.push('nom');
+    if (!normTel(R.tel)) e.push('tel');
+    if (R.email && !emailOk(R.email)) e.push('email');
+    return e;
+  }
+  function complet(id) {
+    var e = ecranDe(id);
+    if (!e) return true;
+    if (e.type === 'logement') return !!(R.type && R.statut) && eligible();
+    if (e.type === 'choix') return !!(R[e.q] && optionDe(e.q, R[e.q]));
+    if (e.type === 'adresse') return /^\d{5}$/.test(R.cp || '') && !!R.commune;
+    if (e.type === 'coordonnees') return erreursCoord().length === 0;
+    if (e.type === 'rdv') return !!(R.jour && R.heure && joursProposes().indexOf(R.jour) >= 0 && CRENEAUX.indexOf(R.heure) >= 0);
+    if (e.type === 'verif') return !!R.accord;
+    return true;
+  }
+  function premierIncomplet() { for (var i = 0; i < ORDRE.length; i++) if (!complet(ORDRE[i])) return ORDRE[i]; return ORDRE[ORDRE.length - 1]; }
+
+  /* ---------- Navigation ---------- */
+  // pile : miroir des entrées d'historique créées par la page (pour que le bouton retour du téléphone
+  // et le bouton ← de la page mènent au même endroit)
+  var actuel = 'intro', pile = [], auto = null, ctaVisible = true;
+  function annulerAuto() { if (auto) { clearTimeout(auto); auto = null; } }
+
+  function aller(id, opt) {
+    opt = opt || {};
+    annulerAuto();
+    if (id !== 'intro' && id !== 'confirmation' && !ecranDe(id)) id = 'intro';
+    var idx = ORDRE.indexOf(id);
+    if (idx > 0 && !opt.libre) { for (var j = 0; j < idx; j++) if (!complet(ORDRE[j])) { id = ORDRE[j]; break; } }
+    var ancien = $('#e-' + actuel), nouveau = $('#e-' + id);
+    if (ancien) ancien.classList.remove('actif', 'retour');
+    nouveau.classList.remove('retour');
+    void nouveau.offsetWidth;
+    nouveau.classList.add('actif');
+    if (opt.sens < 0) nouveau.classList.add('retour');
+    actuel = id;
+    document.body.classList.toggle('accueil', id === 'intro');
+    document.body.setAttribute('data-ecran', id);
+    if (ecranDe(id)) { etat.ecran = id; sauver(); }
+    if (opt.histo === 'push') { try { history.pushState({ ecran: id }, ''); pile.push(id); } catch (e) {} }
+    else if (opt.histo === 'replace') { try { history.replaceState({ ecran: id }, ''); if (pile.length) pile[pile.length - 1] = id; else pile.push(id); } catch (e) {} }
+    preparer(id);
+    majNav(); majAvance(); majVisuel(id);
+    window.scrollTo(0, 0);
+    if (opt.focus !== false) { var t = nouveau.querySelector('[data-focus]'); if (t) try { t.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function suivant() {
+    if (actuel === 'intro') { commencer(); return; }
+    if (actuel === 'confirmation') return;
+    if (actuel === 'verif') { envoyer(); return; }
+    if (!valider(actuel)) return;
+    var cible;
+    if (etat.retourVerif && (etat.retourVerif === actuel || ORDRE.indexOf(actuel) > ORDRE.indexOf(etat.retourVerif))) { cible = 'verif'; etat.retourVerif = null; }
+    else cible = ORDRE[ORDRE.indexOf(actuel) + 1];
+    aller(cible, { sens: 1, histo: 'push' });
+  }
+  function precedent() {
+    if (actuel === 'intro' || actuel === 'confirmation') return;
+    var i = ORDRE.indexOf(actuel), cible = i > 0 ? ORDRE[i - 1] : 'intro';
+    if (pile.length >= 2 && pile[pile.length - 2] === cible) { history.back(); return; }
+    aller(cible, { sens: -1, histo: 'replace' });
+  }
+  window.addEventListener('popstate', function (ev) {
+    var id = (ev.state && ev.state.ecran) || 'intro';
+    pile.pop();
+    if (pile.length) pile[pile.length - 1] = id; else pile.push(id);
+    if (etat.envoyeLe) { aller('confirmation', { histo: 'replace', focus: false }); return; }
+    aller(id, { sens: -1 });
+  });
+  function cibleReprise() {
+    if (etat.ecran && ORDRE.indexOf(etat.ecran) >= 0) {
+      var pi = premierIncomplet();
+      return ORDRE.indexOf(pi) < ORDRE.indexOf(etat.ecran) ? pi : etat.ecran;
+    }
+    return premierIncomplet();
+  }
+  function commencer() { aller(cibleReprise(), { sens: 1, histo: 'push' }); }
+
+  function valider(id) {
+    var e = ecranDe(id);
+    if (!e) return true;
+    if (e.type === 'logement') {
+      if (R.type && R.statut && !eligible()) { astuce('L’étude à domicile est réservée aux propriétaires d’une maison.'); return false; }
+      if (!complet(id)) { astuce('Répondez aux deux questions pour continuer.'); return false; }
+      return true;
+    }
+    if (e.type === 'choix' || e.type === 'rdv') {
+      if (!complet(id)) { astuce(e.type === 'rdv' ? (R.jour ? 'Choisissez une heure de passage.' : 'Choisissez un jour, puis une heure.') : 'Choisissez une réponse pour continuer.'); return false; }
+      return true;
+    }
+    if (e.type === 'adresse') {
+      lireAdresse();
+      var okCp = /^\d{5}$/.test(R.cp || ''), okCom = !!R.commune;
+      $('#ch-cp').classList.toggle('err', !okCp);
+      $('#ch-commune').classList.toggle('err', okCp && !okCom);
+      if (!okCp) { $('#c-cp').focus(); return false; }
+      if (!okCom) { var lib = $('#c-commune'); if (!$('#commune-libre').hidden) lib.focus(); else { var c1 = $('.commune'); if (c1) c1.focus(); } return false; }
+      return true;
+    }
+    if (e.type === 'coordonnees') {
+      lireCoord();
+      var err = erreursCoord();
+      ['prenom', 'nom', 'tel', 'email'].forEach(function (k) { $('#ch-' + k).classList.toggle('err', err.indexOf(k) >= 0); });
+      if (err.length) { var el = $('#c-' + err[0]); el.focus(); try { el.scrollIntoView({ block: 'center', behavior: reduit ? 'auto' : 'smooth' }); } catch (x) {} return false; }
+      var t = normTel(R.tel); if (t) { R.tel = joliTel(t); $('#c-tel').value = R.tel; }
+      sauverTout();
+      return true;
+    }
+    return true;
+  }
+
+  var astuceT;
+  function astuce(txt) {
+    var a = $('#astuce'); a.textContent = txt; a.classList.add('vu');
+    clearTimeout(astuceT); astuceT = setTimeout(function () { a.classList.remove('vu'); }, 2800);
+  }
+
+  function majNav() {
+    var nav = $('#nav'), btn = $('#suivant'), lbl = $('#suivant .lbl');
+    var masque = actuel === 'confirmation' || (actuel === 'intro' && (ctaVisible || !mobile.matches));
+    nav.classList.toggle('masque', masque);
+    $('#retour').hidden = actuel === 'intro';
+    btn.classList.remove('charge');
+    if (actuel === 'intro') lbl.innerHTML = 'Je réserve ma visite <span class="duree">(2&nbsp;min)</span>';
+    else if (actuel === 'verif') lbl.textContent = envoiEchoue ? 'Réessayer l’envoi' : 'Envoyer ma demande';
+    else lbl.textContent = 'Continuer';
+    var e = ecranDe(actuel);
+    var bloque = !!e && (e.type === 'choix' || e.type === 'rdv' || e.type === 'logement') && !complet(actuel);
+    btn.setAttribute('aria-disabled', bloque ? 'true' : 'false');
+  }
+  function majAvance() {
+    var bar = $('#avance'), i = ORDRE.indexOf(actuel);
+    bar.hidden = actuel === 'intro';
+    var p = actuel === 'confirmation' ? 1 : (i < 0 ? 0 : (i + 1) / (ORDRE.length + 1));
+    $('#avance i').style.transform = 'scaleX(' + p.toFixed(3) + ')';
+  }
+  function majVisuel(id) {
+    var e = ecranDe(id), cle = e ? e.visuel : 'conseiller';
+    var imgs = $$('.visuel img.ph');
+    if (!imgs.length) return;
+    imgs.forEach(function (im) { var vu = im.getAttribute('data-v') === cle; if (vu && im.loading === 'lazy') im.loading = 'eager'; im.classList.toggle('vu', vu); });
+    var lg = $('#legende'), txt = CONTENU.legendes[cle] || '';
+    if (lg.textContent !== txt) { lg.textContent = txt; lg.classList.remove('change'); void lg.offsetWidth; lg.classList.add('change'); }
+  }
+
+  /* ---------- Préparation de chaque écran ---------- */
+  function majOptions() {
+    $$('.opt').forEach(function (b) { b.setAttribute('aria-checked', R[b.getAttribute('data-q')] === b.getAttribute('data-v') ? 'true' : 'false'); });
+  }
+  function majLogement() {
+    var r = $('#refus'); if (!r) return;
+    r.hidden = !(R.type === 'Appartement' || R.statut === 'Locataire');
+  }
+  function preparer(id) {
+    var e = ecranDe(id);
+    if (id === 'intro') { majReprise(); return; }
+    if (id === 'confirmation') { rendreConfirmation(); return; }
+    if (!e) return;
+    majOptions();
+    if (e.type === 'logement') majLogement();
+    if (e.scene) placerScene(id);
+    if (e.type === 'adresse') preparerAdresse();
+    if (e.type === 'coordonnees') ['prenom', 'nom', 'tel', 'email', 'adresse'].forEach(function (k) { var el = $('#c-' + k); if (el && document.activeElement !== el) el.value = R[k] || ''; });
+    if (e.type === 'rdv') rendreJours();
+    if (e.type === 'verif') rendreVerif();
+  }
+  function majReprise() {
+    var a = Object.keys(R).some(function (k) { return R[k]; }) && !etat.envoyeLe;
+    $('#reprise').hidden = !a;
+  }
+
+  /* Illustration de l'étape 3 */
+  var scene = null;
+  function placerScene(id) {
+    if (!scene) { var m = $('#modele-scene'); if (!m) return; scene = m.content.firstElementChild.cloneNode(true); }
+    var place = $('#e-' + id + ' .scene-place');
+    if (place && scene.parentNode !== place) place.appendChild(scene);
+    majScene();
+  }
+  function majScene() {
+    if (!scene) return;
+    (CONTENU.sceneQuestions || []).forEach(function (q) {
+      var o = optionDe(q, R[q]);
+      scene.setAttribute('data-' + q, o && o.k ? o.k : 'vide');
+    });
+    var lab = scene.querySelector('[data-texte-age]');
+    if (lab) { var o = optionDe('age', R.age); lab.textContent = o && o.k !== 'nsp' ? o.court : ''; }
+  }
+
+  /* Adresse : code postal → communes (API publique geo.api.gouv.fr, sans clé). */
+  var geoCache = {}, geoDemande = 0;
+  function zoneHtml() {
+    if (!/^\d{5}$/.test(R.cp || '')) return '';
+    var dep = R.cp.slice(0, 2), dans = ZONE_DEPARTEMENTS.indexOf(dep) >= 0;
+    return dans
+      ? '<p class="zone ok">' + ic('ok') + '<span>Votre commune est dans notre secteur d’intervention habituel.</span></p>'
+      : '<p class="zone">' + ic('info') + '<span>Vous êtes un peu en dehors de notre secteur habituel (Aube et départements voisins)&nbsp;: continuez, nous vérifions que nous intervenons chez vous.</span></p>';
+  }
+  function lireAdresse() {
+    var cp = $('#c-cp').value.replace(/\D/g, '').slice(0, 5);
+    R.cp = cp;
+    if (!$('#commune-libre').hidden) R.commune = $('#c-commune').value.trim().slice(0, 80);
+  }
+  function preparerAdresse() {
+    var cp = $('#c-cp');
+    if (document.activeElement !== cp) cp.value = R.cp || '';
+    if (/^\d{5}$/.test(R.cp || '')) chercherCommunes(R.cp, true);
+    else { $('#communes').innerHTML = ''; $('#etat-cp').textContent = ''; $('#pas-liste').hidden = true; }
+    $('#zone').innerHTML = zoneHtml();
+  }
+  function rendreCommunes(noms) {
+    var box = $('#communes');
+    box.innerHTML = noms.map(function (n) { return '<button type="button" class="commune" role="radio" aria-checked="' + (R.commune === n) + '" data-commune="' + esc(n) + '">' + esc(n) + '</button>'; }).join('');
+  }
+  function chercherCommunes(cp, restauration) {
+    var n = ++geoDemande;
+    var libre = $('#commune-libre'), etatCp = $('#etat-cp'), pasListe = $('#pas-liste');
+    function montrer(noms) {
+      if (n !== geoDemande) return;
+      if (!noms || !noms.length) {
+        $('#communes').innerHTML = '';
+        etatCp.textContent = noms ? 'Nous ne trouvons pas ce code postal : vérifiez-le, ou écrivez votre commune.' : 'Écrivez le nom de votre commune.';
+        libre.hidden = false; pasListe.hidden = true;
+        $('#c-commune').value = R.commune || '';
+        return;
+      }
+      if (R.commune && noms.indexOf(R.commune) < 0 && restauration) { // commune saisie à la main auparavant
+        libre.hidden = false; $('#c-commune').value = R.commune;
+      } else if (!restauration || !R.commune) {
+        if (noms.length === 1) R.commune = noms[0];
+        else if (noms.indexOf(R.commune) < 0) R.commune = '';
+        libre.hidden = true;
+      }
+      etatCp.textContent = noms.length === 1 ? 'Votre commune :' : 'Choisissez votre commune :';
+      pasListe.hidden = !libre.hidden;
+      rendreCommunes(noms);
+      sauver(); majNav();
+    }
+    if (geoCache[cp]) { montrer(geoCache[cp]); return; }
+    etatCp.textContent = 'Recherche de votre commune…';
+    fetchDelai('https://geo.api.gouv.fr/communes?codePostal=' + cp + '&fields=nom&format=json', {}, 5000)
+      .then(function (r) { if (!r.ok) throw new Error('geo ' + r.status); return r.json(); })
+      .then(function (liste) {
+        var noms = (Array.isArray(liste) ? liste : []).map(function (c) { return c && c.nom; }).filter(Boolean)
+          .filter(function (x, i, a) { return a.indexOf(x) === i; }).sort(function (a, b) { return a.localeCompare(b, 'fr'); });
+        geoCache[cp] = noms; montrer(noms);
+      })
+      .catch(function () { montrer(null); });
+  }
+
+  /* Rendez-vous */
+  function rendreJours() {
+    var jours = joursProposes();
+    if (R.jour && jours.indexOf(R.jour) < 0) { R.jour = ''; R.heure = ''; sauver(); }
+    $('#jours').innerHTML = jours.map(function (iso, i) {
+      var d = dateDe(iso);
+      return '<button type="button" class="jour" role="radio" aria-checked="' + (R.jour === iso) + '" data-jour="' + iso + '" aria-label="' + esc(majuscule(fJourLong.format(d))) + '" style="--i:' + i + '">' +
+        '<span class="js">' + esc(fSemaine.format(d)) + '</span><span class="jn">' + d.getDate() + '</span><span class="jm">' + esc(fMois.format(d)) + '</span></button>';
+    }).join('');
+    rendreHeures(false);
+  }
+  function rendreHeures(animer) {
+    var bloc = $('#heures-bloc');
+    if (!R.jour) { bloc.hidden = true; return; }
+    $('#heures-jour').textContent = '· ' + jourLong(R.jour);
+    var matin = CRENEAUX.filter(function (h) { return parseInt(h, 10) < 12; }), apres = CRENEAUX.filter(function (h) { return parseInt(h, 10) >= 12; });
+    function grp(t, liste) {
+      if (!liste.length) return '';
+      return '<div class="periode"><p class="periode-t">' + t + '</p><div class="heures" role="radiogroup" aria-label="' + t + '">' + liste.map(function (h) {
+        return '<button type="button" class="heure" role="radio" aria-checked="' + (R.heure === h) + '" data-heure="' + h + '">' + h + '</button>';
+      }).join('') + '</div></div>';
+    }
+    $('#heures').innerHTML = grp('Le matin', matin) + grp('L’après-midi', apres);
+    var etaitCache = bloc.hidden;
+    bloc.hidden = false;
+    if (animer && etaitCache && mobile.matches) {
+      setTimeout(function () { try { bloc.scrollIntoView({ block: 'nearest', behavior: reduit ? 'auto' : 'smooth' }); } catch (e) {} }, 60);
+    }
+  }
+
+  /* Billet de rendez-vous + récapitulatif */
+  function billet(envoye) {
+    if (!R.jour || !R.heure) return '';
+    var lieu = [R.adresse, ((R.cp || '') + ' ' + (R.commune || '')).trim()].filter(Boolean).join(', ');
+    return '<div class="billet' + (envoye ? ' envoye' : '') + '">' +
+      '<div class="billet-haut"><img src="img/favicon.png" alt="" width="54" height="54" style="background:#fff;object-fit:contain;padding:6px"><div><small>Visite à domicile · ' + esc(MARQUE) + '</small><b>' + esc(CONTENU.textes.billetObjet) + '</b>' +
+      (envoye ? '<span class="statut"><i></i>Demande envoyée</span>' : '') + '</div></div>' +
+      '<div class="billet-date"><strong>' + esc(majuscule(jourLong(R.jour))) + '</strong><span class="h">' + ic('horloge') + esc(R.heure) + ' <em>· créneau souhaité</em></span></div>' +
+      '<div class="billet-pied">Votre conseiller vous appelle pour confirmer ce créneau' + (lieu ? '.<br>' + esc(lieu) : '.') +
+      (envoye ? '' : '<br><button type="button" class="lien-btn" data-modifier="rdv">Changer de créneau</button>') + '</div></div>';
+  }
+  function rendreVerif() {
+    $('#billet-verif').innerHTML = billet(false);
+    var lignes = CONTENU.recap.map(function (g) {
+      var val = g.special === 'commune' ? ((R.cp || '') + ' ' + (R.commune || '')).trim() : g.questions.map(function (q) {
+        var o = optionDe(q, R[q]); return o ? (o.recap || o.v) : '';
+      }).filter(Boolean).join(' · ');
+      return '<div class="recap-l"><div><span class="rt">' + esc(g.titre) + '</span><span class="rv">' + esc(val || '—') + '</span></div><button type="button" class="lien-btn" data-modifier="' + g.ecran + '" data-jusqua="' + g.jusqua + '" aria-label="Modifier : ' + esc(g.titre) + '">Modifier</button></div>';
+    });
+    var coord = [((R.prenom || '') + ' ' + (R.nom || '')).trim(), R.tel, R.email, [R.adresse, ((R.cp || '') + ' ' + (R.commune || '')).trim()].filter(Boolean).join(', ')].filter(Boolean).join('\n');
+    lignes.push('<div class="recap-l"><div><span class="rt">Vos coordonnées</span><span class="rv">' + esc(coord) + '</span></div><button type="button" class="lien-btn" data-modifier="coordonnees" data-jusqua="coordonnees" aria-label="Modifier : vos coordonnées">Modifier</button></div>');
+    $('#recap').innerHTML = lignes.join('');
+    $('#c-accord').checked = !!R.accord;
+    $('#accord').classList.remove('err');
+  }
+  function rendreConfirmation() {
+    $('#t-confirmation').textContent = 'C’est envoyé' + (R.prenom ? ', ' + R.prenom : '') + '\u00a0!';
+    $('#conf-texte').textContent = 'Votre demande de visite est bien partie. Votre conseiller ' + MARQUE + ' vous appelle' + (R.tel ? ' au ' + R.tel.replace(/ /g, ' ') : '') + ' pour confirmer le créneau.';
+    $('#billet-conf').innerHTML = billet(true);
+    var g = creneauIcs();
+    if (g) {
+      var u = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(g.titre) + '&dates=' + g.debut + '/' + g.fin +
+        '&ctz=Europe/Paris&details=' + encodeURIComponent(g.details) + (g.lieu ? '&location=' + encodeURIComponent(g.lieu) : '');
+      $('#lien-google').href = u;
+    }
+  }
+
+  /* ---------- Agenda (.ics fabriqué dans le navigateur) ---------- */
+  function creneauIcs() {
+    if (!R.jour || !R.heure) return null;
+    var m = /^(\d{1,2})h(\d{2})$/.exec(R.heure); if (!m) return null;
+    var hh = +m[1], mm = +m[2], j = R.jour.replace(/-/g, '');
+    var fin = hh * 60 + mm + DUREE_VISITE_MIN;
+    return {
+      debut: j + 'T' + pad(hh) + pad(mm) + '00', fin: j + 'T' + pad(Math.floor(fin / 60)) + pad(fin % 60) + '00',
+      titre: 'Visite ' + MARQUE + ' à domicile (créneau à confirmer)',
+      details: 'Créneau souhaité : votre conseiller ' + MARQUE + ' vous appelle pour le confirmer. Un empêchement ? Appelez le ' + TEL + '.',
+      lieu: [R.adresse, ((R.cp || '') + ' ' + (R.commune || '')).trim()].filter(Boolean).join(', ')
+    };
+  }
+  function icsTexte(s) { return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); }
+  function plier(l) { var out = [], s = l; while (s.length > 60) { out.push(s.slice(0, 60)); s = ' ' + s.slice(60); } out.push(s); return out.join('\r\n'); }
+  function telechargerIcs() {
+    var c = creneauIcs(); if (!c) return;
+    var now = new Date(), st = now.getUTCFullYear() + pad(now.getUTCMonth() + 1) + pad(now.getUTCDate()) + 'T' + pad(now.getUTCHours()) + pad(now.getUTCMinutes()) + pad(now.getUTCSeconds()) + 'Z';
+    var l = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//' + MARQUE + '//Visite a domicile//FR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+      'BEGIN:VTIMEZONE', 'TZID:Europe/Paris',
+      'BEGIN:DAYLIGHT', 'TZOFFSETFROM:+0100', 'TZOFFSETTO:+0200', 'TZNAME:CEST', 'DTSTART:19700329T020000', 'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU', 'END:DAYLIGHT',
+      'BEGIN:STANDARD', 'TZOFFSETFROM:+0200', 'TZOFFSETTO:+0100', 'TZNAME:CET', 'DTSTART:19701025T030000', 'RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU', 'END:STANDARD',
+      'END:VTIMEZONE',
+      'BEGIN:VEVENT', 'UID:' + c.debut + '-' + Math.random().toString(36).slice(2, 10) + '@linkeedia.fr', 'DTSTAMP:' + st,
+      'DTSTART;TZID=Europe/Paris:' + c.debut, 'DTEND;TZID=Europe/Paris:' + c.fin,
+      'SUMMARY:' + icsTexte(c.titre), 'DESCRIPTION:' + icsTexte(c.details)];
+    if (c.lieu) l.push('LOCATION:' + icsTexte(c.lieu));
+    l.push('BEGIN:VALARM', 'TRIGGER:-PT2H', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsTexte(c.titre), 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR');
+    var txt = l.map(plier).join('\r\n') + '\r\n';
+    var blob = new Blob([txt], { type: 'text/calendar;charset=utf-8' });
+    var url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = 'visite-' + CONTENU.slug + '-' + R.jour + '.ics';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 2000);
+  }
+
+  /* ---------- Envoi ----------
+     Pas de serveur : aucun créneau n'est verrouillé ni réservé dans un agenda partagé.
+     Le jour et l'heure choisis sont un SOUHAIT transmis par e-mail ; le conseiller appelle le client pour confirmer. */
+  function fetchDelai(url, opts, ms) {
+    opts = opts || {};
+    var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    if (ctrl) opts.signal = ctrl.signal;
+    return new Promise(function (ok, ko) {
+      var fini = false;
+      var t = setTimeout(function () { if (fini) return; fini = true; if (ctrl) try { ctrl.abort(); } catch (e) {} ko(new Error('délai dépassé')); }, ms);
+      fetch(url, opts).then(function (r) { if (fini) return; fini = true; clearTimeout(t); ok(r); }, function (e) { if (fini) return; fini = true; clearTimeout(t); ko(e); });
+    });
+  }
+  function texteRdv() { return majuscule(fJourAn.format(dateDe(R.jour))) + ' à ' + R.heure; }
+  function sujet() { return MARQUE + ' — visite à domicile — ' + ((R.prenom || '') + ' ' + (R.nom || '')).trim() + ' — ' + jourLong(R.jour) + ' ' + R.heure; }
+  function message() {
+    var L = [], dep = (R.cp || '').slice(0, 2);
+    L.push('NOUVELLE DEMANDE DE VISITE À DOMICILE — ' + MARQUE.toUpperCase());
+    L.push('');
+    L.push('■ CRÉNEAU SOUHAITÉ (à confirmer par téléphone avec le client)');
+    L.push(texteRdv());
+    L.push('');
+    L.push('■ CLIENT');
+    L.push('Nom : ' + R.prenom + ' ' + R.nom);
+    L.push('Téléphone : ' + R.tel);
+    L.push('E-mail : ' + (R.email || 'non renseigné'));
+    L.push('Adresse : ' + (R.adresse ? R.adresse + ', ' : '(rue non renseignée) ') + R.cp + ' ' + R.commune);
+    L.push('Secteur : département ' + dep + (ZONE_DEPARTEMENTS.indexOf(dep) >= 0 ? ' (dans la zone habituelle)' : ' (HORS zone habituelle : vérifier avant de confirmer)'));
+    CONTENU.recap.forEach(function (g) {
+      if (g.special) return;
+      L.push('');
+      L.push('■ ' + g.titre.replace(/^(Votre|Vos) /, '').toUpperCase());
+      g.questions.forEach(function (q) { L.push((Q[q].libelle || Q[q].titre) + ' : ' + (R[q] || '—')); });
+    });
+    L.push('');
+    L.push('■ ACCORD DU CLIENT');
+    L.push('« ' + CONTENU.textes.accord + ' »');
+    L.push('Case cochée le ' + horodatage(R.accordLe || Date.now()) + ' (heure de l’appareil du client)');
+    L.push('');
+    L.push('■ ORIGINE DE LA DEMANDE');
+    CLES_ORIGINE.forEach(function (k) { L.push(k + ' : ' + (origine[k] || '—')); });
+    L.push('Clic depuis une pub Meta (fbclid) : ' + (origine.fbclid ? 'oui' : 'non'));
+    L.push('Page précédente (referrer) : ' + (origine.referent || '—'));
+    L.push('Page d’arrivée : ' + (origine.page || location.href));
+    if (origine.arrivee) L.push('Arrivée sur la page : ' + horodatage(origine.arrivee));
+    L.push('Envoi : ' + horodatage(Date.now()));
+    L.push('Navigateur : ' + (navigator.userAgent || '').slice(0, 220));
+    return L.join('\n');
+  }
+  function envoyerWeb3Forms() {
+    var fd = new FormData();
+    fd.append('access_key', WEB3FORMS_KEY);
+    fd.append('subject', sujet());
+    fd.append('from_name', MARQUE + ' · page rendez-vous');
+    fd.append('Créneau souhaité', texteRdv());
+    fd.append('Nom', R.prenom + ' ' + R.nom);
+    fd.append('Téléphone', R.tel);
+    if (R.email) fd.append('email', R.email);
+    fd.append('Commune', R.cp + ' ' + R.commune);
+    fd.append('message', message());
+    // FormData, jamais du JSON : le JSON déclenche un préflight CORS que Web3Forms refuse (403).
+    return fetchDelai('https://api.web3forms.com/submit', { method: 'POST', body: fd }, 15000).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        if (!r.ok || !d || d.success !== true) throw new Error('web3forms ' + r.status + ' ' + (d && d.message || ''));
+        return d;
+      });
+    });
+  }
+  function envoyerRelais() {
+    // Repli tant que WEB3FORMS_KEY est vide : le relais LinkedIA (Worker Cloudflare → Web3Forms → boîte de Jeremy).
+    return fetchDelai(RELAIS_LINKEDIA, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: (R.prenom + ' ' + R.nom).slice(0, 110),
+        email: R.email || 'contact@linkeedia.fr',
+        type: (MARQUE + ' — visite ' + fSemaine.format(dateDe(R.jour)) + ' ' + dateDe(R.jour).getDate() + ' ' + fMois.format(dateDe(R.jour)) + ' ' + R.heure).slice(0, 80),
+        msg: (sujet() + '\n\n' + message()).slice(0, 3990),
+        website: ''
+      })
+    }, 15000).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        if (!r.ok || !d || d.ok !== true) throw new Error('relais ' + r.status);
+        return d;
+      });
+    });
+  }
+  function uneTentative() { return WEB3FORMS_KEY ? envoyerWeb3Forms() : envoyerRelais(); }
+  var envoiEnCours = false, envoiEchoue = false;
+  function envoyer() {
+    if (envoiEnCours) return;
+    R.accord = $('#c-accord').checked;
+    if (!R.accord) {
+      $('#accord').classList.add('err');
+      try { $('#accord').scrollIntoView({ block: 'center', behavior: reduit ? 'auto' : 'smooth' }); } catch (e) {}
+      $('#c-accord').focus({ preventScroll: true });
+      return;
+    }
+    var manque = premierIncomplet();
+    if (manque !== 'verif') { aller(manque, { sens: -1, histo: 'push' }); astuce('Il manque une réponse ici.'); return; }
+    envoiEnCours = true;
+    var btn = $('#suivant'), msg = $('#msg-envoi');
+    msg.hidden = true;
+    btn.classList.add('charge'); btn.setAttribute('aria-disabled', 'true');
+    $('#suivant .lbl').textContent = 'Envoi en cours…';
+    var piege = $('#botcheck_aleco').value;
+    var tache;
+    if (piege) tache = new Promise(function (ok) { setTimeout(ok, 900); });            // robot : on fait comme si tout allait bien, rien ne part
+    else if (MODE_TEST) tache = new Promise(function (ok) { setTimeout(ok, 700); });   // mode test : envoi simulé
+    else tache = uneTentative().catch(function () {                                     // 1 nouvelle tentative automatique après 1,5 s
+      return new Promise(function (ok) { setTimeout(ok, 1500); }).then(uneTentative);
+    });
+    tache.then(function () {
+      envoiEnCours = false; envoiEchoue = false;
+      if (!piege) {
+        pixel('Lead', { content_name: MARQUE + ' — visite à domicile' });
+        pixel('Schedule', { content_name: MARQUE + ' — ' + jourLong(R.jour) + ' ' + R.heure });
+      }
+      etat.envoyeLe = Date.now(); sauverTout();
+      aller('confirmation', { sens: 1, histo: 'replace' });
+    }, function () {
+      envoiEnCours = false; envoiEchoue = true;
+      msg.innerHTML = '<strong>L’envoi n’a pas abouti.</strong> La connexion a peut-être coupé. Vos réponses sont gardées sur cet appareil&nbsp;: réessayez dans un instant, ou appelez-nous au <a href="tel:' + TEL_LIEN + '">' + TEL + '</a>.';
+      msg.hidden = false;
+      majNav();
+      try { msg.scrollIntoView({ block: 'center', behavior: reduit ? 'auto' : 'smooth' }); } catch (e) {}
+    });
+  }
+
+  /* ---------- Événements ---------- */
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    var opt = t.closest('.opt');
+    if (opt) {
+      var ec = ecranDe(actuel), q = opt.getAttribute('data-q'), v = opt.getAttribute('data-v');
+      var avant = complet(actuel);
+      R[q] = v; sauverTout(); majOptions(); majScene();
+      if (ec && ec.type === 'logement') majLogement();
+      majNav();
+      var simple = ec && ec.type === 'choix';
+      if (complet(actuel) && (simple || !avant)) { var ici = actuel; annulerAuto(); auto = setTimeout(function () { auto = null; if (actuel === ici) suivant(); }, 430); }
+      else if (ec && ec.type === 'logement' && !eligible() && R.type && R.statut) { var r = $('#refus'); setTimeout(function () { try { r.scrollIntoView({ block: 'nearest', behavior: reduit ? 'auto' : 'smooth' }); } catch (e) {} }, 80); }
+      return;
+    }
+    var com = t.closest('.commune');
+    if (com) {
+      R.commune = com.getAttribute('data-commune'); sauverTout();
+      $$('.commune').forEach(function (b) { b.setAttribute('aria-checked', b === com ? 'true' : 'false'); });
+      $('#ch-commune').classList.remove('err'); majNav();
+      if ($$('.commune').length > 1) { var ici2 = actuel; annulerAuto(); auto = setTimeout(function () { auto = null; if (actuel === ici2) suivant(); }, 430); }
+      return;
+    }
+    var jr = t.closest('.jour');
+    if (jr) {
+      var nv = jr.getAttribute('data-jour');
+      if (R.jour !== nv) { R.jour = nv; R.heure = ''; }
+      sauverTout();
+      $$('.jour').forEach(function (b) { b.setAttribute('aria-checked', b === jr ? 'true' : 'false'); });
+      rendreHeures(true); majNav();
+      return;
+    }
+    var hr = t.closest('.heure');
+    if (hr) {
+      R.heure = hr.getAttribute('data-heure'); sauverTout();
+      $$('.heure').forEach(function (b) { b.setAttribute('aria-checked', b === hr ? 'true' : 'false'); });
+      majNav();
+      var ici3 = actuel; annulerAuto(); auto = setTimeout(function () { auto = null; if (actuel === ici3) suivant(); }, 450);
+      return;
+    }
+    var mod = t.closest('[data-modifier]');
+    if (mod) {
+      etat.retourVerif = mod.getAttribute('data-jusqua') || mod.getAttribute('data-modifier');
+      aller(mod.getAttribute('data-modifier'), { sens: -1, histo: 'push' });
+      return;
+    }
+    var act = t.closest('[data-action]');
+    if (act) {
+      var a = act.getAttribute('data-action');
+      if (a === 'commencer' || a === 'reprendre') commencer();
+      else if (a === 'recommencer' || a === 'nouvelle') {
+        etat = neuf(); R = etat.rep; oublier(CLE); envoiEchoue = false;
+        $$('#ecrans input').forEach(function (i) { if (i.type === 'checkbox') i.checked = false; else i.value = ''; });
+        $('#communes').innerHTML = ''; geoDemande++;
+        if (a === 'nouvelle') aller('intro', { histo: 'replace' }); else commencer();
+      }
+      else if (a === 'corriger') { R.type = ''; R.statut = ''; majOptions(); majLogement(); majNav(); var p = $('#e-logement .opt'); if (p) p.focus(); }
+      else if (a === 'commune-libre') { $('#commune-libre').hidden = false; $('#pas-liste').hidden = true; R.commune = ''; $$('.commune').forEach(function (b) { b.setAttribute('aria-checked', 'false'); }); $('#c-commune').focus(); }
+      else if (a === 'agenda') telechargerIcs();
+      else if (a === 'cookies-oui' || a === 'cookies-non') {
+        try { localStorage.setItem(CLE_COOKIES, JSON.stringify(a === 'cookies-oui' ? 'oui' : 'non')); } catch (e) {}
+        $('#cookies').hidden = true;
+        if (a === 'cookies-oui') chargerPixel();
+      }
+      return;
+    }
+    var suivi = t.closest('[data-suivi="tel"]');
+    if (suivi) pixel('Contact', { content_name: 'Appel ' + MARQUE });
+  });
+  $('#suivant').addEventListener('click', function (ev) {
+    ev.preventDefault();
+    if (this.getAttribute('aria-disabled') === 'true' && !envoiEnCours) { valider(actuel); return; }
+    suivant();
+  });
+  $('#formulaire').addEventListener('submit', function (ev) { ev.preventDefault(); if (!envoiEnCours) suivant(); });
+  $('#retour').addEventListener('click', precedent);
+
+  document.addEventListener('input', onSaisie);
+  document.addEventListener('change', onSaisie);   // l'autocomplétion du navigateur ne déclenche parfois que « change »
+  function onSaisie(ev) {
+    var el = ev.target;
+    if (!el || !el.id) return;
+    if (el.id === 'c-cp') {
+      var v = el.value.replace(/\D/g, '').slice(0, 5);
+      if (el.value !== v) el.value = v;
+      if (v !== R.cp) {
+        R.cp = v; $('#ch-cp').classList.remove('err');
+        if (v.length === 5) { R.commune = ''; $('#commune-libre').hidden = true; chercherCommunes(v, false); el.blur(); }
+        else { R.commune = ''; $('#communes').innerHTML = ''; $('#etat-cp').textContent = ''; $('#pas-liste').hidden = true; $('#commune-libre').hidden = true; geoDemande++; }
+        $('#zone').innerHTML = zoneHtml();
+        sauver(); majNav();
+      }
+      return;
+    }
+    if (el.id === 'c-commune') { R.commune = el.value.trim().slice(0, 80); $('#ch-commune').classList.remove('err'); sauver(); return; }
+    if (el.id === 'c-accord') { R.accord = el.checked; R.accordLe = el.checked ? Date.now() : null; $('#accord').classList.remove('err'); sauver(); return; }
+    var k = el.id.replace(/^c-/, '');
+    if (['prenom', 'nom', 'tel', 'email', 'adresse'].indexOf(k) >= 0) {
+      R[k] = el.value.trim().slice(0, 160); sauver();
+      var ch = $('#ch-' + k); if (ch && ch.classList.contains('err')) {
+        var ok = k === 'tel' ? !!normTel(R.tel) : k === 'email' ? (!R.email || emailOk(R.email)) : !!R[k];
+        if (ok) ch.classList.remove('err');
+      }
+    }
+  }
+  document.addEventListener('focusout', function (ev) {
+    if (ev.target && ev.target.id === 'c-tel') { var t = normTel(ev.target.value); if (t) { ev.target.value = joliTel(t); R.tel = ev.target.value; sauver(); } }
+  });
+  // Entrée dans un champ : on passe au champ suivant de l'écran, ou à l'étape suivante après le dernier
+  document.addEventListener('keydown', function (ev) {
+    var el = ev.target;
+    if (ev.key !== 'Enter' || !el.matches || !el.matches('.txt')) return;
+    ev.preventDefault();
+    var champs = $$('.ecran.actif .txt').filter(function (c) { return c.offsetParent !== null; });
+    var i = champs.indexOf(el);
+    if (i >= 0 && i < champs.length - 1 && el.id !== 'c-cp') champs[i + 1].focus();
+    else { el.blur(); suivant(); }
+  });
+  // Clavier ouvert sur téléphone : la barre d'action se range pour ne pas masquer les champs
+  document.addEventListener('focusin', function (ev) { if (ev.target.matches && ev.target.matches('.txt')) document.body.classList.add('clavier'); });
+  document.addEventListener('focusout', function (ev) { if (ev.target.matches && ev.target.matches('.txt')) setTimeout(function () { if (!(document.activeElement && document.activeElement.matches && document.activeElement.matches('.txt'))) document.body.classList.remove('clavier'); }, 120); });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { ctaVisible = en[0].isIntersecting; majNav(); }, { threshold: 0.6 }).observe($('#cta-accueil .btn-principal'));
+  }
+  if (mobile.addEventListener) mobile.addEventListener('change', majNav);
+
+  /* ---------- Démarrage ---------- */
+  construire();
+  function remplirDemo(jusqua) {
+    var demo = CONTENU.demo, lim = jusqua === 'tout' ? ORDRE.length : ORDRE.indexOf(jusqua);
+    for (var i = 0; i < lim; i++) {
+      var e = ECRANS[i];
+      if (e.type === 'logement') { R.type = 'Maison individuelle'; R.statut = 'Propriétaire'; }
+      else if (e.type === 'choix') R[e.q] = demo[e.q];
+      else if (e.type === 'adresse') { R.cp = '10000'; R.commune = 'Troyes'; }
+      else if (e.type === 'coordonnees') { R.prenom = 'Camille'; R.nom = 'Martin'; R.tel = '06 12 34 56 78'; R.email = 'camille.martin@exemple.fr'; R.adresse = '12 rue de l’Exemple'; }
+      else if (e.type === 'rdv') { R.jour = joursProposes()[1]; R.heure = CRENEAUX[1]; }
+      else if (e.type === 'verif') { R.accord = true; R.accordLe = Date.now(); }
+    }
+  }
+  var depart = null;
+  if (MODE_TEST) {
+    if (params.get('ecran')) depart = params.get('ecran');
+    else if (params.get('etape')) {
+      var n = parseInt(params.get('etape'), 10);
+      if (n >= 1 && n <= CONTENU.etapes.length) depart = ECRANS.filter(function (e) { return e.etape === n; })[0].id;
+      else if (n === CONTENU.etapes.length + 1) depart = 'confirmation';
+    }
+    if (depart === 'confirmation') { remplirDemo('tout'); etat.envoyeLe = Date.now(); }
+    else if (depart && ORDRE.indexOf(depart) >= 0) remplirDemo(params.get('demo') === '1' ? 'tout' : depart);
+    if (depart === 'verif') R.accord = false;
+  }
+  if (!depart && etat.envoyeLe) depart = 'confirmation';
+  try { history.replaceState({ ecran: depart || 'intro' }, ''); } catch (e) {}
+  pile = [depart || 'intro'];
+  aller(depart || 'intro', { focus: false, histo: false, libre: MODE_TEST });
+})();
+</script>
+</body>
+</html>
