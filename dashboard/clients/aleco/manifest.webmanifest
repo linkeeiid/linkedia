@@ -1,0 +1,16 @@
+{
+  "name": "Aleco · Visites à domicile",
+  "short_name": "Aleco",
+  "description": "Vos visites réservées en ligne, en direct, avec votre agenda.",
+  "lang": "fr",
+  "start_url": "/dashboard/aleco/",
+  "scope": "/dashboard/",
+  "display": "standalone",
+  "background_color": "#f4f5fb",
+  "theme_color": "#2221b8",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}
