@@ -1,6 +1,6 @@
 :HL["/dashboard/_next/static/chunks/2xh15izb01r6e.css","style"]
-:HL["/dashboard/_next/static/chunks/17cno4o3z8eh2.css","style"]
+:HL["/dashboard/_next/static/chunks/0go94bumxl8kh.css","style"]
 :HL["/dashboard/_next/static/media/5f7025a340c0f0da-s.p.27fa3ydrbgk29.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"client","t":"d","k":"aleco","s":["demo"]},"h":65632,"c":"$Q2"}]]
-0:{"b":"K_2naBXeFjChaNvuWM-tL","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
+0:{"b":"b5Icgg01K7zBYnaEWA8LF","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
