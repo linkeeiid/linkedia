@@ -224,6 +224,8 @@
   .heure:active{transform:scale(.95)}
   @media (hover:hover){ .heure:hover{border-color:var(--filet-2)} }
   .heure[aria-checked="true"]{background:var(--plein); border-color:var(--plein); color:#fff}
+  .heure:disabled, .jour:disabled{opacity:.4; cursor:not-allowed; text-decoration:line-through; transform:none}
+  .heure:disabled{background:transparent}
   .info-l{display:flex; gap:10px; align-items:flex-start; margin-top:18px; padding:12px 14px; border-radius:16px; background:var(--fond-2); font-size:14px; line-height:1.5; color:var(--texte)}
   .info-l svg{flex:0 0 auto; width:20px; height:20px; margin-top:1px; color:var(--marque)}
 
@@ -535,6 +537,11 @@
 var WEB3FORMS_KEY = '';
 var RELAIS_LINKEDIA = 'https://linkedia-contact.halimjeremy.workers.dev';
 
+/* CRM LinkedIA : chaque visite réservée arrive dans l'espace d'Ali (linkeedia.fr/dashboard/aleco/), au statut RDV,
+   dans son agenda, avec une alerte sur son téléphone ; les créneaux déjà réservés ne sont plus proposés.
+   Si le CRM ne répond pas, la demande part quand même par e-mail (relais ci-dessus) : elle n'est jamais perdue. */
+var CRM_LINKEDIA = 'https://linkedia-ads.halimjeremy.workers.dev/api/rdv/aleco';
+
 /* Pixel Meta : coller l'identifiant (chiffres) pour activer PageView, Lead (à l'envoi) et Schedule (créneau choisi). */
 var PIXEL_ID = '';
 
@@ -547,8 +554,8 @@ var TEL_LIEN = '+33970703615';
    le visiteur lit « nous vérifions que nous intervenons chez vous » et la demande le signale. */
 var ZONE_DEPARTEMENTS = ['10', '51', '52', '89', '77', '21'];
 
-/* Rendez-vous. Pas de serveur : aucun créneau ne peut être verrouillé. Le jour et l'heure choisis sont un
-   souhait envoyé par e-mail ; le conseiller appelle le client pour le confirmer. */
+/* Rendez-vous. Les créneaux déjà réservés dans le CRM sont grisés (un jour complet aussi) ; le conseiller
+   appelle quand même le client pour confirmer sa visite. */
 var CRENEAUX = ['9h00', '10h30', '14h00', '15h30', '17h00'];   // heures de passage proposées (heure de début)
 var NB_JOURS = 10;                       // nombre de jours proposés : les prochains jours ouvrés, à partir de demain
 var JOURS_OUVRES = [1, 2, 3, 4, 5, 6];   // 0 = dimanche, 1 = lundi … 6 = samedi ; les jours fériés sont exclus d'office
@@ -1135,7 +1142,7 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
     if (e.type === 'choix') return !!(R[e.q] && optionDe(e.q, R[e.q]));
     if (e.type === 'adresse') return /^\d{5}$/.test(R.cp || '') && !!R.commune;
     if (e.type === 'coordonnees') return erreursCoord().length === 0;
-    if (e.type === 'rdv') return !!(R.jour && R.heure && joursProposes().indexOf(R.jour) >= 0 && CRENEAUX.indexOf(R.heure) >= 0);
+    if (e.type === 'rdv') return !!(R.jour && R.heure && joursProposes().indexOf(R.jour) >= 0 && CRENEAUX.indexOf(R.heure) >= 0 && !estPris(R.jour, R.heure));
     if (e.type === 'verif') return !!R.accord;
     return true;
   }
@@ -1374,13 +1381,33 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
       .catch(function () { montrer(null); });
   }
 
+  /* Créneaux déjà réservés (CRM LinkedIA) : grisés. Relus à chaque passage sur l'écran du rendez-vous (au plus
+     une fois par minute) ; sans réponse du CRM, tout reste proposé et le conseiller confirme par téléphone. */
+  var pris = [], prisLu = 0;
+  function slotIso(jour, heure) { var m = /^(\d{1,2})h(\d{2})$/.exec(heure || ''); return jour && m ? jour + 'T' + (m[1].length < 2 ? '0' : '') + m[1] + ':' + m[2] : ''; }
+  function estPris(jour, heure) { return pris.indexOf(slotIso(jour, heure)) >= 0; }
+  function jourComplet(jour) { return CRENEAUX.every(function (h) { return estPris(jour, h); }); }
+  function majPris() {
+    if (R.jour && jourComplet(R.jour)) { R.jour = ''; R.heure = ''; sauver(); }
+    else if (R.jour && R.heure && estPris(R.jour, R.heure)) { R.heure = ''; sauver(); }
+    if (actuel === 'rdv') { rendreJours(); majNav(); }
+  }
+  function chargerPris() {
+    if (!CRM_LINKEDIA || MODE_TEST || Date.now() - prisLu < 60000) return;
+    prisLu = Date.now();
+    fetchDelai(CRM_LINKEDIA, { method: 'GET' }, 8000).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (d && Array.isArray(d.pris)) { pris = d.pris; majPris(); }
+    }, function () {});
+  }
+
   /* Rendez-vous */
   function rendreJours() {
+    chargerPris();
     var jours = joursProposes();
     if (R.jour && jours.indexOf(R.jour) < 0) { R.jour = ''; R.heure = ''; sauver(); }
     $('#jours').innerHTML = jours.map(function (iso, i) {
-      var d = dateDe(iso);
-      return '<button type="button" class="jour" role="radio" aria-checked="' + (R.jour === iso) + '" data-jour="' + iso + '" aria-label="' + esc(majuscule(fJourLong.format(d))) + '" style="--i:' + i + '">' +
+      var d = dateDe(iso), plein = jourComplet(iso);
+      return '<button type="button" class="jour" role="radio" aria-checked="' + (R.jour === iso) + '" data-jour="' + iso + '" aria-label="' + esc(majuscule(fJourLong.format(d))) + (plein ? ', complet' : '') + '"' + (plein ? ' disabled' : '') + ' style="--i:' + i + '">' +
         '<span class="js">' + esc(fSemaine.format(d)) + '</span><span class="jn">' + d.getDate() + '</span><span class="jm">' + esc(fMois.format(d)) + '</span></button>';
     }).join('');
     rendreHeures(false);
@@ -1393,7 +1420,8 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
     function grp(t, liste) {
       if (!liste.length) return '';
       return '<div class="periode"><p class="periode-t">' + t + '</p><div class="heures" role="radiogroup" aria-label="' + t + '">' + liste.map(function (h) {
-        return '<button type="button" class="heure" role="radio" aria-checked="' + (R.heure === h) + '" data-heure="' + h + '">' + h + '</button>';
+        var p = estPris(R.jour, h);
+        return '<button type="button" class="heure" role="radio" aria-checked="' + (R.heure === h && !p) + '" data-heure="' + h + '"' + (p ? ' disabled aria-label="' + h + ', déjà réservé"' : '') + '>' + h + '</button>';
       }).join('') + '</div></div>';
     }
     $('#heures').innerHTML = grp('Le matin', matin) + grp('L’après-midi', apres);
@@ -1563,7 +1591,50 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
       });
     });
   }
-  function uneTentative() { return WEB3FORMS_KEY ? envoyerWeb3Forms() : envoyerRelais(); }
+  function reponsesCRM() {
+    var L = [], dep = (R.cp || '').slice(0, 2);
+    L.push(['Secteur', 'Département ' + dep + (ZONE_DEPARTEMENTS.indexOf(dep) >= 0 ? ' (zone habituelle)' : ' (HORS zone habituelle : vérifier avant de confirmer)')]);
+    CONTENU.recap.forEach(function (g) {
+      if (g.special) return;
+      g.questions.forEach(function (q) { if (R[q]) L.push([Q[q].libelle || Q[q].titre, R[q]]); });
+    });
+    return L;
+  }
+  function envoyerCRM() {
+    var o = {};
+    CLES_ORIGINE.forEach(function (k) { if (origine[k]) o[k] = origine[k]; });
+    o.fbclid = !!origine.fbclid;
+    if (origine.referent) o.referent = origine.referent;
+    return fetchDelai(CRM_LINKEDIA, {
+      // Texte et non JSON : pas de requête préalable du navigateur (CORS), le robot lit le JSON quand même
+      method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      body: JSON.stringify({
+        botcheck: $('#botcheck_aleco').value,
+        duree: origine.arrivee ? Date.now() - origine.arrivee : 0,
+        marque: MARQUE,
+        date: slotIso(R.jour, R.heure),
+        prenom: R.prenom, nom: R.nom, tel: R.tel, email: R.email || '',
+        adresse: R.adresse || '', cp: R.cp, commune: R.commune,
+        reponses: reponsesCRM(),
+        accord: '« ' + CONTENU.textes.accord + ' » Case cochée le ' + horodatage(R.accordLe || Date.now()) + ' (heure de l’appareil du client)',
+        origine: o
+      })
+    }, 15000).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        if (r.status === 409 && d && Array.isArray(d.pris)) { var e = new Error('créneau pris'); e.pris = d.pris; throw e; }
+        if (!r.ok || !d || d.ok !== true) throw new Error('crm ' + r.status);
+        return d;
+      });
+    });
+  }
+  function parEmail() { return WEB3FORMS_KEY ? envoyerWeb3Forms() : envoyerRelais(); }
+  function uneTentative() {
+    if (!CRM_LINKEDIA) return parEmail();
+    return envoyerCRM().catch(function (e) {
+      if (e && e.pris) throw e;   // créneau réservé entre-temps : on ne l'envoie pas ailleurs
+      return parEmail();           // CRM injoignable ou refus : la demande part par e-mail, jamais perdue
+    });
+  }
   var envoiEnCours = false, envoiEchoue = false;
   function envoyer() {
     if (envoiEnCours) return;
@@ -1585,7 +1656,8 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
     var tache;
     if (piege) tache = new Promise(function (ok) { setTimeout(ok, 900); });            // robot : on fait comme si tout allait bien, rien ne part
     else if (MODE_TEST) tache = new Promise(function (ok) { setTimeout(ok, 700); });   // mode test : envoi simulé
-    else tache = uneTentative().catch(function () {                                     // 1 nouvelle tentative automatique après 1,5 s
+    else tache = uneTentative().catch(function (e) {                                    // 1 nouvelle tentative automatique après 1,5 s
+      if (e && e.pris) throw e;
       return new Promise(function (ok) { setTimeout(ok, 1500); }).then(uneTentative);
     });
     tache.then(function () {
@@ -1596,8 +1668,18 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
       }
       etat.envoyeLe = Date.now(); sauverTout();
       aller('confirmation', { sens: 1, histo: 'replace' });
-    }, function () {
-      envoiEnCours = false; envoiEchoue = true;
+    }, function (err) {
+      envoiEnCours = false;
+      if (err && err.pris) {
+        // Quelqu'un vient de prendre ce créneau : retour au choix du rendez-vous, créneaux à jour
+        pris = err.pris; prisLu = Date.now(); R.heure = ''; sauverTout();
+        etat.retourVerif = 'rdv';
+        aller('rdv', { sens: -1, histo: 'push' });
+        majNav();
+        setTimeout(function () { astuce('Ce créneau vient d’être réservé. Choisissez-en un autre.'); }, 350);
+        return;
+      }
+      envoiEchoue = true;
       msg.innerHTML = '<strong>L’envoi n’a pas abouti.</strong> La connexion a peut-être coupé. Vos réponses sont gardées sur cet appareil&nbsp;: réessayez dans un instant, ou appelez-nous au <a href="tel:' + TEL_LIEN + '">' + TEL + '</a>.';
       msg.hidden = false;
       majNav();
@@ -1629,6 +1711,7 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
       return;
     }
     var jr = t.closest('.jour');
+    if (jr && jr.disabled) return;
     if (jr) {
       var nv = jr.getAttribute('data-jour');
       if (R.jour !== nv) { R.jour = nv; R.heure = ''; }
@@ -1638,6 +1721,7 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
       return;
     }
     var hr = t.closest('.heure');
+    if (hr && hr.disabled) return;
     if (hr) {
       R.heure = hr.getAttribute('data-heure'); sauverTout();
       $$('.heure').forEach(function (b) { b.setAttribute('aria-checked', b === hr ? 'true' : 'false'); });
