@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confidentialité : publication sur Instagram et Facebook — LinkedIA</title>
+<meta name="description" content="Comment LinkedIA utilise les accès Instagram et Facebook que les commerces lui donnent pour publier leurs reels et stories, et comment les retirer.">
+<meta name="author" content="LinkedIA">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="canonical" href="https://linkeedia.fr/confidentialite-publication.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="LinkedIA">
+<meta property="og:title" content="Confidentialité : publication sur Instagram et Facebook — LinkedIA">
+<meta property="og:description" content="Données reçues de Meta, usage, conservation, retrait de l'accès et suppression.">
+<meta property="og:url" content="https://linkeedia.fr/confidentialite-publication.html">
+<meta property="og:image" content="https://linkeedia.fr/brand/og-linkedia.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="brand/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="brand/icon-192.png">
+<link rel="apple-touch-icon" href="brand/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: #0b0b0c; color: #f4f2ec;
+    font-family: 'Instrument Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden; line-height: 1.65;
+  }
+  ::selection { background: #c9f24d; color: #0b0b0c; }
+  a { color: #c9f24d; text-decoration: none; word-break: break-word; }
+  a:hover { color: #ffffff; }
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: #0b0b0c; }
+  ::-webkit-scrollbar-thumb { background: #26261f; border-radius: 8px; }
+
+  .wrap { width: min(860px, 100%); margin: 0 auto; padding: 0 clamp(20px, 5vw, 40px); }
+
+  /* ── barre haute ── */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(11,11,12,.86); backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(244,242,236,.09);
+  }
+  .navrow {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 14px 0;
+  }
+  .logo { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 21px; letter-spacing: -.02em; color: #f4f2ec; }
+  .logo span { color: #c9f24d; }
+  .back {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+    color: #f4f2ec; border: 1px solid rgba(244,242,236,.2);
+    padding: 9px 16px; border-radius: 100px; transition: border-color .3s ease, color .3s ease;
+  }
+  .back:hover { border-color: #c9f24d; color: #c9f24d; }
+
+  /* ── titre ── */
+  .hero { padding: clamp(48px, 9vh, 96px) 0 clamp(28px, 5vh, 48px); }
+  .eyebrow { font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #c9f24d; }
+  h1 {
+    font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800;
+    font-size: clamp(2.4rem, 8vw, 4.4rem); line-height: 1.02; letter-spacing: -.035em;
+    margin-top: 14px;
+  }
+  .maj { margin-top: 18px; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #7c7a72; }
+
+  /* ── sections ── */
+  section { padding-bottom: clamp(30px, 5vh, 46px); }
+  h2 {
+    font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700;
+    font-size: clamp(1.25rem, 3.6vw, 1.6rem); letter-spacing: -.02em;
+    margin-bottom: 14px; padding-top: clamp(22px, 4vh, 34px);
+    border-top: 1px solid rgba(244,242,236,.12);
+    display: flex; align-items: baseline; gap: 12px;
+  }
+  h2 .num { font-family: 'Space Mono', monospace; font-size: 12px; color: #c9f24d; letter-spacing: .08em; flex: none; }
+  h3 { font-size: 1rem; font-weight: 600; margin: 20px 0 8px; color: #f4f2ec; }
+  p, li { color: #c8c6bd; font-size: clamp(.94rem, 2.4vw, 1rem); }
+  p + p { margin-top: 12px; }
+  ul { margin: 10px 0 0 0; padding-left: 20px; }
+  li { margin-bottom: 7px; }
+  strong { color: #f4f2ec; font-weight: 600; }
+
+  /* ── fiches identité ── */
+  .card {
+    background: #121213; border: 1px solid rgba(244,242,236,.1);
+    border-radius: 16px; padding: clamp(18px, 4vw, 26px);
+  }
+  .card + .card { margin-top: 14px; }
+  .rows { display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 1fr); gap: 10px 20px; }
+  .rows dt {
+    font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+    color: #7c7a72; padding-top: 3px;
+  }
+  .rows dd { color: #f4f2ec; font-size: clamp(.94rem, 2.4vw, 1rem); word-break: break-word; }
+  @media (max-width: 620px) {
+    .rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    .rows dd { margin-bottom: 12px; }
+    .rows dd:last-child { margin-bottom: 0; }
+  }
+  .note {
+    margin-top: 14px; padding: 14px 16px; border-radius: 12px;
+    background: rgba(201,242,77,.06); border: 1px solid rgba(201,242,77,.22);
+    font-size: .9rem; color: #d9dfc4;
+  }
+
+  /* ── pied ── */
+  footer {
+    border-top: 1px solid rgba(244,242,236,.09);
+    margin-top: clamp(20px, 5vh, 40px); padding: 34px 0 44px;
+  }
+  .footrow {
+    display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between;
+    font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #57564f;
+  }
+  .footrow a { color: #57564f; }
+  .footrow a:hover { color: #c9f24d; }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .001ms !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap navrow">
+    <a href="index.html" class="logo">Linked<span>IA</span></a>
+    <a href="index.html" class="back">← Retour au site</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <div class="eyebrow">Confidentialité</div>
+    <h1>Publication de vos vidéos sur Instagram et Facebook</h1>
+    <p class="maj">Dernière mise à jour : 9 décembre 2026</p>
+  </div>
+
+  <section>
+    <h2><span class="num">01</span> Qui sommes-nous</h2>
+    <div class="card">
+      <dl class="rows">
+        <dt>Responsable</dt>
+        <dd>LinkedIA — Entrepreneur individuel (EI)</dd>
+        <dt>SIRET</dt>
+        <dd>848 751 285 00026</dd>
+        <dt>Adresse</dt>
+        <dd>201 rue Jean Voillot, 69100 Villeurbanne, France</dd>
+        <dt>Contact</dt>
+        <dd><a href="mailto:contact@linkeedia.fr">contact@linkeedia.fr</a></dd>
+      </dl>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">02</span> Ce que fait le service</h2>
+    <p>LinkedIA publie, pour les commerces qui le lui demandent, les reels et les stories préparés avec eux, sur <strong>leur</strong> compte Instagram professionnel et <strong>leur</strong> page Facebook, aux dates convenues ensemble.</p>
+    <p>Pour cela, le gérant ouvre un lien de connexion envoyé par LinkedIA, se connecte lui-même à Facebook ou à Instagram, et autorise l'application « LinkedIA ». LinkedIA ne voit jamais son mot de passe.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">03</span> Données reçues de Meta</h2>
+    <ul>
+      <li>l'identifiant et le nom de la page Facebook choisie ;</li>
+      <li>l'identifiant, le nom d'utilisateur et le type (Entreprise ou Créateur) du compte Instagram professionnel ;</li>
+      <li>le jeton d'accès qui permet de publier sur cette page ou ce compte ;</li>
+      <li>l'identifiant technique, propre à l'application, de la personne qui a donné l'autorisation : il sert uniquement à traiter un retrait d'accès ou une demande de suppression.</li>
+    </ul>
+    <p>LinkedIA ne reçoit pas votre mot de passe, ne lit pas vos messages privés et ne collecte pas la liste de vos abonnés.</p>
+    <p><strong>Autorisations demandées et pourquoi :</strong></p>
+    <ul>
+      <li><em>pages_show_list</em>, <em>business_management</em> : retrouver la page que vous avez choisie, y compris si elle est gérée depuis un portefeuille Meta Business ;</li>
+      <li><em>pages_read_engagement</em> : lire le nom de la page et vérifier qu'une publication est bien en ligne ;</li>
+      <li><em>pages_manage_posts</em> : publier les reels et les stories sur la page ;</li>
+      <li><em>instagram_basic</em> ou <em>instagram_business_basic</em> : lire l'identifiant et le nom d'utilisateur du compte Instagram ;</li>
+      <li><em>instagram_content_publish</em> ou <em>instagram_business_content_publish</em> : publier les reels et les stories sur le compte Instagram.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">04</span> Utilisation</h2>
+    <p>Ces données servent uniquement à publier le contenu convenu avec le commerce, à vérifier que la connexion fonctionne et à retrouver le lien de chaque publication. Elles ne sont ni vendues, ni louées, ni partagées avec des tiers, ni utilisées pour de la publicité ciblée, ni pour entraîner une intelligence artificielle.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">05</span> Stockage et sécurité</h2>
+    <p>Les jetons d'accès sont <strong>chiffrés</strong> (AES-GCM) et conservés sur l'infrastructure de Cloudflare, sous-traitant technique de LinkedIA. Seul LinkedIA y a accès. Les vidéos à publier sont stockées le temps de la publication, puis effacées 7 jours après leur dernière publication.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">06</span> Durée de conservation</h2>
+    <p>Les accès sont conservés tant que la connexion est active. Ils sont effacés dès que vous retirez l'accès, que vous demandez la suppression de vos données, ou au plus tard 30 jours après la fin de la collaboration.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">07</span> Retirer l'accès et supprimer vos données</h2>
+    <ul>
+      <li><strong>Facebook</strong> : Paramètres et confidentialité → Paramètres → Intégrations professionnelles → LinkedIA → Supprimer.</li>
+      <li><strong>Instagram</strong> : Paramètres → Sites web et applications → Applications et sites web actifs → LinkedIA → Supprimer.</li>
+    </ul>
+    <p>Meta prévient LinkedIA automatiquement et vos accès sont effacés aussitôt. Si vous demandez la suppression de vos données depuis Facebook, une page de suivi avec un numéro de confirmation vous est donnée.</p>
+    <p>Vous pouvez aussi écrire à <a href="mailto:contact@linkeedia.fr">contact@linkeedia.fr</a> : la suppression est faite sous 30 jours au plus.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">08</span> Vos droits</h2>
+    <p>Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité. Pour l'exercer, écrivez à <a href="mailto:contact@linkeedia.fr">contact@linkeedia.fr</a>. Vous pouvez aussi saisir la CNIL (<a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>). Voir aussi nos <a href="mentions-legales.html">mentions légales</a>.</p>
+  </section>
+
+  <section lang="en">
+    <h2><span class="num">09</span> English summary</h2>
+    <p>LinkedIA publishes Reels and Stories that a business has agreed on, to that business's own Instagram professional account and Facebook Page, at the agreed times. The business owner connects the account through Facebook Login for Business or Instagram Business Login and grants access. We receive the Page and Instagram account IDs and names, the account type, an access token (stored encrypted, AES-GCM, on Cloudflare) and the app-scoped ID of the person who granted access (used only for deauthorization and data deletion requests). Data is used only to publish the agreed content and to check that the connection works; it is never sold, shared, used for advertising or to train AI. Access can be removed at any time in Facebook or Instagram settings; our deauthorize and data deletion callbacks erase the stored tokens immediately and return a confirmation code. Contact: <a href="mailto:contact@linkeedia.fr">contact@linkeedia.fr</a>.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footrow">
+    <span>© 2026 LinkedIA — Villeurbanne</span>
+    <span style="display:flex;flex-wrap:wrap;gap:12px 20px;">
+      <a href="creation-site-internet-lyon.html">Site internet à Lyon</a>
+      <a href="creation-site-internet-villeurbanne.html">à Villeurbanne</a>
+      <a href="prix-creation-site-internet.html">Prix</a>
+      <a href="index.html">Retour au site ↑</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>
