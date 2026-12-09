@@ -1,2 +1,5 @@
 /subly   /Subly/  200
 /subly/  /Subly/  200
+# Ancien aperçu fictif de l'espace Aleco → son vrai espace (09/12/2026)
+/dashboard/aleco-energy   /dashboard/aleco/  301
+/dashboard/aleco-energy/*  /dashboard/aleco/  301
