@@ -1,7 +1,7 @@
 {
   "name": "LinkedIA",
   "short_name": "LinkedIA",
-  "description": "Pilotage pub et réseaux sociaux de tes clients.",
+  "description": "Pilotage pub de tes clients.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
