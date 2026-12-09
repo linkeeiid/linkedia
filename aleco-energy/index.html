@@ -948,7 +948,8 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
     epingle: '<path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
     ok: '<circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.7"/>',
     agenda: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/>',
-    document: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>'
+    document: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+    enveloppe: '<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7.5 8 6 8-6"/>'
   };
   function ic(nom) {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (I[nom] || '') + '</svg>';
@@ -1135,6 +1136,7 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
       '<svg class="valide" viewBox="0 0 74 74" aria-hidden="true"><circle cx="37" cy="37" r="34"/><path d="m24 38 9 9 18-19"/></svg>' +
       '<h2 class="q" id="t-confirmation" tabindex="-1" data-focus></h2>' +
       '<p class="aide" id="conf-texte"></p>' +
+      '<p class="info-l" id="conf-mail" hidden></p>' +
       '<div id="billet-conf"></div>' +
       '<div class="actions">' +
       '<button type="button" class="btn-sec plein" data-action="agenda">' + ic('agenda') + 'Ajouter à mon agenda</button>' +
@@ -1502,6 +1504,10 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
   function rendreConfirmation() {
     $('#t-confirmation').textContent = 'C’est envoyé' + (R.prenom ? ', ' + R.prenom : '') + '\u00a0!';
     $('#conf-texte').textContent = 'Votre demande de visite est bien partie. Votre conseiller ' + MARQUE + ' vous appelle' + (R.tel ? ' au ' + R.tel.replace(/ /g, ' ') : '') + ' pour confirmer le créneau.';
+    // E-mail de confirmation : seulement quand le robot a confirmé l'envoi (Brevo relié, adresse donnée)
+    var cm = $('#conf-mail');
+    if (etat.mailA) cm.innerHTML = ic('enveloppe') + '<span>Un e-mail de confirmation vous a été envoyé à <strong>' + esc(etat.mailA) + '</strong>. Vous ne le voyez pas&nbsp;? Regardez dans vos courriers indésirables.</span>';
+    cm.hidden = !etat.mailA;
     $('#billet-conf').innerHTML = billet(true);
     var g = creneauIcs();
     if (g) {
@@ -1697,13 +1703,14 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
     var piege = $('#botcheck_aleco').value;
     var tache;
     if (piege) tache = new Promise(function (ok) { setTimeout(ok, 900); });            // robot : on fait comme si tout allait bien, rien ne part
-    else if (MODE_TEST) tache = new Promise(function (ok) { setTimeout(ok, 700); });   // mode test : envoi simulé
+    else if (MODE_TEST) tache = new Promise(function (ok) { setTimeout(function () { ok({ ok: true, confirmation: !!R.email }); }, 700); });   // mode test : envoi simulé
     else tache = uneTentative().catch(function (e) {                                    // 1 nouvelle tentative automatique après 1,5 s
       if (e && e.pris) throw e;
       return new Promise(function (ok) { setTimeout(ok, 1500); }).then(uneTentative);
     });
-    tache.then(function () {
+    tache.then(function (d) {
       envoiEnCours = false; envoiEchoue = false;
+      etat.mailA = d && d.confirmation === true && R.email ? R.email : '';
       if (!piege) {
         pixel('Lead', { content_name: MARQUE + ' — visite à domicile' });
         pixel('Schedule', { content_name: MARQUE + ' — ' + jourLong(R.jour) + ' ' + R.heure });
@@ -1880,7 +1887,7 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
       if (n >= 1 && n <= CONTENU.etapes.length) depart = ECRANS.filter(function (e) { return e.etape === n; })[0].id;
       else if (n === CONTENU.etapes.length + 1) depart = 'confirmation';
     }
-    if (depart === 'confirmation') { remplirDemo('tout'); etat.envoyeLe = Date.now(); }
+    if (depart === 'confirmation') { remplirDemo('tout'); etat.envoyeLe = Date.now(); etat.mailA = R.email || ''; }
     else if (depart && ORDRE.indexOf(depart) >= 0) remplirDemo(params.get('demo') === '1' ? 'tout' : depart);
     if (depart === 'verif') R.accord = false;
   }
