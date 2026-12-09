@@ -1365,9 +1365,11 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
   function zoneHtml() {
     if (!/^\d{5}$/.test(R.cp || '')) return '';
     var dep = R.cp.slice(0, 2), dans = ZONE_DEPARTEMENTS.indexOf(dep) >= 0;
+    // Hors secteur : aucun message pour la personne (retiré le 09/12/2026 à la demande de Jeremy) ;
+    // Aleco le voit dans la demande (« HORS zone habituelle : vérifier avant de confirmer »).
     return dans
       ? '<p class="zone ok">' + ic('ok') + '<span>Votre commune est dans notre secteur d’intervention habituel.</span></p>'
-      : '<p class="zone">' + ic('info') + '<span>Vous êtes un peu en dehors de notre secteur habituel (Aube et départements voisins)&nbsp;: continuez, nous vérifions que nous intervenons chez vous.</span></p>';
+      : '';
   }
   function lireAdresse() {
     var cp = $('#c-cp').value.replace(/\D/g, '').slice(0, 5);

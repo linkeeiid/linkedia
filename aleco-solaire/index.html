@@ -423,7 +423,7 @@
             <button type="button" class="lien-btn" data-action="recommencer">Recommencer</button>
           </div>
           <div class="hero-photo">
-            <img src="img/conseiller.webp" alt="Un conseiller Aleco Solaire en polo de la marque, assis à une table" width="864" height="1080" fetchpriority="high">
+            <img src="img/conseiller.webp" alt="Un conseiller Aleco Solaire souriant, en polo de la marque" width="864" height="1080" fetchpriority="high">
             <span class="etiquette"><i></i>Vu dans nos vidéos · Aleco Solaire</span>
           </div>
           <h1 id="titre-accueil" data-focus tabindex="-1">Votre étude solaire <em>gratuite</em> à domicile</h1>
@@ -1325,9 +1325,11 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
   function zoneHtml() {
     if (!/^\d{5}$/.test(R.cp || '')) return '';
     var dep = R.cp.slice(0, 2), dans = ZONE_DEPARTEMENTS.indexOf(dep) >= 0;
+    // Hors secteur : aucun message pour la personne (retiré le 09/12/2026 à la demande de Jeremy) ;
+    // Aleco le voit dans la demande (« HORS zone habituelle : vérifier avant de confirmer »).
     return dans
       ? '<p class="zone ok">' + ic('ok') + '<span>Votre commune est dans notre secteur d’intervention habituel.</span></p>'
-      : '<p class="zone">' + ic('info') + '<span>Vous êtes un peu en dehors de notre secteur habituel (Aube et départements voisins)&nbsp;: continuez, nous vérifions que nous intervenons chez vous.</span></p>';
+      : '';
   }
   function lireAdresse() {
     var cp = $('#c-cp').value.replace(/\D/g, '').slice(0, 5);
