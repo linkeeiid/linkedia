@@ -13,6 +13,13 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Aleco Energy · Réservez votre étude pompe à chaleur gratuite à domicile">
 <meta property="og:description" content="Réservez en 2 minutes la visite gratuite et sans engagement d’un conseiller Aleco Energy, artisan RGE QualiPAC, chez vous.">
+<meta property="og:url" content="https://linkeedia.fr/aleco-energy/">
+<meta property="og:image" content="https://linkeedia.fr/aleco-energy/img/partage.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aleco Energy : votre étude pompe à chaleur gratuite, chez vous">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -362,12 +369,16 @@
   .cookies button.oui{background:var(--plein); border-color:var(--plein); color:#fff}
 
   /* ---------- Pied de page ---------- */
-  .pied{background:var(--fond-2); padding:30px 16px calc(130px + env(safe-area-inset-bottom)); font-size:13px; line-height:1.65; color:var(--doux)}
-  @media (min-width:960px){ .pied{padding:30px 32px 34px} }
-  .pied-in{max-width:1200px; margin:0 auto; display:grid; gap:8px}
-  .pied img{height:30px; width:auto; margin-bottom:6px}
+  /* Bas de page réduit au minimum (demande du 10/12) : une ligne, le reste replié dans « Mentions légales ». */
+  .pied{background:var(--fond-2); padding:10px 16px calc(92px + env(safe-area-inset-bottom)); font-size:11px; line-height:1.45; color:var(--doux)}
+  @media (min-width:960px){ .pied{padding:10px 32px 14px} }
+  .pied-in{max-width:1200px; margin:0 auto; display:grid; gap:2px}
   .pied p{margin:0}
   .pied a{color:var(--encre)}
+  .pied-plus summary{display:inline-flex; align-items:center; min-height:28px; cursor:pointer; color:var(--encre); text-decoration:underline; text-underline-offset:2px; list-style:none}
+  .pied-plus summary::-webkit-details-marker{display:none}
+  .pied-plus p + p{margin-top:6px}
+  .pied-plus[open]{padding-bottom:4px}
   .noscript{margin:20px 16px; padding:16px; border-radius:16px; background:var(--fond-2); color:var(--encre)}
 
   @media (prefers-reduced-motion:reduce){
@@ -465,14 +476,16 @@
 
 <footer class="pied">
   <div class="pied-in">
-    <img src="img/logo.png" alt="Aleco Energy" width="92" height="30" loading="lazy">
-    <p><strong>Aleco Energy</strong> est une marque de ÉTUDE ET CONSEIL DU BÂTIMENT — SIRET 951 696 335 00011 — 3 rue Brulard, 10000 Troyes — RGE Qualit’EnR (QualiPAC).</p>
-    <p>Téléphone : <a href="tel:+33970704823">09 70 70 48 23</a> · <a href="https://alecoenergy.fr/" target="_blank" rel="noopener">alecoenergy.fr</a></p>
-    <p>Aides (MaPrimeRénov’, prime CEE) : sous conditions de ressources et d’éligibilité des travaux ; leur montant n’est connu qu’après étude de votre dossier.</p>
-    <p>Vos données : utilisées uniquement par Aleco Energy (Étude et Conseil du Bâtiment) pour organiser la visite que vous demandez, jamais vendues ni cédées, conservées au plus 3 ans après le dernier contact. Pour y accéder, les corriger ou les faire supprimer : 09 70 70 48 23 ou courrier au 3 rue Brulard, 10000 Troyes. Vous pouvez aussi vous adresser à la CNIL (cnil.fr).</p>
-    <p>France Rénov’, le service public de la rénovation de l’habitat, informe gratuitement : <a href="https://france-renov.gouv.fr/" target="_blank" rel="noopener">france-renov.gouv.fr</a> · 0 808 800 700.</p>
-    <p>Cookies : aucun cookie publicitaire sans votre accord. Vos réponses en cours restent seulement dans votre navigateur jusqu’à l’envoi.</p>
-    <p>Page hébergée par Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis (site linkeedia.fr).</p>
+    <p><strong>Aleco Energy</strong>, marque d’Étude et Conseil du Bâtiment · SIRET 951 696 335 00011 · RGE QualiPAC</p>
+    <details class="pied-plus">
+      <summary>Mentions légales et données personnelles</summary>
+      <p>Aleco Energy est une marque de ÉTUDE ET CONSEIL DU BÂTIMENT, 3 rue Brulard, 10000 Troyes, RGE Qualit’EnR (QualiPAC). Téléphone : <a href="tel:+33970704823">09 70 70 48 23</a> · <a href="https://alecoenergy.fr/" target="_blank" rel="noopener">alecoenergy.fr</a></p>
+      <p>Aides (MaPrimeRénov’, prime CEE) : sous conditions de ressources et d’éligibilité des travaux ; leur montant n’est connu qu’après étude de votre dossier.</p>
+      <p>Vos données : utilisées uniquement par Aleco Energy (Étude et Conseil du Bâtiment) pour organiser la visite que vous demandez, jamais vendues ni cédées, conservées au plus 3 ans après le dernier contact. Pour y accéder, les corriger ou les faire supprimer : 09 70 70 48 23 ou courrier au 3 rue Brulard, 10000 Troyes. Vous pouvez aussi vous adresser à la CNIL (cnil.fr).</p>
+      <p>France Rénov’, le service public de la rénovation de l’habitat, informe gratuitement : <a href="https://france-renov.gouv.fr/" target="_blank" rel="noopener">france-renov.gouv.fr</a> · 0 808 800 700.</p>
+      <p>Cookies : aucun cookie publicitaire sans votre accord. Vos réponses en cours restent seulement dans votre navigateur jusqu’à l’envoi.</p>
+      <p>Page hébergée par Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis (site linkeedia.fr).</p>
+    </details>
   </div>
 </footer>
 
