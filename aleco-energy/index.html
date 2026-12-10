@@ -436,7 +436,6 @@
           </div>
           <div class="badges">
             <img src="img/rge-qualipac.png" alt="RGE QualiPAC (Qualit’EnR)" width="360" height="153" loading="lazy">
-            <img class="mpr" src="img/maprimerenov.svg" alt="MaPrimeRénov’" width="90" height="58" loading="lazy">
             <span class="badge-texte"><i></i>Prime CEE</span>
             <p class="note-badges">Aides sous conditions. Qualification RGE QualiPAC délivrée par Qualit’EnR à Étude et Conseil du Bâtiment, qui exploite la marque Aleco Energy.</p>
           </div>
@@ -480,7 +479,7 @@
     <details class="pied-plus">
       <summary>Mentions légales et données personnelles</summary>
       <p>Aleco Energy est une marque de ÉTUDE ET CONSEIL DU BÂTIMENT, 3 rue Brulard, 10000 Troyes, RGE Qualit’EnR (QualiPAC). Téléphone : <a href="tel:+33970704823">09 70 70 48 23</a> · <a href="https://alecoenergy.fr/" target="_blank" rel="noopener">alecoenergy.fr</a></p>
-      <p>Aides (MaPrimeRénov’, prime CEE) : sous conditions de ressources et d’éligibilité des travaux ; leur montant n’est connu qu’après étude de votre dossier.</p>
+      <p>Prime CEE : sous conditions de ressources et d’éligibilité des travaux ; son montant n’est connu qu’après étude de votre dossier.</p>
       <p>Vos données : utilisées uniquement par Aleco Energy (Étude et Conseil du Bâtiment) pour organiser la visite que vous demandez, jamais vendues ni cédées, conservées au plus 3 ans après le dernier contact. Pour y accéder, les corriger ou les faire supprimer : 09 70 70 48 23 ou courrier au 3 rue Brulard, 10000 Troyes. Vous pouvez aussi vous adresser à la CNIL (cnil.fr).</p>
       <p>France Rénov’, le service public de la rénovation de l’habitat, informe gratuitement : <a href="https://france-renov.gouv.fr/" target="_blank" rel="noopener">france-renov.gouv.fr</a> · 0 808 800 700.</p>
       <p>Cookies : aucun cookie publicitaire sans votre accord. Vos réponses en cours restent seulement dans votre navigateur jusqu’à l’envoi.</p>
@@ -610,13 +609,6 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
         "etape": 4,
         "type": "choix",
         "q": "facture",
-        "visuel": "visite"
-      },
-      {
-        "id": "revenus",
-        "etape": 4,
-        "type": "choix",
-        "q": "revenus",
         "visuel": "visite"
       },
       {
@@ -834,49 +826,6 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
             "recap": "Budget chauffage : je ne sais pas"
           }
         ]
-      },
-      "revenus": {
-        "titre": "Les revenus de votre foyer",
-        "libelle": "Revenus du foyer (catégorie MaPrimeRénov’)",
-        "alerte": "Les aides dépendent de vos revenus : aides sous conditions.",
-        "aide": "Votre catégorie dépend du revenu fiscal de référence et du nombre de personnes du foyer. Pas sûr(e) ? Choisissez « Je ne sais pas » : votre conseiller fera le point avec vous.",
-        "dispo": "cartes",
-        "options": [
-          {
-            "v": "Très modestes (MaPrimeRénov’ Bleu)",
-            "t": "Très modestes",
-            "s": "MaPrimeRénov’ Bleu",
-            "couleur": "#2f5bb0",
-            "recap": "Revenus très modestes (Bleu)"
-          },
-          {
-            "v": "Modestes (MaPrimeRénov’ Jaune)",
-            "t": "Modestes",
-            "s": "MaPrimeRénov’ Jaune",
-            "couleur": "#e5b31f",
-            "recap": "Revenus modestes (Jaune)"
-          },
-          {
-            "v": "Intermédiaires (MaPrimeRénov’ Violet)",
-            "t": "Intermédiaires",
-            "s": "MaPrimeRénov’ Violet",
-            "couleur": "#7b4fa6",
-            "recap": "Revenus intermédiaires (Violet)"
-          },
-          {
-            "v": "Supérieurs (MaPrimeRénov’ Rose)",
-            "t": "Supérieurs",
-            "s": "MaPrimeRénov’ Rose",
-            "couleur": "#d6619a",
-            "recap": "Revenus supérieurs (Rose)"
-          },
-          {
-            "v": "Je ne sais pas",
-            "t": "Je ne sais pas",
-            "ic": "question",
-            "recap": "Revenus : je ne sais pas"
-          }
-        ]
       }
     },
     "recap": [
@@ -907,21 +856,19 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
         "jusqua": "age"
       },
       {
-        "titre": "Budget et revenus",
+        "titre": "Votre budget chauffage",
         "questions": [
-          "facture",
-          "revenus"
+          "facture"
         ],
         "ecran": "facture",
-        "jusqua": "revenus"
+        "jusqua": "facture"
       }
     ],
     "demo": {
       "chauffage": "Fioul",
       "surface": "De 80 à 120 m²",
       "age": "Plus de 15 ans",
-      "facture": "De 100 à 200 €",
-      "revenus": "Modestes (MaPrimeRénov’ Jaune)"
+      "facture": "De 100 à 200 €"
     },
     "textes": {
       "logementTitre": "Votre logement",
