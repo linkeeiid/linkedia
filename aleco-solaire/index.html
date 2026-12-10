@@ -73,7 +73,8 @@
   /* ---------- Mise en page ---------- */
   .page{max-width:1200px; margin:0 auto}
   .visuel{display:none}
-  .contenu{min-width:0; padding:18px 16px 150px; overflow-x:clip}
+  /* Bas : le pied de page garde déjà la place de la barre « Continuer » fixe (92 px) ; pas besoin de la réserver deux fois */
+  .contenu{min-width:0; padding:18px 16px 28px; overflow-x:clip}
   @media (min-width:960px){
     .page{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.08fr); gap:clamp(36px,5vw,72px); padding:24px 32px 48px; align-items:start}
     .visuel{display:block; position:sticky; top:88px; height:calc(100vh - 112px); min-height:540px; max-height:840px; border-radius:28px; overflow:hidden; background:var(--fond-2); isolation:isolate}

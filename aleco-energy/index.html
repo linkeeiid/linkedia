@@ -73,7 +73,8 @@
   /* ---------- Mise en page ---------- */
   .page{max-width:1200px; margin:0 auto}
   .visuel{display:none}
-  .contenu{min-width:0; padding:18px 16px 150px; overflow-x:clip}
+  /* Bas : le pied de page garde déjà la place de la barre « Continuer » fixe (92 px) ; pas besoin de la réserver deux fois */
+  .contenu{min-width:0; padding:18px 16px 28px; overflow-x:clip}
   @media (min-width:960px){
     .page{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.08fr); gap:clamp(36px,5vw,72px); padding:24px 32px 48px; align-items:start}
     .visuel{display:block; position:sticky; top:88px; height:calc(100vh - 112px); min-height:540px; max-height:840px; border-radius:28px; overflow:hidden; background:var(--fond-2); isolation:isolate}
@@ -381,6 +382,31 @@
   .pied-plus[open]{padding-bottom:4px}
   .noscript{margin:20px 16px; padding:16px; border-radius:16px; background:var(--fond-2); color:var(--encre)}
 
+  /* Bonne nouvelle : pas besoin des revenus, les aides ne sont plus réservées aux petits revenus (une fois, entre « Votre maison » et « Votre budget ») */
+  .bn{position:fixed; inset:0; z-index:80; display:grid; place-items:end center; padding:12px 12px calc(12px + env(safe-area-inset-bottom)); background:rgba(14,14,48,.46); animation:bn-voile .25s ease-out both}
+  @media (min-width:600px){ .bn{place-items:center} }
+  @keyframes bn-voile{from{opacity:0}}
+  .bn-carte{position:relative; width:100%; max-width:440px; padding:30px 22px 20px; border-radius:26px; background:#fff; color:var(--texte); text-align:center; box-shadow:0 30px 60px -24px rgba(8,8,32,.6); animation:bn-in .5s var(--ressort) both}
+  @keyframes bn-in{from{opacity:0; transform:translateY(40px) scale(.94)}}
+  .bn-pastille{position:relative; width:72px; height:72px; margin:0 auto 16px; border-radius:50%; background:var(--point); color:#16154a; display:grid; place-items:center; animation:bn-pop .55s .1s var(--ressort) both}
+  .bn-pastille::after{content:""; position:absolute; inset:0; border-radius:50%; border:3px solid var(--point); animation:bn-onde .9s .35s ease-out both}
+  .bn-pastille svg{width:36px; height:36px}
+  .bn-pastille path{stroke-dasharray:24; stroke-dashoffset:24; animation:bn-trait .45s .38s ease-out forwards}
+  @keyframes bn-pop{from{transform:scale(.3); opacity:0}}
+  @keyframes bn-onde{from{transform:scale(1); opacity:.8} to{transform:scale(1.9); opacity:0}}
+  @keyframes bn-trait{to{stroke-dashoffset:0}}
+  .bn-confettis{position:absolute; left:50%; top:66px; width:0; height:0; pointer-events:none}
+  .bn-confettis i{position:absolute; left:-4px; top:-6px; width:8px; height:12px; border-radius:2px; background:var(--c); opacity:0; animation:bn-confetti 1.15s .3s cubic-bezier(.2,.7,.3,1) forwards}
+  .bn-confettis i:nth-child(3n){width:9px; height:9px; border-radius:50%}
+  @keyframes bn-confetti{0%{opacity:1; transform:translate(0,0) rotate(0)} 70%{opacity:1} 100%{opacity:0; transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+  .bn h2{margin:0 0 6px; font-size:26px; line-height:1.2; letter-spacing:-.02em; color:var(--encre)}
+  .bn .bn-accroche{margin:0 0 10px; font-size:18px; font-weight:700; line-height:1.35; color:var(--marque)}
+  .bn p{margin:0 0 8px; font-size:16px; line-height:1.5}
+  .bn-liste{list-style:none; margin:16px 0 0; padding:14px 16px; border-radius:16px; background:var(--fond-2); text-align:left; display:grid; gap:9px}
+  .bn-liste li{display:flex; align-items:flex-start; gap:10px; font-size:15px; line-height:1.4; font-weight:500; color:var(--encre)}
+  .bn-liste .e{flex:0 0 auto; font-size:18px; line-height:1.2}
+  .bn .bn-cond{margin:12px 0 16px; font-size:12px; line-height:1.45; color:var(--doux)}
+  .bn .btn-principal{width:100%}
   @media (prefers-reduced-motion:reduce){
     *, *::before, *::after{animation-duration:.01ms !important; animation-delay:0s !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important}
   }
@@ -466,6 +492,22 @@
       </div>
     </form>
   </main>
+</div>
+
+<div class="bn" id="bonne-nouvelle" role="dialog" aria-modal="true" aria-labelledby="bn-titre" aria-describedby="bn-texte" hidden>
+  <div class="bn-carte">
+    <div class="bn-confettis" aria-hidden="true"><i style="--x:-170px;--y:34px;--r:391deg;--c:var(--point)"></i><i style="--x:-168px;--y:-5px;--r:255deg;--c:var(--marque)"></i><i style="--x:-143px;--y:-14px;--r:-362deg;--c:#FFDE59"></i><i style="--x:-131px;--y:-41px;--r:-167deg;--c:#7b78ff"></i><i style="--x:-81px;--y:-48px;--r:-175deg;--c:var(--point)"></i><i style="--x:-67px;--y:-51px;--r:-279deg;--c:#FFDE59"></i><i style="--x:-46px;--y:-62px;--r:302deg;--c:var(--point)"></i><i style="--x:-21px;--y:-60px;--r:-290deg;--c:var(--marque)"></i><i style="--x:9px;--y:-63px;--r:-215deg;--c:#FFDE59"></i><i style="--x:55px;--y:-82px;--r:-160deg;--c:#7b78ff"></i><i style="--x:87px;--y:-87px;--r:363deg;--c:var(--point)"></i><i style="--x:111px;--y:-57px;--r:332deg;--c:#FFDE59"></i><i style="--x:114px;--y:-22px;--r:-228deg;--c:var(--point)"></i><i style="--x:120px;--y:-23px;--r:250deg;--c:var(--marque)"></i><i style="--x:140px;--y:10px;--r:-374deg;--c:#FFDE59"></i><i style="--x:137px;--y:23px;--r:-160deg;--c:#7b78ff"></i></div>
+    <div class="bn-pastille" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5.5 12.5 4.2 4.2L18.5 8"/></svg></div>
+    <h2 id="bn-titre">Bonne nouvelle&nbsp;! <span aria-hidden="true">🎉</span></h2>
+    <p class="bn-accroche">Pas besoin de nous parler de vos revenus.</p>
+    <p id="bn-texte">Les aides ne sont plus réservées aux petits revenus&nbsp;: <strong>les foyers modestes et intermédiaires y ont droit.</strong></p>
+    <ul class="bn-liste">
+      <li><span class="e" aria-hidden="true">✅</span>Aucun justificatif à fournir maintenant</li>
+      <li><span class="e" aria-hidden="true">🏠</span>Votre conseiller vérifie vos aides avec vous, pendant la visite</li>
+    </ul>
+    <p class="bn-cond">Prime CEE sous conditions de ressources et d’éligibilité des travaux&nbsp;: maison de plus de 2 ans, matériel agréé par l’État, pose par un artisan RGE, offre de prime acceptée avant la signature du devis.</p>
+    <button type="button" class="btn-principal" id="bn-ok"><span class="lbl">Je continue</span><span class="puce" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+  </div>
 </div>
 
 <div class="cookies" id="cookies" role="dialog" aria-label="Cookies de mesure" hidden>
@@ -1161,6 +1203,7 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
   function aller(id, opt) {
     opt = opt || {};
     annulerAuto();
+    if (bnSuite) fermerBonneNouvelle(false);
     if (id !== 'intro' && id !== 'confirmation' && !ecranDe(id)) id = 'intro';
     var idx = ORDRE.indexOf(id);
     if (idx > 0 && !opt.libre) { for (var j = 0; j < idx; j++) if (!complet(ORDRE[j])) { id = ORDRE[j]; break; } }
@@ -1189,7 +1232,30 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
     var cible;
     if (etat.retourVerif && (etat.retourVerif === actuel || ORDRE.indexOf(actuel) > ORDRE.indexOf(etat.retourVerif))) { cible = 'verif'; etat.retourVerif = null; }
     else cible = ORDRE[ORDRE.indexOf(actuel) + 1];
+    // Une seule fois : avant la question du budget, on lève le doute « je n'y ai pas droit » (pas pour une maison de moins de 2 ans).
+    // Jamais « tout le monde est éligible » : les revenus supérieurs (Rose) n'y ont pas droit (arrêté du 8 décembre 2026).
+    if (actuel === 'age' && cible === 'facture' && !etat.bonneNouvelle && R.age !== 'Moins de 2 ans') {
+      ouvrirBonneNouvelle(function () { aller(cible, { sens: 1, histo: 'push' }); });
+      return;
+    }
     aller(cible, { sens: 1, histo: 'push' });
+  }
+  /* ---------- Bonne nouvelle (pas besoin des revenus : les aides ne sont plus réservées aux petits revenus) ---------- */
+  var bnSuite = null;
+  function ouvrirBonneNouvelle(suite) {
+    var bn = $('#bonne-nouvelle');
+    if (!bn) { suite(); return; }
+    bnSuite = suite;
+    bn.hidden = false;
+    try { $('#bn-ok').focus({ preventScroll: true }); } catch (e) {}
+  }
+  function fermerBonneNouvelle(continuer) {
+    var bn = $('#bonne-nouvelle'), suite = bnSuite;
+    bnSuite = null;
+    if (!bn || bn.hidden) return;
+    bn.hidden = true;
+    etat.bonneNouvelle = true; sauver();
+    if (continuer && suite) suite();
   }
   function precedent() {
     if (actuel === 'intro' || actuel === 'confirmation') return;
@@ -1826,6 +1892,13 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
   // Clavier ouvert sur téléphone : la barre d'action se range pour ne pas masquer les champs
   document.addEventListener('focusin', function (ev) { if (ev.target.matches && ev.target.matches('.txt')) document.body.classList.add('clavier'); });
   document.addEventListener('focusout', function (ev) { if (ev.target.matches && ev.target.matches('.txt')) setTimeout(function () { if (!(document.activeElement && document.activeElement.matches && document.activeElement.matches('.txt'))) document.body.classList.remove('clavier'); }, 120); });
+
+  $('#bn-ok').addEventListener('click', function () { fermerBonneNouvelle(true); });
+  $('#bonne-nouvelle').addEventListener('click', function (ev) { if (ev.target === ev.currentTarget) fermerBonneNouvelle(true); });
+  $('#bonne-nouvelle').addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') { ev.preventDefault(); fermerBonneNouvelle(true); }
+    else if (ev.key === 'Tab') { ev.preventDefault(); $('#bn-ok').focus(); }
+  });
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (en) { ctaVisible = en[0].isIntersecting; majNav(); }, { threshold: 0.6 }).observe($('#cta-accueil .btn-principal'));
