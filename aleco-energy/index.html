@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Votre étude pompe à chaleur gratuite à domicile | Aleco Energy</title>
-<meta name="description" content="Réservez en 2 minutes la visite gratuite et sans engagement d’un conseiller Aleco Energy, artisan RGE QualiPAC, chez vous dans l’Aube et alentour.">
+<meta name="description" content="Réservez en 2 minutes la visite gratuite et sans engagement d’un conseiller Aleco Energy, artisan RGE QualiPAC, chez vous.">
 <!-- Page de campagne (publicités Meta) hébergée sur le domaine de LinkedIA : ne pas indexer -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#2221B8">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Aleco Energy · Réservez votre étude pompe à chaleur gratuite à domicile">
-<meta property="og:description" content="Réservez en 2 minutes la visite gratuite et sans engagement d’un conseiller Aleco Energy, artisan RGE QualiPAC, chez vous dans l’Aube et alentour.">
+<meta property="og:description" content="Réservez en 2 minutes la visite gratuite et sans engagement d’un conseiller Aleco Energy, artisan RGE QualiPAC, chez vous.">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -528,9 +528,11 @@ var MARQUE = 'Aleco Energy';
 var TEL = '09 70 70 48 23';
 var TEL_LIEN = '+33970704823';
 
-/* Zone d'intervention habituelle (numéros de département). Hors zone, on NE bloque PAS :
-   le visiteur lit « nous vérifions que nous intervenons chez vous » et la demande le signale. */
-var ZONE_DEPARTEMENTS = ['10', '51', '52', '89', '77', '21'];
+/* Zone d'intervention (numéros de département). Liste VIDE = toute la France (choix du 10/12/2026,
+   pubs diffusées partout) : aucune mention « zone habituelle » ni « HORS zone » dans les demandes.
+   Pour revenir à une zone : ['10', '51', '52', '89', '77', '21'] ; hors zone, on ne bloque pas,
+   la demande le signale à Aleco. */
+var ZONE_DEPARTEMENTS = [];
 
 /* Rendez-vous. Les créneaux déjà réservés dans le CRM sont grisés (un jour complet aussi) ; le conseiller
    appelle quand même le client pour confirmer sa visite. */
@@ -1364,6 +1366,11 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
 
   /* Adresse : code postal → communes (API publique geo.api.gouv.fr, sans clé). */
   var geoCache = {}, geoDemande = 0;
+  // Note de secteur dans la demande ; rien quand la zone est vide (toute la France).
+  function noteZone(dep, dedans, dehors) {
+    if (!ZONE_DEPARTEMENTS.length) return '';
+    return ZONE_DEPARTEMENTS.indexOf(dep) >= 0 ? dedans : dehors;
+  }
   function zoneHtml() {
     if (!/^\d{5}$/.test(R.cp || '')) return '';
     var dep = R.cp.slice(0, 2), dans = ZONE_DEPARTEMENTS.indexOf(dep) >= 0;
@@ -1580,7 +1587,7 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
     L.push('Téléphone : ' + R.tel);
     L.push('E-mail : ' + (R.email || 'non renseigné'));
     L.push('Adresse : ' + (R.adresse ? R.adresse + ', ' : '(rue non renseignée) ') + R.cp + ' ' + R.commune);
-    L.push('Secteur : département ' + dep + (ZONE_DEPARTEMENTS.indexOf(dep) >= 0 ? ' (dans la zone habituelle)' : ' (HORS zone habituelle : vérifier avant de confirmer)'));
+    L.push('Secteur : département ' + dep + noteZone(dep, ' (dans la zone habituelle)', ' (HORS zone habituelle : vérifier avant de confirmer)'));
     CONTENU.recap.forEach(function (g) {
       if (g.special) return;
       L.push('');
@@ -1641,7 +1648,7 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
   }
   function reponsesCRM() {
     var L = [], dep = (R.cp || '').slice(0, 2);
-    L.push(['Secteur', 'Département ' + dep + (ZONE_DEPARTEMENTS.indexOf(dep) >= 0 ? ' (zone habituelle)' : ' (HORS zone habituelle : vérifier avant de confirmer)')]);
+    L.push(['Secteur', 'Département ' + dep + noteZone(dep, ' (zone habituelle)', ' (HORS zone habituelle : vérifier avant de confirmer)')]);
     CONTENU.recap.forEach(function (g) {
       if (g.special) return;
       g.questions.forEach(function (q) { if (R[q]) L.push([Q[q].libelle || Q[q].titre, R[q]]); });
