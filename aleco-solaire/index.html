@@ -483,7 +483,7 @@
 </div>
 
 <div class="cookies" id="cookies" role="dialog" aria-label="Cookies de mesure" hidden>
-  <p>Avec votre accord, un cookie de mesure Meta (Facebook, Instagram) nous indique si nos publicités vous ont été utiles. Aucun cookie publicitaire sans votre accord.</p>
+  <p>Avec votre accord, un cookie de mesure Meta (Facebook, Instagram) nous indique si nos publicités vous ont été utiles. Si vous réservez, Meta reçoit aussi votre e-mail et votre téléphone sous une forme codée, pour relier la réservation à la publicité vue. Aucun cookie publicitaire sans votre accord.</p>
   <div><button type="button" data-action="cookies-non">Refuser</button><button type="button" class="oui" data-action="cookies-oui">Accepter</button></div>
 </div>
 
@@ -493,9 +493,9 @@
     <details class="pied-plus">
       <summary>Mentions légales et données personnelles</summary>
       <p>Aleco Solaire est une marque de ÉTUDE ET CONSEIL DU BÂTIMENT, 3 rue Brulard, 10000 Troyes, RGE Qualit’EnR (QualiPV). Téléphone : <a href="tel:+33970703615">09 70 70 36 15</a> · <a href="https://alecosolaire.fr/" target="_blank" rel="noopener">alecosolaire.fr</a></p>
-      <p>Vos données : utilisées uniquement par Aleco Solaire (Étude et Conseil du Bâtiment) pour organiser la visite que vous demandez, jamais vendues ni cédées, conservées au plus 3 ans après le dernier contact. Pour y accéder, les corriger ou les faire supprimer : 09 70 70 36 15 ou courrier au 3 rue Brulard, 10000 Troyes. Vous pouvez aussi vous adresser à la CNIL (cnil.fr).</p>
+      <p>Vos données : utilisées par Aleco Solaire (Étude et Conseil du Bâtiment) pour organiser la visite que vous demandez, jamais vendues ni cédées, conservées au plus 3 ans après le dernier contact. Pour y accéder, les corriger ou les faire supprimer : 09 70 70 36 15 ou courrier au 3 rue Brulard, 10000 Troyes. Vous pouvez aussi vous adresser à la CNIL (cnil.fr).</p>
       <p>France Rénov’, le service public de la rénovation de l’habitat, informe gratuitement : <a href="https://france-renov.gouv.fr/" target="_blank" rel="noopener">france-renov.gouv.fr</a> · 0 808 800 700.</p>
-      <p>Cookies : aucun cookie publicitaire sans votre accord. Vos réponses en cours restent seulement dans votre navigateur jusqu’à l’envoi.</p>
+      <p>Cookies : aucun cookie publicitaire sans votre accord. Si vous acceptez la mesure Meta et que vous réservez, votre e-mail et votre téléphone sont transmis à Meta sous une forme codée, seulement pour savoir quelle publicité a amené la réservation. Vos réponses en cours restent seulement dans votre navigateur jusqu’à l’envoi.</p>
       <p>Page hébergée par Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis (site linkeedia.fr).</p>
     </details>
   </div>
@@ -975,7 +975,7 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
   /* ---------- Pixel Meta (inactif tant que PIXEL_ID est vide) ----------
      Le pixel dépose des cookies publicitaires : il ne se charge qu'après « Accepter » (règles CNIL).
      Sans pixel configuré, le bandeau n'apparaît jamais. */
-  var CLE_COOKIES = 'aleco-cookies-v1';
+  var CLE_COOKIES = 'aleco-cookies-v2'; // v2 (12/12/2026) : correspondance avancée Meta, nouveau texte → on redemande l’accord
   function pixel(evt, donnees) {
     if (!PIXEL_ID || !window.fbq || MODE_TEST) return;
     try { window.fbq('track', evt, donnees || {}); } catch (e) {}
