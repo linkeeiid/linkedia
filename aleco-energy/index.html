@@ -524,7 +524,7 @@
       <p>Prime CEE : sous conditions de ressources et d’éligibilité des travaux ; son montant n’est connu qu’après étude de votre dossier.</p>
       <p>Vos données : utilisées par Aleco Energy (Étude et Conseil du Bâtiment) pour organiser la visite que vous demandez, jamais vendues ni cédées, conservées au plus 3 ans après le dernier contact. Pour y accéder, les corriger ou les faire supprimer : 09 70 70 48 23 ou courrier au 3 rue Brulard, 10000 Troyes. Vous pouvez aussi vous adresser à la CNIL (cnil.fr).</p>
       <p>France Rénov’, le service public de la rénovation de l’habitat, informe gratuitement : <a href="https://france-renov.gouv.fr/" target="_blank" rel="noopener">france-renov.gouv.fr</a> · 0 808 800 700.</p>
-      <p>Cookies : aucun cookie publicitaire sans votre accord. Si vous acceptez la mesure Meta et que vous réservez, votre e-mail et votre téléphone sont transmis à Meta sous une forme codée, seulement pour savoir quelle publicité a amené la réservation. Vos réponses en cours restent seulement dans votre navigateur jusqu’à l’envoi.</p>
+      <p>Cookies : aucun cookie publicitaire sans votre accord. Si vous acceptez la mesure Meta et que vous réservez, votre e-mail et votre téléphone sont transmis à Meta sous une forme codée, seulement pour savoir quelle publicité a amené la réservation. Vos réponses en cours restent seulement dans votre navigateur jusqu’à l’envoi. Mesure d’audience : sans cookie ni donnée personnelle, la page compte seulement combien de visiteurs arrivent à chaque étape, pour l’améliorer.</p>
       <p>Page hébergée par Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis (site linkeedia.fr).</p>
     </details>
   </div>
@@ -1000,6 +1000,21 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
     ecrire(CLE_ORIGINE, origine);
   }
 
+  /* ---------- Compteur anonyme du parcours ----------
+     Pour savoir à quelle étape les visiteurs s'arrêtent : la page signale au robot LinkedIA « étape atteinte »,
+     une fois par étape et par visite, avec la provenance (pub ou autre). Rien d'autre : ni réponse, ni nom,
+     ni téléphone, ni cookie. Jamais en mode test. Lecture : GET /api/admin/clients/<id>/etapes (agence). */
+  var COMPTEUR = CRM_LINKEDIA ? CRM_LINKEDIA.replace('/api/rdv/', '/api/etape/') : '';
+  var PROVENANCE = (origine.fbclid || origine.utm_source === 'facebook') ? 'pub' : 'autre';
+  var dejaCompte = {};
+  function compter(etape) {
+    if (!COMPTEUR || MODE_TEST || dejaCompte[etape]) return;
+    dejaCompte[etape] = true;
+    var corps = JSON.stringify({ page: CONTENU.slug, etape: etape, source: PROVENANCE });
+    try { if (navigator.sendBeacon && navigator.sendBeacon(COMPTEUR, corps)) return; } catch (e) {}
+    try { fetch(COMPTEUR, { method: 'POST', body: corps, keepalive: true, headers: { 'Content-Type': 'text/plain;charset=UTF-8' } }).catch(function () {}); } catch (e) {}
+  }
+
   /* ---------- Pixel Meta (inactif tant que PIXEL_ID est vide) ----------
      Le pixel dépose des cookies publicitaires : il ne se charge qu'après « Accepter » (règles CNIL).
      Sans pixel configuré, le bandeau n'apparaît jamais. */
@@ -1216,7 +1231,8 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
     actuel = id;
     document.body.classList.toggle('accueil', id === 'intro');
     document.body.setAttribute('data-ecran', id);
-    if (ecranDe(id)) { etat.ecran = id; sauver(); }
+    if (ecranDe(id)) { etat.ecran = id; sauver(); compter(id); }
+    else if (id === 'intro') compter('arrivee');
     if (opt.histo === 'push') { try { history.pushState({ ecran: id }, ''); pile.push(id); } catch (e) {} }
     else if (opt.histo === 'replace') { try { history.replaceState({ ecran: id }, ''); if (pile.length) pile[pile.length - 1] = id; else pile.push(id); } catch (e) {} }
     preparer(id);
@@ -1747,12 +1763,14 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
       if (!piege) {
         pixel('Lead', { content_name: MARQUE + ' — visite à domicile' });
         pixel('Schedule', { content_name: MARQUE + ' — ' + jourLong(R.jour) + ' ' + R.heure });
+        compter('envoye');
       }
       etat.envoyeLe = Date.now(); sauverTout();
       aller('confirmation', { sens: 1, histo: 'replace' });
     }, function (err) {
       envoiEnCours = false;
       if (err && err.pris) {
+        compter('creneau-pris');
         // Quelqu'un vient de prendre ce créneau : retour au choix du rendez-vous, créneaux à jour
         pris = err.pris; prisLu = Date.now(); R.heure = ''; sauverTout();
         etat.retourVerif = 'rdv';
@@ -1781,7 +1799,7 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
       majNav();
       var simple = ec && ec.type === 'choix';
       if (complet(actuel) && (simple || !avant)) { var ici = actuel; annulerAuto(); auto = setTimeout(function () { auto = null; if (actuel === ici) suivant(); }, 430); }
-      else if (ec && ec.type === 'logement' && !eligible() && R.type && R.statut) { var r = $('#refus'); setTimeout(function () { try { r.scrollIntoView({ block: 'nearest', behavior: reduit ? 'auto' : 'smooth' }); } catch (e) {} }, 80); }
+      else if (ec && ec.type === 'logement' && !eligible() && R.type && R.statut) { compter('non-eligible'); var r = $('#refus'); setTimeout(function () { try { r.scrollIntoView({ block: 'nearest', behavior: reduit ? 'auto' : 'smooth' }); } catch (e) {} }, 80); }
       return;
     }
     var com = t.closest('.commune');
@@ -1838,7 +1856,7 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
       return;
     }
     var suivi = t.closest('[data-suivi="tel"]');
-    if (suivi) pixel('Contact', { content_name: 'Appel ' + MARQUE });
+    if (suivi) { pixel('Contact', { content_name: 'Appel ' + MARQUE }); compter('appel'); }
   });
   $('#suivant').addEventListener('click', function (ev) {
     ev.preventDefault();
