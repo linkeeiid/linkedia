@@ -361,13 +361,21 @@
     .astuce{left:0; right:auto}
   }
 
-  /* ---------- Accord cookies (affiché seulement si un pixel Meta est configuré) ---------- */
-  .cookies{position:fixed; left:12px; right:12px; bottom:calc(92px + env(safe-area-inset-bottom)); z-index:60; max-width:520px; margin:0 auto; padding:16px; border-radius:20px; background:#fff; color:var(--texte); font-size:14px; line-height:1.5; box-shadow:0 24px 50px -20px rgba(8,8,32,.55), 0 0 0 1px var(--filet)}
+  /* ---------- Accord cookies (affiché seulement si un pixel Meta est configuré) ----------
+     Une seule ligne juste au-dessus du bouton du bas, pour ne jamais cacher le titre : l'ancien bandeau couvrait
+     la moitié de l'écran du téléphone (13/12/2026 : 16 visiteurs, 0 n'a commencé). Texte complet derrière « Détails ».
+     Refuser et Accepter restent côte à côte, de même taille (règles CNIL). */
+  .cookies{position:fixed; left:12px; right:12px; bottom:calc(92px + env(safe-area-inset-bottom)); z-index:60; max-width:520px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; padding:6px 6px 6px 14px; border-radius:16px; background:#fff; color:var(--texte); font-size:13px; line-height:1.35; box-shadow:0 14px 30px -16px rgba(8,8,32,.45), 0 0 0 1px var(--filet)}
   @media (min-width:960px){ .cookies{left:auto; right:24px; bottom:24px} }
   .cookies p{margin:0}
-  .cookies div{display:flex; gap:10px; margin-top:12px}
-  .cookies button{flex:1; min-height:46px; border-radius:14px; border:1.5px solid var(--filet-2); background:#fff; color:var(--encre); font-weight:600; font-size:15px}
-  .cookies button.oui{background:var(--plein); border-color:var(--plein); color:#fff}
+  .ck-court{flex:1 1 0; min-width:0}
+  .ck-plus{border:0; background:none; padding:4px 0; font:inherit; color:var(--encre); text-decoration:underline; text-underline-offset:2px; cursor:pointer}
+  .ck-detail{display:none; order:-1; flex-basis:100%; padding:6px 8px 2px 0}
+  .cookies.ouvert .ck-detail{display:block}
+  .ck-choix{display:flex; gap:6px; flex:none}
+  .ck-choix button{min-height:42px; padding:0 13px; border-radius:12px; border:1.5px solid var(--filet-2); background:#fff; color:var(--encre); font-weight:600; font-size:14px}
+  .ck-choix button.oui{background:var(--plein); border-color:var(--plein); color:#fff}
+  @media (max-width:340px){ .cookies{gap:6px; padding-left:10px; font-size:12px; line-height:1.3} .ck-choix{gap:4px} .ck-choix button{padding:0 9px; font-size:13px} }
 
   /* ---------- Pied de page ---------- */
   /* Bas de page réduit au minimum (demande du 10/12) : une ligne, le reste replié dans « Mentions légales ». */
@@ -511,8 +519,9 @@
 </div>
 
 <div class="cookies" id="cookies" role="dialog" aria-label="Cookies de mesure" hidden>
-  <p>Avec votre accord, un cookie de mesure Meta (Facebook, Instagram) nous indique si nos publicités vous ont été utiles. Si vous réservez, Meta reçoit aussi votre e-mail et votre téléphone sous une forme codée, pour relier la réservation à la publicité vue. Aucun cookie publicitaire sans votre accord.</p>
-  <div><button type="button" data-action="cookies-non">Refuser</button><button type="button" class="oui" data-action="cookies-oui">Accepter</button></div>
+  <p class="ck-court">Cookie de mesure Meta&nbsp;? <button type="button" class="ck-plus" data-action="cookies-plus" aria-expanded="false" aria-controls="ck-detail">Détails</button></p>
+  <div class="ck-choix"><button type="button" data-action="cookies-non">Refuser</button><button type="button" class="oui" data-action="cookies-oui">Accepter</button></div>
+  <p class="ck-detail" id="ck-detail">Avec votre accord, un cookie de mesure Meta (Facebook, Instagram) nous indique si nos publicités vous ont été utiles. Si vous réservez, Meta reçoit aussi votre e-mail et votre téléphone sous une forme codée, pour relier la réservation à la publicité vue. Aucun cookie publicitaire sans votre accord.</p>
 </div>
 
 <footer class="pied">
@@ -1848,6 +1857,7 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
       else if (a === 'corriger') { R.type = ''; R.statut = ''; majOptions(); majLogement(); majNav(); var p = $('#e-logement .opt'); if (p) p.focus(); }
       else if (a === 'commune-libre') { $('#commune-libre').hidden = false; $('#pas-liste').hidden = true; R.commune = ''; $$('.commune').forEach(function (b) { b.setAttribute('aria-checked', 'false'); }); $('#c-commune').focus(); }
       else if (a === 'agenda') telechargerIcs();
+      else if (a === 'cookies-plus') { var ouvert = $('#cookies').classList.toggle('ouvert'); act.setAttribute('aria-expanded', ouvert ? 'true' : 'false'); }
       else if (a === 'cookies-oui' || a === 'cookies-non') {
         try { localStorage.setItem(CLE_COOKIES, JSON.stringify(a === 'cookies-oui' ? 'oui' : 'non')); } catch (e) {}
         $('#cookies').hidden = true;
