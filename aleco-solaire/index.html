@@ -407,6 +407,15 @@
   @media (prefers-reduced-motion:reduce){
     *, *::before, *::after{animation-duration:.01ms !important; animation-delay:0s !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important}
   }
+  /* Lien personnel du SMS (?v=…) : la demande est déjà faite (formulaire de la pub), on choisit seulement le jour */
+  body.lien .etape-l{display:none}
+  .lien-bonjour{margin:0 0 10px; font-size:16px; line-height:1.45; color:var(--doux)}
+  .lien-bonjour b{font-weight:600; color:var(--encre)}
+  .lien-attente-t{display:none; margin:48px 0; text-align:center; font-size:15px; color:var(--doux)}
+  body.lien-attente .lien-attente-t{display:block}
+  body.lien-attente #ecrans, body.lien-attente #nav{visibility:hidden}
+  #e-rdv.mort > :not(.lien-mort){display:none !important}
+  .lien-mort .btn-sec{margin-top:22px}
 </style>
 </head>
 <body class="accueil">
@@ -951,16 +960,23 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
      ?ecran=<id> ouvre un écran précis, &demo=1 pré-remplit des réponses fictives. En mode test, rien n'est
      enregistré dans le navigateur et RIEN n'est envoyé (l'envoi est simulé). */
   var MODE_TEST = params.has('etape') || params.has('ecran') || params.get('demo') === '1';
+  /* Lien personnel du SMS (?v=<code>) : la personne a déjà fait sa demande avec le formulaire de la pub (Facebook,
+     Instagram) ; ici elle choisit seulement le jour et l'heure de sa visite. Rien n'est gardé dans le navigateur.
+     Démo sans réseau : ?v=essai&demo=1 (&lien=mort : lien périmé ; &lien=deja : visite déjà choisie). */
+  var MODE_LIEN = params.has('v');
+  var LIEN_DEMO = MODE_LIEN && params.get('demo') === '1';
+  var CODE_LIEN = params.get('v') || '';
+  var LIEN_API = CRM_LINKEDIA && /^[0-9a-z]{1,20}\.[0-9a-f]{12}$/.test(CODE_LIEN) ? CRM_LINKEDIA + '/lien/' + CODE_LIEN : '';
   var reduit = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var mobile = window.matchMedia('(max-width: 959px)');
 
   /* ---------- Mémoire du navigateur (reprise si on quitte la page) ---------- */
   var CLE = 'aleco-' + CONTENU.slug + '-rdv-v1', CLE_ORIGINE = CLE + '-origine';
   function lire(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
-  function ecrire(k, v) { if (MODE_TEST) return; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function ecrire(k, v) { if (MODE_TEST || MODE_LIEN) return; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function oublier(k) { try { localStorage.removeItem(k); } catch (e) {} }
   function neuf() { return { rep: {}, ecran: null, maj: 0 }; }
-  var etat = MODE_TEST ? null : lire(CLE);
+  var etat = MODE_TEST || MODE_LIEN ? null : lire(CLE);
   if (!etat || typeof etat !== 'object' || !etat.rep) etat = neuf();
   if (etat.envoyeLe && Date.now() - etat.envoyeLe > 14 * 864e5) etat = neuf();          // demande envoyée il y a plus de 14 jours
   if (!etat.envoyeLe && etat.maj && Date.now() - etat.maj > 60 * 864e5) etat = neuf();  // brouillon abandonné depuis 2 mois
@@ -986,12 +1002,12 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
      une fois par étape et par visite, avec la provenance (pub ou autre). Rien d'autre : ni réponse, ni nom,
      ni téléphone, ni cookie. Jamais en mode test. Lecture : GET /api/admin/clients/<id>/etapes (agence). */
   var COMPTEUR = CRM_LINKEDIA ? CRM_LINKEDIA.replace('/api/rdv/', '/api/etape/') : '';
-  var PROVENANCE = (origine.fbclid || origine.utm_source === 'facebook') ? 'pub' : 'autre';
+  var PROVENANCE = (MODE_LIEN || origine.fbclid || origine.utm_source === 'facebook') ? 'pub' : 'autre';
   var dejaCompte = {};
   function compter(etape) {
     if (!COMPTEUR || MODE_TEST || dejaCompte[etape]) return;
     dejaCompte[etape] = true;
-    var corps = JSON.stringify({ page: CONTENU.slug, etape: etape, source: PROVENANCE });
+    var corps = JSON.stringify({ page: CONTENU.slug + (MODE_LIEN ? '-sms' : ''), etape: etape, source: PROVENANCE });
     try { if (navigator.sendBeacon && navigator.sendBeacon(COMPTEUR, corps)) return; } catch (e) {}
     try { fetch(COMPTEUR, { method: 'POST', body: corps, keepalive: true, headers: { 'Content-Type': 'text/plain;charset=UTF-8' } }).catch(function () {}); } catch (e) {}
   }
@@ -1010,7 +1026,7 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
     window.fbq('init', PIXEL_ID);
     window.fbq('track', 'PageView');
   }
-  if (PIXEL_ID && !MODE_TEST) {
+  if (PIXEL_ID && !MODE_TEST && !MODE_LIEN) {
     var choixCookies = lire(CLE_COOKIES);
     if (choixCookies === 'oui') chargerPixel();
     else if (choixCookies !== 'non') document.getElementById('cookies').hidden = false;
@@ -1056,6 +1072,7 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
 
   /* ---------- Construction des écrans ---------- */
   var ECRANS = CONTENU.ecrans, ORDRE = ECRANS.map(function (e) { return e.id; });
+  if (MODE_LIEN) ORDRE = ['rdv'];
   var Q = CONTENU.questions;
   function ecranDe(id) { for (var i = 0; i < ECRANS.length; i++) if (ECRANS[i].id === id) return ECRANS[i]; return null; }
   function libEtape(e) { return '<p class="etape-l"><b>Étape ' + e.etape + ' sur ' + CONTENU.etapes.length + '</b><span aria-hidden="true">·</span><span>' + esc(CONTENU.etapes[e.etape - 1]) + '</span></p>'; }
@@ -1221,6 +1238,7 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
     if (opt.focus !== false) { var t = nouveau.querySelector('[data-focus]'); if (t) try { t.focus({ preventScroll: true }); } catch (e) {} }
   }
   function suivant() {
+    if (MODE_LIEN) { confirmerLien(); return; }
     if (actuel === 'intro') { commencer(); return; }
     if (actuel === 'confirmation') return;
     if (actuel === 'verif') { envoyer(); return; }
@@ -1293,11 +1311,12 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
 
   function majNav() {
     var nav = $('#nav'), btn = $('#suivant'), lbl = $('#suivant .lbl');
-    var masque = actuel === 'confirmation' || (actuel === 'intro' && (ctaVisible || !mobile.matches));
+    var masque = actuel === 'confirmation' || lienMort || (actuel === 'intro' && (ctaVisible || !mobile.matches));
     nav.classList.toggle('masque', masque);
-    $('#retour').hidden = actuel === 'intro';
+    $('#retour').hidden = actuel === 'intro' || MODE_LIEN;
     btn.classList.remove('charge');
-    if (actuel === 'intro') lbl.innerHTML = 'Je réserve ma visite <span class="duree">(2&nbsp;min)</span>';
+    if (MODE_LIEN) lbl.textContent = envoiEchoue ? 'Réessayer' : 'Confirmer ma visite';
+    else if (actuel === 'intro') lbl.innerHTML = 'Je réserve ma visite <span class="duree">(2&nbsp;min)</span>';
     else if (actuel === 'verif') lbl.textContent = envoiEchoue ? 'Réessayer l’envoi' : 'Envoyer ma demande';
     else lbl.textContent = 'Continuer';
     var e = ecranDe(actuel);
@@ -1306,7 +1325,7 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
   }
   function majAvance() {
     var bar = $('#avance'), i = ORDRE.indexOf(actuel);
-    bar.hidden = actuel === 'intro';
+    bar.hidden = actuel === 'intro' || MODE_LIEN;
     var p = actuel === 'confirmation' ? 1 : (i < 0 ? 0 : (i + 1) / (ORDRE.length + 1));
     $('#avance i').style.transform = 'scaleX(' + p.toFixed(3) + ')';
   }
@@ -1330,7 +1349,7 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
   function preparer(id) {
     var e = ecranDe(id);
     if (id === 'intro') { majReprise(); return; }
-    if (id === 'confirmation') { rendreConfirmation(); return; }
+    if (id === 'confirmation') { rendreConfirmation(); if (MODE_LIEN) confirmationLien(); return; }
     if (!e) return;
     majOptions();
     if (e.type === 'logement') majLogement();
@@ -1744,6 +1763,119 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
     });
   }
 
+  /* ---------- Lien personnel du SMS (?v=<code>) ----------
+     La demande existe déjà (formulaire de la pub). Le robot LinkedIA renvoie le prénom, la visite déjà choisie et les
+     créneaux pris (GET), puis enregistre le jour choisi (POST { date }) : la demande passe au statut RDV dans l'espace
+     d'Ali, avec une alerte sur son téléphone et l'e-mail de confirmation si la personne a donné son e-mail. */
+  var lienMort = false, lienDeja = false;
+  function heureDe(slot) { var m = /T(\d{2}):(\d{2})$/.exec(slot || ''); return m ? (+m[1]) + 'h' + m[2] : ''; }
+  function prendreChoisi(slot) { R.jour = String(slot).slice(0, 10); R.heure = heureDe(slot); etat.envoyeLe = Date.now(); }
+  function preparerLien() {
+    document.body.classList.add('lien');
+    var t = $('#t-rdv');
+    if (t) t.insertAdjacentHTML('beforebegin', '<p class="lien-bonjour" id="lien-bonjour">Merci pour votre demande de visite.</p>');
+    $('#e-rdv').insertAdjacentHTML('beforeend', '<div class="msg-envoi" id="msg-lien" role="alert" hidden></div>');
+    $('#ecrans').insertAdjacentHTML('beforebegin', '<p class="lien-attente-t" role="status">Un instant…</p>');
+    prisLu = Date.now();   // les créneaux pris arrivent avec la demande
+  }
+  function bonjourLien() {
+    $('#lien-bonjour').innerHTML = 'Bonjour' + (R.prenom ? ' <b>' + esc(R.prenom) + '</b>' : '') + ', merci pour votre demande de visite.';
+  }
+  function mortLien() {
+    lienMort = true;
+    document.body.classList.remove('lien-attente');
+    compter('lien-mort');
+    var sec = $('#e-rdv');
+    if (!sec.querySelector('.lien-mort')) sec.insertAdjacentHTML('beforeend', '<div class="lien-mort">' +
+      '<h2 class="q" id="t-lien-mort" tabindex="-1">Ce lien n’est plus valide</h2>' +
+      '<p class="aide">Pour choisir le jour de votre visite, appelez-nous&nbsp;: nous le fixons ensemble par téléphone.</p>' +
+      '<a class="btn-sec" href="tel:' + TEL_LIEN + '" data-suivi="tel">' + ic('telephone') + 'Appeler le ' + TEL + '</a></div>');
+    sec.classList.add('mort');
+    majNav();
+    try { $('#t-lien-mort').focus({ preventScroll: true }); } catch (e) {}
+  }
+  function appelLien(methode, corps) {
+    if (LIEN_DEMO) {
+      var cas = params.get('lien');
+      return new Promise(function (ok) {
+        setTimeout(function () {
+          if (cas === 'mort') ok({ statut: 404, d: {} });
+          else if (methode === 'POST') ok({ statut: 200, d: { ok: true, choisi: corps.date, confirmation: true } });
+          else ok({ statut: 200, d: { prenom: 'Camille', choisi: cas === 'deja' ? slotIso(joursProposes()[1], CRENEAUX[1]) : null, pris: [] } });
+        }, methode === 'POST' ? 700 : 300);
+      });
+    }
+    if (!LIEN_API) return Promise.resolve({ statut: 404, d: {} });
+    var o = { method: methode };
+    // Texte et non JSON : pas de requête préalable du navigateur (CORS), le robot lit le JSON quand même
+    if (corps) { o.headers = { 'Content-Type': 'text/plain;charset=UTF-8' }; o.body = JSON.stringify(corps); }
+    return fetchDelai(LIEN_API, o, methode === 'POST' ? 15000 : 6000).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) { return { statut: r.status, d: d || {} }; });
+    });
+  }
+  function chargerLien() {
+    document.body.classList.add('lien-attente');
+    appelLien('GET').then(function (x) {
+      document.body.classList.remove('lien-attente');
+      if (x.statut === 404) { mortLien(); return; }
+      if (x.statut !== 200) return;   // robot indisponible : la personne choisit quand même, l'envoi dira s'il passe
+      var d = x.d;
+      if (d.prenom) R.prenom = String(d.prenom).slice(0, 60);
+      bonjourLien();
+      if (d.choisi) { lienDeja = true; prendreChoisi(d.choisi); aller('confirmation', { histo: 'replace', focus: false }); return; }
+      if (Array.isArray(d.pris)) { pris = d.pris; prisLu = Date.now(); majPris(); }
+    }, function () { document.body.classList.remove('lien-attente'); });
+  }
+  function confirmerLien() {
+    if (actuel !== 'rdv' || lienMort || envoiEnCours) return;
+    if (!valider('rdv')) return;
+    envoiEnCours = true;
+    var btn = $('#suivant'), msg = $('#msg-lien'), slot = slotIso(R.jour, R.heure);
+    msg.hidden = true;
+    btn.classList.add('charge'); btn.setAttribute('aria-disabled', 'true');
+    $('#suivant .lbl').textContent = 'Envoi en cours…';
+    function tentative() { return appelLien('POST', { date: slot }); }
+    // 1 nouvelle tentative après 1,5 s si la connexion coupe (même créneau : le robot ne le compte pas deux fois)
+    tentative().catch(function () { return new Promise(function (ok) { setTimeout(ok, 1500); }).then(tentative); }).then(function (x) {
+      envoiEnCours = false;
+      var d = x.d;
+      if (x.statut === 200 && d.ok) {
+        envoiEchoue = false; etat.mailLien = d.confirmation === true;
+        prendreChoisi(d.choisi || slot); compter('envoye');
+        aller('confirmation', { sens: 1, histo: 'replace' });
+      } else if (x.statut === 409 && d.choisi) {
+        lienDeja = true; prendreChoisi(d.choisi);
+        aller('confirmation', { sens: 1, histo: 'replace' });
+      } else if (x.statut === 409 && Array.isArray(d.pris)) {
+        compter('creneau-pris');
+        pris = d.pris; prisLu = Date.now(); R.heure = ''; majPris(); majNav();
+        setTimeout(function () { astuce('Ce créneau vient d’être réservé. Choisissez-en un autre.'); }, 350);
+      } else if (x.statut === 404) {
+        mortLien();
+      } else if (x.statut === 400) {
+        R.jour = ''; R.heure = ''; rendreJours(); majNav();
+        astuce(d.error || 'Ce créneau n’est plus proposé : choisissez-en un autre.');
+      } else throw new Error('lien ' + x.statut);
+    }).catch(function () {
+      envoiEnCours = false; envoiEchoue = true;
+      msg.innerHTML = '<strong>L’envoi n’a pas abouti.</strong> La connexion a peut-être coupé&nbsp;: réessayez dans un instant, ou appelez-nous au <a href="tel:' + TEL_LIEN + '">' + TEL + '</a>.';
+      msg.hidden = false;
+      majNav();
+      try { msg.scrollIntoView({ block: 'center', behavior: reduit ? 'auto' : 'smooth' }); } catch (e) {}
+    });
+  }
+  function confirmationLien() {
+    var p = R.prenom ? ', ' + R.prenom : '';
+    $('#t-confirmation').textContent = lienDeja ? 'Votre visite est déjà prévue' + p : 'C’est noté' + p + '\u00a0!';
+    $('#conf-texte').textContent = 'Votre conseiller ' + MARQUE + ' vous appelle pour confirmer le créneau.' + (lienDeja ? ' Pour en changer, appelez-nous.' : '');
+    var cm = $('#conf-mail');
+    if (etat.mailLien) {
+      cm.innerHTML = ic('enveloppe') + '<span>Un e-mail de confirmation vous a été envoyé. Vous ne le voyez pas&nbsp;? Regardez dans vos courriers indésirables.</span>';
+      cm.hidden = false;
+    }
+    var n = $('#e-confirmation .nouvelle'); if (n) n.hidden = true;
+  }
+
   /* ---------- Événements ---------- */
   document.addEventListener('click', function (ev) {
     var t = ev.target;
@@ -1783,7 +1915,7 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
       R.heure = hr.getAttribute('data-heure'); sauverTout();
       $$('.heure').forEach(function (b) { b.setAttribute('aria-checked', b === hr ? 'true' : 'false'); });
       majNav();
-      var ici3 = actuel; annulerAuto(); auto = setTimeout(function () { auto = null; if (actuel === ici3) suivant(); }, 450);
+      if (!MODE_LIEN) { var ici3 = actuel; annulerAuto(); auto = setTimeout(function () { auto = null; if (actuel === ici3) suivant(); }, 450); }
       return;
     }
     var mod = t.closest('[data-modifier]');
@@ -1888,6 +2020,7 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
       else if (e.type === 'verif') { R.accord = true; R.accordLe = Date.now(); }
     }
   }
+  if (MODE_LIEN) preparerLien();
   var depart = null;
   if (MODE_TEST) {
     if (params.get('ecran')) depart = params.get('ecran');
@@ -1900,10 +2033,12 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
     else if (depart && ORDRE.indexOf(depart) >= 0) remplirDemo(params.get('demo') === '1' ? 'tout' : depart);
     if (depart === 'verif') R.accord = false;
   }
-  if (!depart && etat.envoyeLe) depart = 'confirmation';
+  if (MODE_LIEN) depart = 'rdv';
+  else if (!depart && etat.envoyeLe) depart = 'confirmation';
   try { history.replaceState({ ecran: depart || 'intro' }, ''); } catch (e) {}
   pile = [depart || 'intro'];
   aller(depart || 'intro', { focus: false, histo: false, libre: MODE_TEST });
+  if (MODE_LIEN) chargerLien();
 })();
 </script>
 </body>
