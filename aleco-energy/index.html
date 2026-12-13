@@ -536,7 +536,7 @@
 <footer class="pied">
   <div class="pied-in">
     <p><strong>Aleco Energy</strong>, marque d’Étude et Conseil du Bâtiment · SIRET 951 696 335 00011 · RGE QualiPAC</p>
-    <details class="pied-plus">
+    <details class="pied-plus" id="donnees">
       <summary>Mentions légales et données personnelles</summary>
       <p>Aleco Energy est une marque de ÉTUDE ET CONSEIL DU BÂTIMENT, 3 rue Brulard, 10000 Troyes, RGE Qualit’EnR (QualiPAC). Téléphone : <a href="tel:+33970704823">09 70 70 48 23</a> · <a href="https://alecoenergy.fr/" target="_blank" rel="noopener">alecoenergy.fr</a></p>
       <p>Prime CEE : sous conditions de ressources et d’éligibilité des travaux ; son montant n’est connu qu’après étude de votre dossier.</p>
@@ -2098,6 +2098,8 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
   pile = [depart || 'intro'];
   aller(depart || 'intro', { focus: false, histo: false, libre: MODE_TEST });
   if (MODE_LIEN) chargerLien();
+  // linkeedia.fr/<page>/#donnees : ouvre les mentions (lien « politique de confidentialité » des formulaires de la pub)
+  if (location.hash === '#donnees') { var dn = document.getElementById('donnees'); if (dn) { dn.open = true; setTimeout(function () { try { dn.scrollIntoView({ block: 'start' }); } catch (e) {} }, 80); } }
 })();
 </script>
 </body>

@@ -508,7 +508,7 @@
 <footer class="pied">
   <div class="pied-in">
     <p><strong>Aleco Solaire</strong>, marque d’Étude et Conseil du Bâtiment · SIRET 951 696 335 00011 · RGE QualiPV</p>
-    <details class="pied-plus">
+    <details class="pied-plus" id="donnees">
       <summary>Mentions légales et données personnelles</summary>
       <p>Aleco Solaire est une marque de ÉTUDE ET CONSEIL DU BÂTIMENT, 3 rue Brulard, 10000 Troyes, RGE Qualit’EnR (QualiPV). Téléphone : <a href="tel:+33970703615">09 70 70 36 15</a> · <a href="https://alecosolaire.fr/" target="_blank" rel="noopener">alecosolaire.fr</a></p>
       <p>Vos données : utilisées par Aleco Solaire (Étude et Conseil du Bâtiment) pour organiser la visite que vous demandez, jamais vendues ni cédées, conservées au plus 3 ans après le dernier contact. Pour y accéder, les corriger ou les faire supprimer : 09 70 70 36 15 ou courrier au 3 rue Brulard, 10000 Troyes. Vous pouvez aussi vous adresser à la CNIL (cnil.fr).</p>
@@ -2039,6 +2039,8 @@ var DUREE_VISITE_MIN = 60;               // durée indicative inscrite dans le f
   pile = [depart || 'intro'];
   aller(depart || 'intro', { focus: false, histo: false, libre: MODE_TEST });
   if (MODE_LIEN) chargerLien();
+  // linkeedia.fr/<page>/#donnees : ouvre les mentions (lien « politique de confidentialité » des formulaires de la pub)
+  if (location.hash === '#donnees') { var dn = document.getElementById('donnees'); if (dn) { dn.open = true; setTimeout(function () { try { dn.scrollIntoView({ block: 'start' }); } catch (e) {} }, 80); } }
 })();
 </script>
 </body>
