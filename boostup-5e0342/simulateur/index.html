@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulateur de résultats · Boost Up</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="description" content="Estimez ce que vos pubs Facebook et Instagram peuvent vous rapporter à 3 mois, 6 mois et 1 an.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Simulateur de résultats · Boost Up">
+<meta property="og:description" content="Estimez ce que vos pubs Facebook et Instagram peuvent vous rapporter à 3 mois, 6 mois et 1 an.">
+<meta property="og:url" content="https://linkeedia.fr/boostup-5e0342/simulateur/">
+<meta property="og:image" content="https://linkeedia.fr/boostup-5e0342/simulateur/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--soft:light-dark(#56616d,#a3adb8);
+--line:light-dark(#e2e6ea,#29313a);--panel:light-dark(#f3f5f7,#181d23);
+--sun:#ffd84a;--onsun:#101418;--gain:light-dark(#17804f,#36a571);--cost:light-dark(#4a6fb5,#6f97e6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-block:16px;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:21px;letter-spacing:-.02em}
+header a{color:var(--ink);font-weight:600;font-size:15px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.03em;margin:0 0 12px;font-weight:800;max-width:20ch}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.08;letter-spacing:-.02em;margin:0 0 12px;font-weight:800;max-width:24ch}
+h3{font-size:19px;margin:0 0 4px;font-weight:800}
+p{margin:0 0 10px}
+.lead{font-size:17px;max-width:62ch;color:var(--soft)}
+.note{color:var(--soft);font-size:14px}
+.sim{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,3vw,40px);margin-top:28px;align-items:start}
+.panel{background:var(--panel);border-radius:14px;padding:clamp(16px,2.4vw,28px)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 6px}
+.presets button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.presets button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.field{margin-top:20px}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;font-weight:700;flex-wrap:wrap}
+.field output{font-weight:800;font-variant-numeric:tabular-nums}
+.field small{display:block;color:var(--soft);font-size:14px}
+input[type=range]{width:100%;height:44px;accent-color:var(--ink);margin:2px 0 0;cursor:pointer;background:transparent}
+.check{display:flex;gap:12px;align-items:center;margin-top:16px;min-height:44px;font-weight:700;cursor:pointer}
+.check input{width:22px;height:22px;flex:none;accent-color:var(--ink)}
+:focus-visible{outline:3px solid var(--gain);outline-offset:2px}
+.key{background:var(--sun);color:var(--onsun);border-radius:14px;padding:clamp(18px,2.6vw,28px)}
+.key p{margin:0}
+.big{font-size:clamp(42px,6.4vw,68px);font-weight:800;line-height:1;letter-spacing:-.035em;margin:8px 0 10px!important;font-variant-numeric:tabular-nums}
+.chart{position:relative;margin-top:22px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--soft);margin-bottom:4px}
+.legend span::before{content:"";display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.legend .g::before{background:var(--gain)}.legend .c::before{background:var(--cost)}
+svg{display:block;width:100%;height:260px;touch-action:pan-y}
+.tip{position:absolute;top:30px;left:0;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.4;padding:8px 10px;border-radius:8px;white-space:nowrap;opacity:0;transition:opacity .12s}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+thead th{font-size:14px;color:var(--soft);font-weight:700}
+tbody tr:last-child td{font-weight:800;border-bottom:0}
+.alt{background:var(--panel)}
+.case{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:start}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.figs b{display:block;font-size:clamp(30px,3.8vw,42px);line-height:1;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-bottom:4px}
+.figs span{color:var(--soft);font-size:14px}
+.days{list-style:none;margin:0;padding:0}
+.days li{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:2px 14px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.days li:last-child{border-bottom:0}
+.days .d{font-weight:700}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
+.bar{height:14px;border-radius:0 4px 4px 0;background:var(--ink);flex:none}
+.row span{font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap}
+.days small{grid-column:2;color:var(--soft);font-size:14px}
+.offer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:20px}
+.offer div{padding:4px clamp(14px,2.4vw,28px)}
+.offer div:first-child{padding-left:0}
+.offer div+div{border-left:1px solid var(--line)}
+.price{font-size:clamp(26px,3vw,34px);font-weight:800;letter-spacing:-.02em;margin:2px 0 8px;font-variant-numeric:tabular-nums}
+.how{columns:2 320px;column-gap:48px;padding-left:20px;margin:16px 0 0}
+.how li{margin-bottom:10px;break-inside:avoid}
+footer{border-top:1px solid var(--line);padding-block:20px!important}
+@media(max-width:900px){.sim,.case{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.offer{grid-template-columns:minmax(0,1fr)}.offer div{padding:14px 0}.offer div+div{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:9px 4px}}
+@media(prefers-reduced-motion:reduce){.tip{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap"><span class="logo">Boost Up</span><a href="#lioncom">Voir un cas réel</a></div></header>
+
+<main>
+<section class="band"><div class="wrap">
+<h1>Ce que la pub peut vous rapporter en un an</h1>
+<p class="lead">Réglez les curseurs avec vos chiffres. La page calcule, mois par mois, ce que vous investissez et ce que vous gagnez, après 3 mois, 6 mois et 1 an.</p>
+
+<div class="sim">
+<form class="panel" id="f" autocomplete="off">
+<h3>Votre activité</h3>
+<div class="presets" role="group" aria-label="Exemples par métier">
+<button type="button" data-p="pro">Vente aux pros</button>
+<button type="button" data-p="reno">Artisan, rénovation</button>
+<button type="button" data-p="beaute">Beauté, bien-être</button>
+</div>
+<p class="note">Valeurs d'exemple par métier : remplacez-les par les vôtres.</p>
+
+<div class="field"><label for="v">Ce que vous rapporte un client <output id="ov" for="v"></output></label>
+<small>Votre bénéfice moyen sur une vente</small>
+<input type="range" id="v" min="50" max="10000" step="50"></div>
+
+<div class="field"><label for="t">Demandes qui deviennent clients <output id="ot" for="t"></output></label>
+<small>Sur 100 personnes qui vous laissent leurs coordonnées</small>
+<input type="range" id="t" min="1" max="50" step="1"></div>
+
+<div class="field"><label for="b">Budget pub par jour <output id="ob" for="b"></output></label>
+<small id="obm">Payé directement à Facebook et Instagram</small>
+<input type="range" id="b" min="10" max="150" step="5"></div>
+
+<div class="field"><label for="c">Coût d'une demande <output id="oc" for="c"></output></label>
+<small>Chez Lioncom : 7,61 € la demande depuis le lancement</small>
+<input type="range" id="c" min="3" max="60" step="1"></div>
+
+<label class="check"><input type="checkbox" id="tour"> Un nouveau tournage tous les 3 mois (900 € HT)</label>
+</form>
+
+<div>
+<div class="key" aria-live="polite">
+<p id="kl">Sur 12 mois, vous gagnez</p>
+<p class="big" id="kn"></p>
+<p id="ks"></p>
+</div>
+<div class="chart">
+<div class="legend"><span class="g">Ce que vous gagnez, cumulé</span><span class="c">Ce que vous investissez, cumulé</span></div>
+<svg id="ch" role="img" aria-label="Gain et investissement cumulés sur 12 mois"></svg>
+<div class="tip" id="tip"></div>
+</div>
+<table>
+<thead><tr><th></th><th>Après 3 mois</th><th>Après 6 mois</th><th>Après 1 an</th></tr></thead>
+<tbody id="tb"></tbody>
+</table>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="lioncom"><div class="wrap case">
+<div>
+<h2>Chez Lioncom, 16 demandes de devis en 5 jours</h2>
+<p>Lioncom, fournisseur d'emballages à Vaulx-en-Velin, a lancé sa campagne Facebook et Instagram le 9 décembre au soir, avec un formulaire de demande de devis.</p>
+<div class="figs">
+<div><b>16</b><span>demandes de devis</span></div>
+<div><b>121,73 €</b><span>de pub dépensés</span></div>
+<div><b>7,61 €</b><span>par demande</span></div>
+<div><b>14 000</b><span>affichages environ</span></div>
+</div>
+</div>
+<div>
+<ul class="days" id="days"></ul>
+<p class="note">Chiffres du gestionnaire de publicités Meta, du 9 au 14 décembre 2026, relevés le 14 décembre.</p>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Ce que comprend l'accompagnement</h2>
+<div class="offer">
+<div><h3>Lancement</h3><p class="price">2 500 € HT</p><p>Scénarios, une journée de tournage, jusqu'à 5 vidéos pub montées et habillées, compte pub et formulaire, tableau de bord de vos demandes, premier mois de pilotage.</p></div>
+<div><h3>Suivi mensuel</h3><p class="price">1 200 € HT / mois</p><p>À partir du 2e mois, 3 mois minimum. Pilotage des pubs, nouvelles versions des vidéos, un point avec vous chaque mois.</p></div>
+<div><h3>Budget pub</h3><p class="price">Vous choisissez</p><p>Payé directement à Facebook et Instagram avec votre carte, jamais à nous. Conseillé : 30 € par jour.</p></div>
+</div>
+
+<h3 style="margin-top:36px">Comment on calcule</h3>
+<ul class="how">
+<li>Demandes du mois = budget pub du mois ÷ coût d'une demande.</li>
+<li>Le 1er mois, la campagne démarre vers le 15, après le tournage et le montage. Elle apprend encore : on compte 30 % de demandes en moins.</li>
+<li>Nouveaux clients = demandes × la part qui devient client. Gain = nouveaux clients × ce que vous rapporte un client.</li>
+<li>Investi = lancement, suivi à partir du 2e mois, budget pub et, si la case est cochée, un tournage aux mois 4, 7 et 10. Prix hors taxes.</li>
+<li>Ce qui n'est pas compté : le bouche-à-oreille, les clients qui reviennent, les vidéos que vous gardez.</li>
+<li>C'est une simulation, pas une promesse. Vos résultats dépendent de votre offre, de vos prix, de la rapidité avec laquelle vous rappelez les demandes et de la saison.</li>
+</ul>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap note">Boost Up · Simulation indicative · Prix hors taxes</div></footer>
+
+<script>
+{
+const fmt=n=>new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}).format(Math.round(n));
+const eur=n=>fmt(n)+' €';
+const dec=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const el=id=>document.getElementById(id);
+const P={pro:{v:600,t:5,b:30,c:8},reno:{v:2000,t:5,b:30,c:30},beaute:{v:250,t:15,b:30,c:12}};
+const K=['v','t','b','c'];
+const LANC=2500,SUIVI=1200,TOUR=900,J=30.4;
+const DAYS=[
+{d:'10 déc.',n:4,e:12.82},
+{d:'11 déc.',n:0,e:12.49,note:'Diffusion coupée une partie de la journée : la carte bancaire a été refusée par Meta.'},
+{d:'12 déc.',n:7,e:51.93},
+{d:'13 déc.',n:4,e:31.73},
+{d:'14 déc.',n:1,e:12.73,note:'Journée en cours au moment du relevé.'}];
+const maxN=Math.max(...DAYS.map(x=>x.n));
+el('days').innerHTML=DAYS.map(x=>`<li><span class="d">${x.d}</span><div class="row"><div class="bar" style="width:${x.n/maxN*60}%"></div><span>${x.n} demande${x.n>1?'s':''} · ${dec(x.e)}</span></div>${x.note?`<small>${x.note}</small>`:''}</li>`).join('');
+
+let s=null;
+try{s=JSON.parse(localStorage.getItem('bu-sim-v1'))}catch(e){}
+if(!s||K.some(k=>typeof s[k]!=='number'))s={...P.pro,tour:false,p:'pro'};
+let cur=null,geo=null;
+
+const calc=()=>{
+  const rows=[];let cd=0,ck=0,cg=0,cc=0,be=0;
+  for(let m=1;m<=12;m++){
+    const pub=s.b*J*(m===1?.5:1);
+    const d=pub/s.c*(m===1?.7:1),k=d*s.t/100;
+    const cost=pub+(m===1?LANC:SUIVI)+(s.tour&&(m===4||m===7||m===10)?TOUR:0);
+    cd+=d;ck+=k;cg+=k*s.v;cc+=cost;
+    if(!be&&cg>=cc)be=m;
+    rows.push({m,cd,ck,cg,cc});
+  }
+  return {rows,be};
+};
+const nice=v=>{const p=10**Math.floor(Math.log10(v)),n=v/p;return (n<=1?1:n<=2?2:n<=5?5:10)*p};
+const short=v=>v>=1000?(v/1000).toLocaleString('fr-FR',{maximumFractionDigits:1})+' k€':fmt(v)+' €';
+const sign=n=>(n>=0?'+ ':'− ')+eur(Math.abs(n));
+
+const svg=el('ch'),tip=el('tip');
+const draw=()=>{
+  if(!cur)return;
+  const {rows,be}=cur,W=svg.clientWidth||600,H=260,L=56,R=14,T=28,B=30;
+  const max=Math.max(...rows.map(r=>Math.max(r.cg,r.cc)))||1;
+  const st=nice(max/4),top=Math.ceil(max/st)*st;
+  const x=m=>L+(m-1)*(W-L-R)/11,y=v=>T+(H-T-B)*(1-v/top);
+  let g='';
+  for(let v=0;v<=top+1e-6;v+=st)g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="13" fill="var(--soft)">${short(v)}</text>`;
+  for(const m of [1,3,6,9,12])g+=`<text x="${x(m)}" y="${H-8}" text-anchor="${m===1?'start':m===12?'end':'middle'}" font-size="13" fill="var(--soft)">${m===1?'mois 1':m===12?'12 mois':m}</text>`;
+  if(be){const right=x(be)>W*.6;g+=`<line x1="${x(be)}" x2="${x(be)}" y1="${T-6}" y2="${H-B}" stroke="var(--ink)" stroke-dasharray="3 4"/><text x="${x(be)+(right?-6:6)}" y="${T-10}" text-anchor="${right?'end':'start'}" font-size="13" font-weight="700" fill="var(--ink)">Rentabilisé au mois ${be}</text>`}
+  const path=k=>'M'+rows.map(r=>`${x(r.m).toFixed(1)},${y(r[k]).toFixed(1)}`).join('L');
+  g+=`<path d="${path('cc')}" fill="none" stroke="var(--cost)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="${path('cg')}" fill="none" stroke="var(--gain)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+  g+=`<g id="hv" opacity="0"><line id="hl" y1="${T}" y2="${H-B}" stroke="var(--soft)"/><circle id="hc" r="5" fill="var(--cost)" stroke="var(--bg)" stroke-width="2"/><circle id="hg" r="5" fill="var(--gain)" stroke="var(--bg)" stroke-width="2"/></g>`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=g;
+  geo={x,y,L,R,W};
+};
+
+const render=()=>{
+  el('ov').textContent=eur(s.v);
+  el('ot').textContent=s.t+' sur 100';
+  el('ob').textContent=s.b+' € / jour';
+  el('obm').textContent='Soit '+eur(s.b*J)+' par mois, payés directement à Facebook et Instagram';
+  el('oc').textContent=eur(s.c);
+  for(const b of document.querySelectorAll('.presets button'))b.setAttribute('aria-pressed',b.dataset.p===s.p);
+  cur=calc();
+  const {rows,be}=cur,end=rows[11],net=end.cg-end.cc;
+  if(net>=0){
+    el('kl').textContent='Sur 12 mois, après avoir tout payé, il vous reste';
+    el('kn').textContent=sign(net);
+    el('ks').textContent=`Vous investissez ${eur(end.cc)} et gagnez ${eur(end.cg)} : ${(end.cg/end.cc).toLocaleString('fr-FR',{maximumFractionDigits:1})} € pour 1 € investi. Rentabilisé au ${be===1?'1er':be+'e'} mois.`;
+  }else{
+    el('kl').textContent='Sur 12 mois, avec ces chiffres';
+    el('kn').textContent=sign(net);
+    el('ks').textContent=`Vous investissez ${eur(end.cc)} pour ${eur(end.cg)} de gain : la pub ne se rentabilise pas sur un an avec ces réglages.`;
+  }
+  const at=[rows[2],rows[5],rows[11]];
+  const line=(t,f)=>`<tr><td>${t}</td>${at.map(r=>`<td>${f(r)}</td>`).join('')}</tr>`;
+  el('tb').innerHTML=
+    line('Demandes reçues',r=>fmt(r.cd))+
+    line('Nouveaux clients',r=>fmt(r.ck))+
+    line('Ce que vous gagnez',r=>eur(r.cg))+
+    line('Ce que vous investissez',r=>eur(r.cc))+
+    line('Résultat',r=>sign(r.cg-r.cc));
+  draw();
+  try{localStorage.setItem('bu-sim-v1',JSON.stringify(s))}catch(e){}
+};
+
+const sync=()=>{for(const k of K)el(k).value=s[k];el('tour').checked=!!s.tour};
+for(const k of K)el(k).addEventListener('input',()=>{s[k]=+el(k).value;s.p='';render()});
+el('tour').addEventListener('change',e=>{s.tour=e.target.checked;render()});
+for(const b of document.querySelectorAll('.presets button'))b.addEventListener('click',()=>{Object.assign(s,P[b.dataset.p]);s.p=b.dataset.p;sync();render()});
+el('f').addEventListener('submit',e=>e.preventDefault());
+
+svg.addEventListener('pointermove',e=>{
+  if(!geo||!cur)return;
+  const r=svg.getBoundingClientRect(),px=e.clientX-r.left;
+  const m=Math.max(1,Math.min(12,Math.round((px-geo.L)/((geo.W-geo.L-geo.R)/11))+1));
+  const row=cur.rows[m-1],X=geo.x(m);
+  el('hv').setAttribute('opacity','1');
+  for(const a of ['x1','x2'])el('hl').setAttribute(a,X);
+  el('hg').setAttribute('cx',X);el('hg').setAttribute('cy',geo.y(row.cg));
+  el('hc').setAttribute('cx',X);el('hc').setAttribute('cy',geo.y(row.cc));
+  tip.innerHTML=`<b>Après ${m} mois</b><br>Gagné : ${eur(row.cg)}<br>Investi : ${eur(row.cc)}`;
+  tip.style.opacity='1';
+  const tw=tip.offsetWidth;let left=X+14;if(left+tw>geo.W)left=X-14-tw;
+  tip.style.left=Math.max(0,left)+'px';tip.style.top=(svg.offsetTop+6)+'px';
+});
+svg.addEventListener('pointerleave',()=>{const h=el('hv');if(h)h.setAttribute('opacity','0');tip.style.opacity='0'});
+
+sync();render();
+const ro=new ResizeObserver(draw);ro.observe(svg);
+}
+</script>
+</body>
+</html>
