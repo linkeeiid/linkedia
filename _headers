@@ -62,3 +62,7 @@
   X-Robots-Tag: noindex, nofollow, noarchive
   Referrer-Policy: no-referrer
   X-Content-Type-Options: nosniff
+
+/kadran-8c9eae/*
+  X-Robots-Tag: noindex, nofollow
+  Referrer-Policy: no-referrer
