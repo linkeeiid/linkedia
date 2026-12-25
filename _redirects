@@ -3,3 +3,7 @@
 # Ancien aperçu fictif de l'espace Aleco → son vrai espace (09/12/2026)
 /dashboard/aleco-energy   /dashboard/aleco/  301
 /dashboard/aleco-energy/*  /dashboard/aleco/  301
+/dashboard/sgc-carrelage   /dashboard/sgc-carrelage01/  301
+/dashboard/sgc-carrelage/*  /dashboard/sgc-carrelage01/  301
+/dashboard/sgc   /dashboard/sgc-carrelage01/  301
+/dashboard/sgc/*  /dashboard/sgc-carrelage01/  301
