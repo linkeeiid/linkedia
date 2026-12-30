@@ -66,3 +66,7 @@
 /kadran-8c9eae/*
   X-Robots-Tag: noindex, nofollow
   Referrer-Policy: no-referrer
+
+# Ébauche client (à retirer le jour où le site part sur son propre domaine)
+/lk-platrerie/*
+  X-Robots-Tag: noindex, nofollow
